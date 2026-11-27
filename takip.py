@@ -200,12 +200,69 @@ def degerlendir(pid, u, gecmis):
     return None, ortanca
 
 
-def bildirilsin_mi(pid, fiyat, durum):
+def bildirilsin_mi(pid, fiyat, durum, tekrar_saat=None):
     once = durum["bildirilen"].get(pid)
     if not once:
         return True
     gecen = simdi() - datetime.fromisoformat(once["zaman"])
-    return fiyat <= once["fiyat"] * (1 - ayarlar.TEKRAR_DUSUS) or gecen >= timedelta(hours=ayarlar.TEKRAR_SAAT)
+    saat = tekrar_saat or ayarlar.TEKRAR_SAAT
+    return fiyat <= once["fiyat"] * (1 - ayarlar.TEKRAR_DUSUS) or gecen >= timedelta(hours=saat)
+
+
+# ---------- kasa ----------
+
+def kasa_tara(gecmis, durum, bugun):
+    """Listedeki kasaların ürün sayfalarına bakar, fırsat varsa bildirir. Özet için en ucuzları döndürür."""
+    sonuc = []
+    for model, notu, urunler in ayarlar.KASALAR:
+        for pid, ad, yol in urunler:
+            url = SITE + yol
+            try:
+                saticilar = urun_detay(url)
+            except RuntimeError as e:
+                print("  kasa atlandı:", e)
+                continue
+            time.sleep(1.5)
+            if not saticilar:
+                continue
+            fiyat, magaza = saticilar[0]
+            sonuc.append({"model": model, "ad": ad, "fiyat": fiyat, "url": url})
+
+            eski = son_gunler(gecmis.get(pid, {}).get("f", {}), 30)
+            ortanca = statistics.median(eski) if eski else None
+            tur = None
+            if fiyat <= ayarlar.KASA_HEDEF:
+                tur = "hedef"
+            elif (len(eski) >= ayarlar.EN_AZ_GECMIS_GUN and fiyat <= ayarlar.KASA_TAVAN
+                  and fiyat <= ortanca * (1 - ayarlar.KASA_INDIRIM_ORAN) and fiyat <= min(eski)):
+                tur = "dusus"
+            # kasada hatırlatma seyrek: sadece fiyat %2 daha düşerse ya da 7 gün geçerse
+            if tur and bildirilsin_mi(pid, fiyat, durum, tekrar_saat=24 * 7):
+                print(f"KASA FIRSAT: {ad} {tl(fiyat)}")
+                telegram(mesaj_kasa(model, notu, ad, url, tur, ortanca, saticilar))
+                durum["bildirilen"][pid] = {"fiyat": fiyat, "zaman": simdi().isoformat()}
+
+            kayit = gecmis.setdefault(pid, {"f": {}})
+            kayit.update({"ad": ad, "model": model, "tur": "kasa", "url": url})
+            kayit["f"][bugun] = min(fiyat, kayit["f"].get(bugun, fiyat))
+    print(f"Taranan kasa: {len(sonuc)}")
+    return sonuc
+
+
+def mesaj_kasa(model, notu, ad, url, tur, ortanca, saticilar):
+    baslik = "🎯 <b>KASA HEDEF FİYATTA</b>" if tur == "hedef" else "📉 <b>KASADA GERÇEK İNDİRİM</b>"
+    satirlar = [baslik, f"<b>{escape(ad)}</b>", f"ℹ️ {escape(notu)}", "",
+                f"💰 <b>{tl(saticilar[0][0])}</b> · {escape(saticilar[0][1])}"]
+    if len(saticilar) > 1:
+        satirlar.append(f"Sonraki en ucuz: {tl(saticilar[1][0])} ({escape(saticilar[1][1])}), "
+                        f"{tl(saticilar[1][0] - saticilar[0][0])} daha pahalı")
+    satirlar.append(f"Hedef: {tl(ayarlar.KASA_HEDEF)} · Üst sınır: {tl(ayarlar.KASA_TAVAN)}")
+    if ortanca:
+        oran = (1 - saticilar[0][0] / ortanca) * 100
+        satirlar.append(f"Son 30 gün ortanca fiyat: {tl(ortanca)} (şu an %{oran:.0f} "
+                        f"{'düşük' if oran >= 0 else 'yüksek'})")
+    satirlar += ["", f"🔗 <a href=\"{url}\">Tüm mağazaları gör (Akakçe)</a>"]
+    return "\n".join(satirlar)
 
 
 def mesaj_firsat(u, tur, ortanca, saticilar):
@@ -236,8 +293,8 @@ def mesaj_firsat(u, tur, ortanca, saticilar):
     return "\n".join(satirlar)
 
 
-def mesaj_ozet(urunler, gecmis):
-    satirlar = ["📊 <b>Günlük SSD özeti</b>", f"Takip edilen ürün: {len(urunler)}"]
+def mesaj_ozet(urunler, gecmis, kasalar=()):
+    satirlar = ["📊 <b>Günlük özet</b>", f"Takip edilen SSD: {len(urunler)} · kasa: {len(kasalar)}"]
     for tb in sorted(ayarlar.BUTCE):
         for siniflar, adet, baslik, butceler in (("AB", 4, "Sağlam (A/B)", ayarlar.BUTCE),
                                                   ("C", 2, "Ucuz (C)", ayarlar.BUTCE_C)):
@@ -250,6 +307,14 @@ def mesaj_ozet(urunler, gecmis):
                 satirlar.append(f"• <a href=\"{u['url']}\">{escape(u['model'])}</a> [{u['sinif']}]: {tl(u['fiyat'])}")
             if not liste:
                 satirlar.append("• (bulunamadı)")
+    if kasalar:
+        satirlar += ["", f"<b>Kasalar</b> (hedef {tl(ayarlar.KASA_HEDEF)}), her modelin en ucuzu:"]
+        enucuz = {}
+        for k in kasalar:
+            if k["model"] not in enucuz or k["fiyat"] < enucuz[k["model"]]["fiyat"]:
+                enucuz[k["model"]] = k
+        for k in sorted(enucuz.values(), key=lambda k: k["fiyat"]):
+            satirlar.append(f"• <a href=\"{k['url']}\">{escape(k['ad'])}</a>: {tl(k['fiyat'])}")
     return "\n".join(satirlar)
 
 
@@ -305,13 +370,15 @@ def main():
         kayit.update({"ad": u["ad"], "model": u["model"], "tb": u["tb"], "url": u["url"]})
         kayit["f"][bugun] = min(u["fiyat"], kayit["f"].get(bugun, u["fiyat"]))
 
+    kasalar = kasa_tara(gecmis, durum, bugun) if getattr(ayarlar, "KASALAR", None) else []
+
     # 120 günden eski kayıtları sil
     sinir = (simdi() - timedelta(days=120)).strftime("%Y-%m-%d")
     for kayit in gecmis.values():
         kayit["f"] = {k: v for k, v in kayit["f"].items() if k >= sinir}
 
     if "--ozet" in sys.argv or (simdi().hour >= ayarlar.GUNLUK_OZET_SAATI and durum.get("son_ozet") != bugun):
-        telegram(mesaj_ozet(urunler, gecmis))
+        telegram(mesaj_ozet(urunler, gecmis, kasalar))
         durum["son_ozet"] = bugun
 
     yaz(GECMIS_DOSYA, gecmis)

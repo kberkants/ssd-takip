@@ -80,3 +80,40 @@ MODELLER = [
     ("WD Blue SN5100",             r"SN5100",                          "C", 4, 7100),
     ("Kingston NV3",               r"Kingston NV3",                    "C", 4, 6000),
 ]
+
+# ================= KASA TAKİBİ =================
+# Kriterler (28.11.2026 kasa raporu): ATX, önü file, iyi hava akışı ve kutudan iyi fanlar,
+# 150 mm güç kaynağı (MSI A850GS) ve RX 6750 XT sığmalı, ileride AM5'e uygun.
+KASA_HEDEF = 4_000    # fiyat bunun altına/eşitine inerse "HEDEF FİYAT" bildirimi
+KASA_TAVAN = 6_500     # "gerçek indirim" bildirimi en fazla bu fiyata kadar
+KASA_INDIRIM_ORAN = 0.10   # son 30 gün ortancasından %10 düşük ve 30 günün en düşüğü
+
+# (model, kısa not, [(akakçe no, ürün adı, akakçe yolu), ...])
+KASALAR = [
+    ("Lian Li Lancool 207", "1. tercih: testlerde en serin/sessiz, 4 iyi fan", [
+        ("1016590311", "Lancool 207 ARGB (siyah)", "/bilgisayar-kasasi/en-ucuz-lian-li-lancool-207-argb-fanli-atx-oyuncu-kasasi-fiyati,1016590311.html"),
+        ("835130082", "Lancool 207RW ARGB (beyaz)", "/bilgisayar-kasasi/en-ucuz-lian-li-lancool-207-argb-4-fanli-beyaz-atx-oyuncu-kasasi-fiyati,835130082.html"),
+        ("1132863225", "Lancool 207 Digital (ekranlı)", "/bilgisayar-kasasi/en-ucuz-lian-li-lancool-207-digital-fanli-atx-oyuncu-kasasi-fiyati,1132863225.html"),
+    ]),
+    ("NZXT H7 Flow 2024", "2. tercih: güç kaynağı altta, kurulumu rahat; fanlar zayıf", [
+        ("1020545874", "H7 Flow 2024", "/bilgisayar-kasasi/en-ucuz-nzxt-h7-flow-2024-fanli-e-atx-oyuncu-kasasi-fiyati,1020545874.html"),
+        ("734060959", "H7 Flow 2024 (beyaz)", "/bilgisayar-kasasi/en-ucuz-nzxt-h7-flow-2024-cm-h72fw-01-beyaz-atx-oyuncu-kasasi-fiyati,734060959.html"),
+        ("734057791", "H7 Flow 2024 (siyah)", "/bilgisayar-kasasi/en-ucuz-nzxt-h7-flow-2024-cm-h72fb-01-siyah-atx-oyuncu-kasasi-fiyati,734057791.html"),
+    ]),
+    ("Corsair Frame 4000D RS", "GamersNexus orta seviye ödülü; fan değeri bilinmiyor", [
+        ("1428324475", "Frame 4000D RS", "/bilgisayar-kasasi/en-ucuz-corsair-frame-4000d-rs-fanli-e-atx-oyuncu-kasasi-fiyati,1428324475.html"),
+        ("1428331569", "Frame 4000D RS (beyaz)", "/bilgisayar-kasasi/en-ucuz-corsair-frame-4000d-rs-cc-9011313-ww-fanli-beyaz-e-atx-oyuncu-kasasi-fiyati,1428331569.html"),
+        ("1071042083", "Frame 4000D RS ARGB", "/bilgisayar-kasasi/en-ucuz-corsair-frame-4000d-rs-argb-fanli-e-atx-oyuncu-kasasi-fiyati,1071042083.html"),
+        ("1354106676", "Frame 4000D RS ARGB (siyah)", "/bilgisayar-kasasi/en-ucuz-corsair-frame-4000d-rs-cc-9011296-ww-argb-fanli-siyah-e-atx-oyuncu-kasasi-fiyati,1354106676.html"),
+        ("1354106856", "Frame 4000D RS ARGB (beyaz)", "/bilgisayar-kasasi/en-ucuz-corsair-frame-4000d-rs-cc-9011297-ww-argb-fanli-beyaz-e-atx-oyuncu-kasasi-fiyati,1354106856.html"),
+    ]),
+    ("Montech HS01 Pro", "5 fan + fan çoklayıcı; ekran kartı soğutması çok iyi", [
+        ("1281873651", "HS01 Pro", "/bilgisayar-kasasi/en-ucuz-montech-hs01-pro-argb-fanli-atx-oyuncu-kasasi-fiyati,1281873651.html"),
+        ("1306753543", "HS01 Pro (siyah)", "/bilgisayar-kasasi/en-ucuz-montech-hs01-pro-argb-fanli-siyah-atx-oyuncu-kasasi-fiyati,1306753543.html"),
+        ("1306753536", "HS01 Pro (beyaz)", "/bilgisayar-kasasi/en-ucuz-montech-hs01-pro-argb-fanli-beyaz-atx-oyuncu-kasasi-fiyati,1306753536.html"),
+    ]),
+    ("Lian Li Lancool 216", "bonus: 207'nin büyük kardeşi, güç kaynağı altta; normalde ~7.500", [
+        ("1016607943", "Lancool 216 ARGB", "/bilgisayar-kasasi/en-ucuz-lian-li-lancool-216-argb-fanli-e-atx-oyuncu-kasasi-fiyati,1016607943.html"),
+        ("327856014", "Lancool 216RW (beyaz)", "/bilgisayar-kasasi/en-ucuz-lian-li-lancool-216-3-fanli-beyaz-e-atx-oyuncu-kasasi-fiyati,327856014.html"),
+    ]),
+]
