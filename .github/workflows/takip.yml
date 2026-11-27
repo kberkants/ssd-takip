@@ -1,0 +1,41 @@
+name: SSD takip
+
+on:
+  schedule:
+    - cron: "0 * * * *"     # her saat bir iş başlar, iş içinde 5 dakikada bir tarar
+  workflow_dispatch:         # GitHub'da "Run workflow" ile elle çalıştırma
+
+permissions:
+  contents: write
+
+concurrency:
+  group: ssd-takip
+  cancel-in-progress: false   # bir önceki iş bitmeden yenisi başlamaz, sırada bekler
+
+jobs:
+  tara:
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - run: pip install -r requirements.txt
+
+      - name: Fiyatları tara
+        run: python takip.py --dongu 57 5
+        env:
+          TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+
+      - name: Fiyat geçmişini kaydet
+        if: always()
+        run: |
+          git config user.name "ssd-bot"
+          git config user.email "ssd-bot@users.noreply.github.com"
+          git add veri
+          git diff --cached --quiet || (git commit -m "fiyat kaydı" && git pull --rebase -q && git push)
