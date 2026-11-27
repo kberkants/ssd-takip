@@ -116,4 +116,18 @@ KASALAR = [
         ("1016607943", "Lancool 216 ARGB", "/bilgisayar-kasasi/en-ucuz-lian-li-lancool-216-argb-fanli-e-atx-oyuncu-kasasi-fiyati,1016607943.html"),
         ("327856014", "Lancool 216RW (beyaz)", "/bilgisayar-kasasi/en-ucuz-lian-li-lancool-216-3-fanli-beyaz-e-atx-oyuncu-kasasi-fiyati,327856014.html"),
     ]),
+    ("Asus TUF Gaming GT302", "4 adet 140 mm fan, testlerde hava akışı çok iyi; güç kaynağı altta", [
+        ("658996563", "TUF GT302 ARGB", "/bilgisayar-kasasi/en-ucuz-asus-tuf-gaming-gt302-argb-4-fanli-e-atx-oyuncu-kasasi-fiyati,658996563.html"),
+        ("1016724632", "TUF GT302 ARGB (siyah)", "/bilgisayar-kasasi/en-ucuz-asus-tuf-gaming-gt302-argb-fanli-siyah-e-atx-oyuncu-kasasi-fiyati,1016724632.html"),
+        ("699779820", "TUF GT302 ARGB (beyaz)", "/bilgisayar-kasasi/en-ucuz-asus-tuf-gaming-gt302-argb-4-fanli-beyaz-e-atx-oyuncu-kasasi-fiyati,699779820.html"),
+    ]),
+    ("Lian Li Lancool 217", "önde 2 dev 170 mm fan, çok sessiz ve serin; normalde ~7.300", [
+        ("1133311101", "Lancool 217", "/bilgisayar-kasasi/en-ucuz-lian-li-lancool-217-fanli-e-atx-oyuncu-kasasi-fiyati,1133311101.html"),
+        ("1133311113", "Lancool 217 (siyah)", "/bilgisayar-kasasi/en-ucuz-lian-li-lancool-217-g99-lan217x-00-fanli-siyah-e-atx-oyuncu-kasasi-fiyati,1133311113.html"),
+        ("1133311112", "Lancool 217 (beyaz)", "/bilgisayar-kasasi/en-ucuz-lian-li-lancool-217-g99-lan217w-00-fanli-beyaz-e-atx-oyuncu-kasasi-fiyati,1133311112.html"),
+    ]),
+    ("Antec Flux", "6 fan (ekran kartına alttan üfleyen dahil), testlerde serin; normalde ~7.900", [
+        ("1453685878", "Antec Flux", "/bilgisayar-kasasi/en-ucuz-antec-flux-fanli-e-atx-oyuncu-kasasi-fiyati,1453685878.html"),
+        ("1453686002", "Antec Flux (beyaz)", "/bilgisayar-kasasi/en-ucuz-antec-flux-beyaz-fanli-e-atx-oyuncu-kasasi-fiyati,1453686002.html"),
+    ]),
 ]
