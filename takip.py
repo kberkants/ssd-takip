@@ -408,18 +408,30 @@ ENGEL_ARA_DK = 60       # ...ancak saatte bir yeniden denenir
 
 
 def magaza_engel_kontrol(durum, engelli, denenen):
-    """Engel sayaçlarını günceller; bir mağaza ilk kez sürekli engellenirse günde bir uyarı yollar."""
+    """Engel sayaçlarını günceller. Engel başlayınca bir kez, kalkınca bir kez haber verir (her gün değil)."""
     kayit = durum.setdefault("magaza_engel", {})
+    acilan = []
     for m in denenen:
         k = kayit.setdefault(m, {"sayi": 0, "son": ""})
         k["son"] = simdi().isoformat()
-        k["sayi"] = k["sayi"] + 1 if m in engelli else 0
+        if m in engelli:
+            k["sayi"] += 1
+        else:
+            if k["sayi"] >= ENGEL_SINIRI:
+                acilan.append(m)
+            k["sayi"] = 0
     kalici = sorted(m for m, k in kayit.items() if k["sayi"] >= ENGEL_SINIRI)
-    bugun = simdi().strftime("%Y-%m-%d")
-    if kalici and durum.get("magaza_uyari") != bugun:
-        if telegram("⚠️ Şu mağazalar bulut sunucusunu engelliyor, oralara bakamıyorum: "
-                    + ", ".join(kalici) + ".\nAkakçe taraması normal devam ediyor. Saatte bir yeniden deneyeceğim."):
-            durum["magaza_uyari"] = bugun
+    bildirilen = set(durum.get("magaza_uyari_liste", []))
+    if durum.pop("magaza_uyari", None):   # eski sürüm uyarıyı zaten göndermişti
+        bildirilen |= set(kalici)
+    yeni = [m for m in kalici if m not in bildirilen]
+    if yeni and telegram("⚠️ Şu mağazalar bulut sunucusunu engelliyor, oralara bakamıyorum: " + ", ".join(yeni)
+                         + ".\nAkakçe taraması normal devam ediyor. Saatte bir sessizce yeniden deneyeceğim, "
+                           "açılırsa haber veririm."):
+        bildirilen |= set(yeni)
+    if acilan and telegram("✅ Şu mağazalara yeniden bakabiliyorum: " + ", ".join(sorted(acilan)) + "."):
+        bildirilen -= set(acilan)
+    durum["magaza_uyari_liste"] = sorted(bildirilen)
 
 
 def magaza_atlanacak(durum):
