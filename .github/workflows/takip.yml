@@ -2,15 +2,17 @@ name: SSD takip
 
 on:
   schedule:
-    - cron: "0 * * * *"     # her saat bir iş başlar, iş içinde 5 dakikada bir tarar
+    # Yedek: GitHub zamanlanmış başlatmaları sık sık atlıyor. Asıl düzen aşağıdaki "sonraki işi başlat" adımı.
+    - cron: "17,47 * * * *"
   workflow_dispatch:         # GitHub'da "Run workflow" ile elle çalıştırma
 
 permissions:
   contents: write
+  actions: write             # iş bitince bir sonrakini başlatabilsin
 
 concurrency:
   group: ssd-takip
-  cancel-in-progress: false   # bir önceki iş bitmeden yenisi başlamaz, sırada bekler
+  cancel-in-progress: false   # aynı anda tek iş çalışır, en fazla bir tanesi sırada bekler
 
 jobs:
   tara:
@@ -40,3 +42,9 @@ jobs:
           git config user.email "ssd-bot@users.noreply.github.com"
           git add veri
           git diff --cached --quiet || (git commit -m "fiyat kaydı" && git pull --rebase -q && git push)
+
+      - name: Sonraki işi başlat
+        if: success() || failure()   # elle iptal edilirse zincir durur
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run takip.yml --ref main
