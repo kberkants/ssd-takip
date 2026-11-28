@@ -218,7 +218,7 @@
  "119985984": {
   "ad": "MSI Spatium M480 Pro PCI-Express 4.0 2 TB M.2 SSD",
   "f": {
-   "2026-11-28": 19997.0
+   "2026-11-28": 19995.28
   },
   "model": "MSI Spatium M480 / M480 Pro",
   "tb": 2,
@@ -731,7 +731,7 @@
  "733964099": {
   "ad": "Kingston NV3 SNV3S/1000G PCI-Express 4.0 1 TB M.2 SSD",
   "f": {
-   "2026-11-28": 8119.0
+   "2026-11-28": 8100.0
   },
   "model": "Kingston NV3",
   "tb": 1,
