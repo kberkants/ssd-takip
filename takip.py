@@ -1,4 +1,4 @@
-"""SSD fiyat takipçisi: Akakçe'deki tüm mağaza fiyatlarına bakar, gerçek indirimde Telegram'a yazar.
+"""SSD fiyat takipçisi: Akakçe'deki tüm mağaza fiyatlarına (ve Sinerji, İtopya, Vatan'a) bakar, gerçek indirimde Telegram'a yazar.
 
 Çalıştırma:
   python takip.py           -> normal tarama (bildirimleri gönderir)
@@ -304,7 +304,8 @@ def mesaj_ozet(urunler, gecmis, kasalar=()):
                 continue
             satirlar += ["", f"<b>{tb} TB {baslik}</b>, bütçe {tl(butceler[tb])}:"]
             for u in liste[:adet]:
-                satirlar.append(f"• <a href=\"{u['url']}\">{escape(u['model'])}</a> [{u['sinif']}]: {tl(u['fiyat'])}")
+                yer = f" ({escape(u['magaza'])})" if u.get("magaza") else ""
+                satirlar.append(f"• <a href=\"{u['url']}\">{escape(u['model'])}</a> [{u['sinif']}]{yer}: {tl(u['fiyat'])}")
             if not liste:
                 satirlar.append("• (bulunamadı)")
     if kasalar:
@@ -316,6 +317,126 @@ def mesaj_ozet(urunler, gecmis, kasalar=()):
         for k in sorted(enucuz.values(), key=lambda k: k["fiyat"]):
             satirlar.append(f"• <a href=\"{k['url']}\">{escape(k['ad'])}</a>: {tl(k['fiyat'])}")
     return "\n".join(satirlar)
+
+
+# ---------- Akakçe'de olmayan mağazalar (Sinerji, İtopya, Vatan) ----------
+
+KAPASITE = re.compile(r"\b(\d+(?:[.,]\d+)?)\s?(TB|GB)\b", re.IGNORECASE)
+
+
+def kapasite_bul(ad):
+    """'Samsung 1TB 990 PRO' -> 1, '2048GB' -> 2. Bulamazsa None."""
+    for sayi, birim in KAPASITE.findall(ad):
+        gb = float(sayi.replace(",", ".")) * (1000 if birim.upper() == "TB" else 1)
+        for tb in (1, 2):
+            if tb * 950 <= gb <= tb * 1100:
+                return tb
+    return None
+
+
+def sade_ad(ad):
+    """Kapasite yazılarını çıkarır, model desenleri mağaza adlarında da tutsun."""
+    return re.sub(r"\s+", " ", KAPASITE.sub(" ", ad)).strip()
+
+
+def magaza_karar(pid, fiyat, gecmis, hedef, tavan, oran, akakce_min):
+    """Mağaza ürünü için fırsat türü ve ortanca. Akakçe'deki en ucuzdan pahalıysa fırsat sayılmaz."""
+    eski = son_gunler(gecmis.get(pid, {}).get("f", {}), 30)
+    ortanca = statistics.median(eski) if eski else None
+    if akakce_min and fiyat >= akakce_min:
+        return None, ortanca
+    if fiyat <= hedef:
+        return "butce", ortanca
+    if (len(eski) >= ayarlar.EN_AZ_GECMIS_GUN and fiyat <= tavan
+            and fiyat <= ortanca * (1 - oran) and fiyat <= min(eski)):
+        return "dusus", ortanca
+    return None, ortanca
+
+
+def mesaj_magaza(baslik, ad, bilgi, x, akakce_min, hedef_yazi, ortanca):
+    satirlar = [baslik, f"<b>{escape(ad)}</b>", *bilgi, "",
+                f"💰 <b>{tl(x['fiyat'])}</b> · {escape(x['magaza'])} (Akakçe'de yok)"]
+    if akakce_min:
+        satirlar.append(f"Akakçe'deki en ucuz: {tl(akakce_min)}, buradan {tl(akakce_min - x['fiyat'])} daha pahalı")
+    satirlar.append(hedef_yazi)
+    if ortanca:
+        o = (1 - x["fiyat"] / ortanca) * 100
+        satirlar.append(f"Son 30 gün ortanca fiyat: {tl(ortanca)} (şu an %{o:.0f} {'düşük' if o >= 0 else 'yüksek'})")
+    satirlar += ["", f"🔗 <a href=\"{x['url']}\">Ürün sayfası ({escape(x['magaza'])})</a>",
+                 f"Mağaza sitedeki ad: {escape(x['ad'])}"]
+    return "\n".join(satirlar)
+
+
+def kaydet(gecmis, pid, bugun, fiyat, **bilgi):
+    kayit = gecmis.setdefault(pid, {"f": {}})
+    kayit.update(bilgi)
+    kayit["f"][bugun] = min(fiyat, kayit["f"].get(bugun, fiyat))
+
+
+def magaza_tara(urunler, kasalar, gecmis, durum, bugun):
+    """Sinerji, İtopya ve Vatan'daki listedeki SSD ve kasaları bulur, fırsat varsa bildirir."""
+    import magazalar
+    ek_ssd, ek_kasa = [], []
+
+    # --- SSD ---
+    akakce_ssd = {}
+    for u in urunler.values():
+        k = (u["model"], u["tb"])
+        akakce_ssd[k] = min(u["fiyat"], akakce_ssd.get(k, u["fiyat"]))
+    for x in magazalar.tara(OTURUM, "ssd"):
+        tb = kapasite_bul(x["ad"])
+        m = model_bul(sade_ad(x["ad"])) if tb in ayarlar.BUTCE else None
+        if not m:
+            continue
+        u = {"ad": x["ad"], "tb": tb, "fiyat": x["fiyat"], "url": x["url"], **m}
+        pid = "m:" + x["url"]
+        ek_ssd.append({**u, "magaza": x["magaza"]})
+        akakce_min = akakce_ssd.get((m["model"], tb))
+        b = butce(u)
+        tur, ortanca = magaza_karar(pid, x["fiyat"], gecmis, b, b * ayarlar.BUYUK_INDIRIM_TAVAN,
+                                    ayarlar.BUYUK_INDIRIM_ORAN, akakce_min)
+        if tur and bildirilsin_mi(pid, x["fiyat"], durum):
+            print(f"MAĞAZA FIRSAT: {x['magaza']} {x['ad']} {tl(x['fiyat'])}")
+            baslik = "🎯 <b>BÜTÇENE UYGUN SSD</b>" if tur == "butce" else "📉 <b>GERÇEK İNDİRİM</b>"
+            bilgi = [f"{escape(m['model'])} {tb} TB · Gen{m['gen']} · "
+                     + f"{m['hiz']:,} MB/s".replace(",", ".") + f" · {SINIF_ADI[m['sinif']]}"]
+            if m["sinif"] == "C":
+                bilgi.append("ℹ️ Oyun deposu için iyi, ana disk (Windows) için önerilmez.")
+            telegram(mesaj_magaza(baslik, f"{m['model']} {tb} TB", bilgi, x, akakce_min,
+                                  f"Bütçen: {tl(b)}", ortanca))
+            durum["bildirilen"][pid] = {"fiyat": x["fiyat"], "zaman": simdi().isoformat()}
+        kaydet(gecmis, pid, bugun, x["fiyat"], ad=x["ad"], model=m["model"], tb=tb, url=x["url"],
+               magaza=x["magaza"])
+
+    # --- kasa ---
+    notlar = {model: notu for model, notu, _ in ayarlar.KASALAR}
+    akakce_kasa = {}
+    for k in kasalar:
+        akakce_kasa[k["model"]] = min(k["fiyat"], akakce_kasa.get(k["model"], k["fiyat"]))
+    for x in magazalar.tara(OTURUM, "kasa"):
+        if re.search(r"\b\d{3,4}\s?W\b", x["ad"], re.IGNORECASE):   # güç kaynaklı paketleri atla
+            continue
+        model = next((md for md, desen in ayarlar.KASA_DESEN.items()
+                      if re.search(desen, x["ad"], re.IGNORECASE)), None)
+        if not model:
+            continue
+        pid = "m:" + x["url"]
+        ek_kasa.append({"model": model, "ad": f"{x['ad']} ({x['magaza']})", "fiyat": x["fiyat"], "url": x["url"]})
+        akakce_min = akakce_kasa.get(model)
+        tur, ortanca = magaza_karar(pid, x["fiyat"], gecmis, ayarlar.KASA_HEDEF, ayarlar.KASA_TAVAN,
+                                    ayarlar.KASA_INDIRIM_ORAN, akakce_min)
+        if tur and bildirilsin_mi(pid, x["fiyat"], durum, tekrar_saat=24 * 7):
+            print(f"MAĞAZA KASA FIRSAT: {x['magaza']} {x['ad']} {tl(x['fiyat'])}")
+            baslik = "🎯 <b>KASA HEDEF FİYATTA</b>" if tur == "butce" else "📉 <b>KASADA GERÇEK İNDİRİM</b>"
+            telegram(mesaj_magaza(baslik, model, [f"ℹ️ {escape(notlar.get(model, ''))}"], x, akakce_min,
+                                  f"Hedef: {tl(ayarlar.KASA_HEDEF)} · Üst sınır: {tl(ayarlar.KASA_TAVAN)}",
+                                  ortanca))
+            durum["bildirilen"][pid] = {"fiyat": x["fiyat"], "zaman": simdi().isoformat()}
+        kaydet(gecmis, pid, bugun, x["fiyat"], ad=x["ad"], model=model, tur="kasa", url=x["url"],
+               magaza=x["magaza"])
+
+    print(f"Mağazalarda listedeki SSD: {len(ek_ssd)}, kasa: {len(ek_kasa)}")
+    return ek_ssd, ek_kasa
 
 
 # ---------- telegram ----------
@@ -372,13 +493,22 @@ def main():
 
     kasalar = kasa_tara(gecmis, durum, bugun) if getattr(ayarlar, "KASALAR", None) else []
 
+    ozet_urunler = dict(urunler)
+    if getattr(ayarlar, "MAGAZA_TARA", False):
+        try:
+            ek_ssd, ek_kasa = magaza_tara(urunler, kasalar, gecmis, durum, bugun)
+            ozet_urunler.update({"m:" + u["url"]: u for u in ek_ssd})
+            kasalar = kasalar + ek_kasa
+        except Exception as e:   # mağaza sitesi bozulursa Akakçe taraması yine de kaydedilsin
+            print("Mağaza taraması hatası:", e)
+
     # 120 günden eski kayıtları sil
     sinir = (simdi() - timedelta(days=120)).strftime("%Y-%m-%d")
     for kayit in gecmis.values():
         kayit["f"] = {k: v for k, v in kayit["f"].items() if k >= sinir}
 
     if "--ozet" in sys.argv or (simdi().hour >= ayarlar.GUNLUK_OZET_SAATI and durum.get("son_ozet") != bugun):
-        telegram(mesaj_ozet(urunler, gecmis, kasalar))
+        telegram(mesaj_ozet(ozet_urunler, gecmis, kasalar))
         durum["son_ozet"] = bugun
 
     yaz(GECMIS_DOSYA, gecmis)

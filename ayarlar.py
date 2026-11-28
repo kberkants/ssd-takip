@@ -40,7 +40,7 @@ MODELLER = [
     ("WD Black SN850X",            r"SN850X",                          "A", 4, 7300),
     ("WD Black SN850P",            r"SN850P|Optimus GX Pro 850",       "A", 4, 7300),
     ("Kingston KC3000",            r"KC3000",                          "A", 4, 7000),
-    ("Kingston Fury Renegade",     r"Kingston (Fury )?Renegade (?!G5)SRNG[SD]", "A", 4, 7300),
+    ("Kingston Fury Renegade",     r"^(?!.*(G5|Gen ?5|PCIe 5)).*Kingston.*Renegade", "A", 4, 7300),
     ("Crucial T500",               r"Crucial T500",                    "A", 4, 7300),
     ("Crucial P5 Plus",            r"Crucial P5 Plus",                 "A", 4, 6600),
     ("XPG Gammix S70 Blade",       r"S70 Blade",                       "A", 4, 7400),
@@ -51,14 +51,14 @@ MODELLER = [
     ("SK Hynix Platinum P41",      r"Platinum P41",                    "A", 4, 7000),
     ("Solidigm P44 Pro",           r"P44 Pro",                         "A", 4, 7000),
     ("Patriot Viper VP4300",       r"^(?!.*Lite).*VP4300",         "A", 4, 7400),
-    ("Kioxia Exceria PRO",         r"Exceria PRO",                     "A", 4, 7300),
+    ("Kioxia Exceria PRO",         r"Exceria PRO(?! G2)",              "A", 4, 7300),
     ("Gigabyte Aorus Gen4 7000s",  r"Aorus.*7000",                     "A", 4, 7000),
     ("TeamGroup Cardea A440 Pro",  r"A440",                            "A", 4, 7400),
     # --- Gen5, A sınıfı ---
     ("Samsung 9100 PRO",           r"Samsung 9100 PRO",                "A", 5, 14700),
     ("WD Black SN8100",            r"SN8100|Optimus GX Pro 8100",      "A", 5, 14900),
     ("Crucial T700 / T705 / T710", r"Crucial T7(00|05|10)\b",          "A", 5, 12400),
-    ("Kingston Fury Renegade G5",  r"Renegade G5",                     "A", 5, 14700),
+    ("Kingston Fury Renegade G5",  r"Renegade G5|Renegade(?=.*(Gen ?5|PCIe 5))", "A", 5, 14700),
     ("Corsair MP700 PRO",          r"MP700 PRO",                       "A", 5, 12400),
     ("Seagate FireCuda 540",       r"Firecuda 540",                    "A", 5, 10000),
     ("MSI Spatium M570 Pro",       r"Spatium M570",                    "A", 5, 14100),
@@ -69,7 +69,7 @@ MODELLER = [
     ("Lexar NM790",                r"NM790",                           "B", 4, 7400),
     ("WD Black SN7100",            r"SN7100",                          "B", 4, 7250),
     ("Samsung 990 EVO Plus",       r"990 Evo Plus",                    "B", 4, 7250),
-    ("Samsung 990",                r"Samsung 990 MZ-V9V",              "B", 4, 7250),
+    ("Samsung 990",                r"Samsung 990 (MZ-V9V|(?!PRO|EVO))", "B", 4, 7250),
     # --- C sınıfı (ucuz, oyun deposu için; ana disk için önerilmez) ---
     ("Kioxia Exceria G3",          r"Exceria G3\b",                    "C", 5, 10000),
     ("Kioxia Exceria Plus G4",     r"Exceria Plus G4",                 "C", 5, 10000),
@@ -87,6 +87,21 @@ MODELLER = [
 KASA_HEDEF = 4_000    # fiyat bunun altına/eşitine inerse "HEDEF FİYAT" bildirimi
 KASA_TAVAN = 6_500     # "gerçek indirim" bildirimi en fazla bu fiyata kadar
 KASA_INDIRIM_ORAN = 0.10   # son 30 gün ortancasından %10 düşük ve 30 günün en düşüğü
+
+# Akakçe'de olmayan mağazaları da doğrudan tara (Sinerji, İtopya, Vatan)
+MAGAZA_TARA = True
+
+# Mağaza sitelerinde kasa adını tanımak için desenler (büyük/küçük harf fark etmez)
+KASA_DESEN = {
+    "Lian Li Lancool 207": r"Lancool 207",
+    "NZXT H7 Flow 2024": r"^(?!.*(2022|RGB)).*H7 Flow",
+    "Corsair Frame 4000D RS": r"^(?!.*LCD).*Frame 4000D RS",
+    "Montech HS01 Pro": r"HS01 Pro",
+    "Lian Li Lancool 216": r"Lancool 216",
+    "Asus TUF Gaming GT302": r"GT302",
+    "Lian Li Lancool 217": r"^(?!.*INF).*Lancool 217",
+    "Antec Flux": r"^(?!.*(Flux Pro|Flux M\b|Flux SE)).*Antec Flux",
+}
 
 # (model, kısa not, [(akakçe no, ürün adı, akakçe yolu), ...])
 KASALAR = [

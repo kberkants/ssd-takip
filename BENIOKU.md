@@ -1,6 +1,9 @@
 # SSD fiyat takipçisi
 
 Akakçe'deki bütün mağaza fiyatlarına 5 dakikada bir bakar. Bunlar arasında Amazon, Hepsiburada, Trendyol, Vatan, MediaMarkt, n11, idefix ve incehesap gibi mağazalar var.
+Akakçe'de olmayan **Sinerji, İtopya ve Vatan**'ı da kendi sitelerinden tarar. Oradaki fiyat ancak Akakçe'deki en ucuzdan
+da ucuzsa fırsat sayılır. (incehesap, Tebilon, Gaming.gen.tr zaten Akakçe'de var.)
+
 Sadece `ayarlar.py`'deki sağlam SSD'lere (Gen4/Gen5, 6600+ MB/s) ve 1 TB ile 2 TB boyutlarına bakar. Gerçek bir indirim olunca Telegram'a yazar.
 
 ## Ne zaman mesaj gelir
@@ -15,6 +18,7 @@ Sadece `ayarlar.py`'deki sağlam SSD'lere (Gen4/Gen5, 6600+ MB/s) ve 1 TB ile 2 
 
 ## Dosyalar
 - `ayarlar.py`: bütçe, oranlar, model listesi.
+- `magazalar.py`: Sinerji, İtopya, Vatan tarayıcısı.
 - `takip.py`: tarayıcı. `python takip.py --kuru` Telegram'a göndermeden dener.
 - `kurulum.py`: Telegram botunu bağlar.
 - `veri/`: fiyat geçmişi (sunucu her taramada günceller).
