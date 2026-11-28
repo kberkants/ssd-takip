@@ -163,7 +163,7 @@
   "ad": "Lancool 217 (siyah)",
   "f": {
    "2026-11-28": 8699.0,
-   "2026-11-29": 10101.86
+   "2026-11-29": 8699.0
   },
   "model": "Lian Li Lancool 217",
   "tur": "kasa",
@@ -671,7 +671,7 @@
   "ad": "Corsair MP600 PRO NH CSSD-F1000GBMP600PNH PCI-Express 4.0 1 TB M.2 SSD",
   "f": {
    "2026-11-28": 12877.0,
-   "2026-11-29": 12877.2
+   "2026-11-29": 12877.0
   },
   "model": "Corsair MP600 PRO",
   "tb": 1,
@@ -1086,5 +1086,195 @@
   "model": "Samsung 9100 PRO",
   "tb": 2,
   "url": "https://www.akakce.com/ssd/en-ucuz-samsung-9100-pro-mz-vap2t0cw-sogutuculu-pci-express-5-0-2-tb-m-2-fiyati,992179003.html"
+ },
+ "m:https://www.itopya.com/asus-tuf-gaming-gt302-argb-tempered-glass-beyaz-usb-32-atx-mid-tower-kasa_u25907": {
+  "ad": "ASUS TUF GAMING GT302 ARGB Tempered Glass Beyaz USB 3.2 ATX Mid Tower Kasa",
+  "f": {
+   "2026-11-29": 11431.8
+  },
+  "magaza": "İtopya",
+  "model": "Asus TUF Gaming GT302",
+  "tur": "kasa",
+  "url": "https://www.itopya.com/asus-tuf-gaming-gt302-argb-tempered-glass-beyaz-usb-32-atx-mid-tower-kasa_u25907"
+ },
+ "m:https://www.itopya.com/asus-tuf-gaming-gt302-argb-tempered-glass-siyah-usb-32-atx-mid-tower-kasa_u25906": {
+  "ad": "ASUS TUF GAMING GT302 ARGB Tempered Glass Siyah USB 3.2 ATX Mid Tower Kasa",
+  "f": {
+   "2026-11-29": 11055.96
+  },
+  "magaza": "İtopya",
+  "model": "Asus TUF Gaming GT302",
+  "tur": "kasa",
+  "url": "https://www.itopya.com/asus-tuf-gaming-gt302-argb-tempered-glass-siyah-usb-32-atx-mid-tower-kasa_u25906"
+ },
+ "m:https://www.itopya.com/corsair-mp700-pro-hydro-x-2tb-gen5-nvme-m2-sogutuculu-ssd-12400mb-okuma-11800mb-yazma_u34164": {
+  "ad": "CORSAIR MP700 PRO Hydro X 2TB Gen5 NVMe M.2 Soğutuculu SSD 12400MB Okuma / 11800MB Yazma",
+  "f": {
+   "2026-11-29": 29461.51
+  },
+  "magaza": "İtopya",
+  "model": "Corsair MP700 PRO",
+  "tb": 2,
+  "url": "https://www.itopya.com/corsair-mp700-pro-hydro-x-2tb-gen5-nvme-m2-sogutuculu-ssd-12400mb-okuma-11800mb-yazma_u34164"
+ },
+ "m:https://www.itopya.com/corsair-mp700-pro-se-hydro-x-2tb-gen5-nvme-m2-sogutuculu-ssd-14000mb-okuma-12000mb-yazma_u34165": {
+  "ad": "CORSAIR MP700 PRO SE Hydro X 2TB Gen5 NVMe M.2 Soğutuculu SSD 14000MB Okuma / 12000MB Yazma",
+  "f": {
+   "2026-11-29": 29461.51
+  },
+  "magaza": "İtopya",
+  "model": "Corsair MP700 PRO",
+  "tb": 2,
+  "url": "https://www.itopya.com/corsair-mp700-pro-se-hydro-x-2tb-gen5-nvme-m2-sogutuculu-ssd-14000mb-okuma-12000mb-yazma_u34165"
+ },
+ "m:https://www.itopya.com/kingston-2tb-nv3-gen4-nvme-m2-ssd-6000mb-okuma-5000mb-yazma_u26842": {
+  "ad": "Kingston 2TB NV3 Gen4 NVMe M.2 SSD (6000MB Okuma / 5000MB Yazma)",
+  "f": {
+   "2026-11-29": 19418.4
+  },
+  "magaza": "İtopya",
+  "model": "Kingston NV3",
+  "tb": 2,
+  "url": "https://www.itopya.com/kingston-2tb-nv3-gen4-nvme-m2-ssd-6000mb-okuma-5000mb-yazma_u26842"
+ },
+ "m:https://www.itopya.com/kingston-renegade-1tb-gen5-nvme-m2-ssd-14200mb-okuma-11000mb-yazma_u28874": {
+  "ad": "Kingston RENEGADE 1TB Gen5 NVMe M.2 SSD 14200MB Okuma / 11000MB Yazma",
+  "f": {
+   "2026-11-29": 20878.84
+  },
+  "magaza": "İtopya",
+  "model": "Kingston Fury Renegade G5",
+  "tb": 1,
+  "url": "https://www.itopya.com/kingston-renegade-1tb-gen5-nvme-m2-ssd-14200mb-okuma-11000mb-yazma_u28874"
+ },
+ "m:https://www.itopya.com/kingston-renegade-2tb-gen5-nvme-m2-ssd-14700mb-okuma-14000mb-yazma_u28873": {
+  "ad": "Kingston RENEGADE 2TB Gen5 NVMe M.2 SSD 14700MB Okuma / 14000MB Yazma",
+  "f": {
+   "2026-11-29": 29324.67
+  },
+  "magaza": "İtopya",
+  "model": "Kingston Fury Renegade G5",
+  "tb": 2,
+  "url": "https://www.itopya.com/kingston-renegade-2tb-gen5-nvme-m2-ssd-14700mb-okuma-14000mb-yazma_u28873"
+ },
+ "m:https://www.itopya.com/lexar-1tb-nq790-gen4-m2-2280-ssd-7000mb-okuma-6000mb-yazma_u28742": {
+  "ad": "Lexar 1TB NQ790 Gen4 M.2 2280 SSD 7000MB Okuma / 6000MB Yazma",
+  "f": {
+   "2026-11-29": 15660.0
+  },
+  "magaza": "İtopya",
+  "model": "Lexar NQ790",
+  "tb": 1,
+  "url": "https://www.itopya.com/lexar-1tb-nq790-gen4-m2-2280-ssd-7000mb-okuma-6000mb-yazma_u28742"
+ },
+ "m:https://www.itopya.com/lexar-2tb-nq790-gen4-m2-2280-ssd-7000mb-okuma-6000mb-yazma_u28743": {
+  "ad": "Lexar 2TB NQ790 Gen4 M.2 2280 SSD 7000MB Okuma / 6000MB Yazma",
+  "f": {
+   "2026-11-29": 17288.64
+  },
+  "magaza": "İtopya",
+  "model": "Lexar NQ790",
+  "tb": 2,
+  "url": "https://www.itopya.com/lexar-2tb-nq790-gen4-m2-2280-ssd-7000mb-okuma-6000mb-yazma_u28743"
+ },
+ "m:https://www.itopya.com/msi-1tb-spatium-m560-gen5-m2-2280-ssd-10200mb-okuma-8400mb-yazma_u29897": {
+  "ad": "MSI 1TB SPATIUM M560 Gen5 M.2 2280 SSD 10200MB Okuma / 8400MB Yazma",
+  "f": {
+   "2026-11-29": 20921.76
+  },
+  "magaza": "İtopya",
+  "model": "MSI Spatium M560",
+  "tb": 1,
+  "url": "https://www.itopya.com/msi-1tb-spatium-m560-gen5-m2-2280-ssd-10200mb-okuma-8400mb-yazma_u29897"
+ },
+ "m:https://www.itopya.com/msi-2tb-spatium-m480-pro-nvme-gen4-m2-2280-ssd-7400mb-okuma-7000mb-yazma_u25274": {
+  "ad": "MSI 2TB SPATIUM M480 PRO NVMe Gen4 M.2 2280 SSD (7400MB Okuma /7000MB Yazma)",
+  "f": {
+   "2026-11-29": 27311.04
+  },
+  "magaza": "İtopya",
+  "model": "MSI Spatium M480 / M480 Pro",
+  "tb": 2,
+  "url": "https://www.itopya.com/msi-2tb-spatium-m480-pro-nvme-gen4-m2-2280-ssd-7400mb-okuma-7000mb-yazma_u25274"
+ },
+ "m:https://www.itopya.com/msi-2tb-spatium-m560-gen5-m2-2280-ssd-10300mb-okuma-8700mb-yazma_u29898": {
+  "ad": "MSI 2TB SPATIUM M560 Gen5 M.2 2280 SSD 10300MB Okuma / 8700MB Yazma",
+  "f": {
+   "2026-11-29": 32698.08
+  },
+  "magaza": "İtopya",
+  "model": "MSI Spatium M560",
+  "tb": 2,
+  "url": "https://www.itopya.com/msi-2tb-spatium-m560-gen5-m2-2280-ssd-10300mb-okuma-8700mb-yazma_u29898"
+ },
+ "m:https://www.itopya.com/samsung-1tb-9100-pro-gen5-nvme-m2-ssd-14700mb-okuma-13300mb-yazma_u28776": {
+  "ad": "SAMSUNG 1TB 9100 PRO Gen5 NVMe M.2 SSD 14.700MB Okuma / 13.300MB Yazma",
+  "f": {
+   "2026-11-29": 18155.44
+  },
+  "magaza": "İtopya",
+  "model": "Samsung 9100 PRO",
+  "tb": 1,
+  "url": "https://www.itopya.com/samsung-1tb-9100-pro-gen5-nvme-m2-ssd-14700mb-okuma-13300mb-yazma_u28776"
+ },
+ "m:https://www.itopya.com/samsung-1tb-990-gen4-nvme-m2-ssd-7150mb-okuma-6450mb-yazma_u33937": {
+  "ad": "SAMSUNG 1TB 990 Gen4 NVMe M.2 SSD 7150MB Okuma / 6450MB Yazma",
+  "f": {
+   "2026-11-29": 17290.84
+  },
+  "magaza": "İtopya",
+  "model": "Samsung 990",
+  "tb": 1,
+  "url": "https://www.itopya.com/samsung-1tb-990-gen4-nvme-m2-ssd-7150mb-okuma-6450mb-yazma_u33937"
+ },
+ "m:https://www.itopya.com/samsung-2tb-9100-pro-gen5-heatsink-nvme-m2-ssd-14700mb-okuma-13400mb-yazma_u29235": {
+  "ad": "SAMSUNG 2TB 9100 PRO Gen5 Heatsink NVMe M.2 SSD 14.700MB Okuma / 13.400MB Yazma",
+  "f": {
+   "2026-11-29": 39057.88
+  },
+  "magaza": "İtopya",
+  "model": "Samsung 9100 PRO",
+  "tb": 2,
+  "url": "https://www.itopya.com/samsung-2tb-9100-pro-gen5-heatsink-nvme-m2-ssd-14700mb-okuma-13400mb-yazma_u29235"
+ },
+ "m:https://www.itopya.com/samsung-2tb-9100-pro-gen5-nvme-m2-ssd-14700mb-okuma-13400mb-yazma_u28777": {
+  "ad": "SAMSUNG 2TB 9100 PRO Gen5 NVMe M.2 SSD 14.700MB Okuma / 13.400MB Yazma",
+  "f": {
+   "2026-11-29": 42219.36
+  },
+  "magaza": "İtopya",
+  "model": "Samsung 9100 PRO",
+  "tb": 2,
+  "url": "https://www.itopya.com/samsung-2tb-9100-pro-gen5-nvme-m2-ssd-14700mb-okuma-13400mb-yazma_u28777"
+ },
+ "m:https://www.itopya.com/samsung-2tb-990-gen4-nvme-m2-ssd-7250mb-okuma-6450mb-yazma_u33938": {
+  "ad": "SAMSUNG 2TB 990 Gen4 NVMe M.2 SSD 7250MB Okuma / 6450MB Yazma",
+  "f": {
+   "2026-11-29": 34204.5
+  },
+  "magaza": "İtopya",
+  "model": "Samsung 990",
+  "tb": 2,
+  "url": "https://www.itopya.com/samsung-2tb-990-gen4-nvme-m2-ssd-7250mb-okuma-6450mb-yazma_u33938"
+ },
+ "m:https://www.itopya.com/samsung-2tb-990-pro-nvme-20-gen4-heatsink-m2-2280-ssd-7540mb-okuma-6900mb-yazma_u22805": {
+  "ad": "SAMSUNG 2TB 990 PRO NVMe 2.0 Gen4 HeatSink M.2 2280 SSD ( 7540MB Okuma / 6900MB Yazma)",
+  "f": {
+   "2026-11-29": 30877.84
+  },
+  "magaza": "İtopya",
+  "model": "Samsung 990 PRO",
+  "tb": 2,
+  "url": "https://www.itopya.com/samsung-2tb-990-pro-nvme-20-gen4-heatsink-m2-2280-ssd-7540mb-okuma-6900mb-yazma_u22805"
+ },
+ "m:https://www.itopya.com/samsung-2tb-990-pro-nvme-20-gen4-m2-2280-ssd-7450mb-okuma-6900mb-yazma_u20616": {
+  "ad": "SAMSUNG 2TB 990 Pro NVMe 2.0 Gen4 M.2 2280 SSD (7450MB Okuma / 6900MB Yazma)",
+  "f": {
+   "2026-11-29": 34233.39
+  },
+  "magaza": "İtopya",
+  "model": "Samsung 990 PRO",
+  "tb": 2,
+  "url": "https://www.itopya.com/samsung-2tb-990-pro-nvme-20-gen4-m2-2280-ssd-7450mb-okuma-6900mb-yazma_u20616"
  }
 }
