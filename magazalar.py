@@ -8,6 +8,19 @@ import time
 
 from bs4 import BeautifulSoup
 
+class Engel(Exception):
+    """Site bizi engelledi (403/429)."""
+
+
+def oturum_ac(yedek):
+    """Tarayıcı gibi görünen oturum (bazı siteler sunucu isteklerini engelliyor). Yoksa normal oturum."""
+    try:
+        from curl_cffi import requests as creq
+        return creq.Session(impersonate="chrome")
+    except Exception:
+        return yedek
+
+
 STOK_YOK = re.compile(r"t[üu]kendi|stokta yok|stok yok|gelince haber", re.IGNORECASE)
 
 
@@ -23,6 +36,8 @@ def _gez(oturum, ilk_url, sayfa_url, ayikla, en_fazla=25):
     """Sayfa sayfa gezer; yeni ürün gelmeyince durur."""
     gorulen, sonuc = set(), []
     for n in range(1, en_fazla + 1):
+        if n > 1 and not sayfa_url:   # tek sayfada hepsi geliyor
+            break
         url = ilk_url if n == 1 else sayfa_url.format(n=n)
         try:
             r = oturum.get(url, timeout=25)
@@ -32,6 +47,8 @@ def _gez(oturum, ilk_url, sayfa_url, ayikla, en_fazla=25):
         if r.status_code != 200:
             if n == 1:
                 print(f"  uyarı: {url} -> {r.status_code}")
+                if r.status_code in (403, 429, 503):
+                    raise Engel(r.status_code)
             break
         yeni = 0
         for ad, fiyat, link, stokta in ayikla(BeautifulSoup(r.content, "html.parser")):
@@ -98,9 +115,8 @@ MAGAZALAR = {
     },
     "İtopya": {
         # İtopya'da ?pg=N ilk N sayfayı birden getiriyor; pg=40 ile hepsi tek seferde gelir
-        "ssd": ("https://www.itopya.com/ssd_k20?pg=40", "https://www.itopya.com/ssd_k20?pg=40"),
-        "kasa": ("https://www.itopya.com/bilgisayar-kasalari_k16?pg=40",
-                 "https://www.itopya.com/bilgisayar-kasalari_k16?pg=40"),
+        "ssd": ("https://www.itopya.com/ssd_k20?pg=40", None),
+        "kasa": ("https://www.itopya.com/bilgisayar-kasalari_k16?pg=40", None),
         "ayikla": _itopya,
     },
     "Vatan": {
@@ -113,13 +129,18 @@ MAGAZALAR = {
 }
 
 
-def tara(oturum, tur):
-    """tur: 'ssd' ya da 'kasa'. [{'magaza','ad','fiyat','url'}, ...] döndürür."""
-    hepsi = []
+def tara(oturum, tur, atla=()):
+    """tur: 'ssd' ya da 'kasa'. ([{'magaza','ad','fiyat','url'}, ...], {engelleyen mağazalar}) döndürür."""
+    hepsi, engelli = [], set()
     for magaza, ay in MAGAZALAR.items():
+        if magaza in atla:
+            continue
         ilk, sonraki = ay[tur]
         try:
             liste = _gez(oturum, ilk, sonraki, ay["ayikla"])
+        except Engel:
+            engelli.add(magaza)
+            liste = []
         except Exception as e:  # bir mağaza bozulursa diğerleri yine taransın
             print(f"  {magaza} {tur} taranamadı: {e}")
             liste = []
@@ -127,4 +148,4 @@ def tara(oturum, tur):
             x["magaza"] = magaza
         print(f"  {magaza} {tur}: {len(liste)} stokta ürün")
         hepsi += liste
-    return hepsi
+    return hepsi, engelli

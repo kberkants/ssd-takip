@@ -32,6 +32,7 @@ UA = {
     "Accept-Language": "tr-TR,tr;q=0.9",
 }
 KURU = "--kuru" in sys.argv
+KASA_ARA_DK = 15   # kasalar kaç dakikada bir taransın
 OTURUM = requests.Session()
 OTURUM.headers.update(UA)
 
@@ -53,8 +54,18 @@ def oku(dosya, bos):
 
 
 def yaz(dosya, veri):
+    """Önce geçici dosyaya yazar, sonra yerine koyar: yazarken kesilirse eski dosya bozulmaz."""
     VERI.mkdir(exist_ok=True)
-    dosya.write_text(json.dumps(veri, ensure_ascii=False, indent=1, sort_keys=True), encoding="utf-8")
+    gecici = dosya.with_suffix(".tmp")
+    gecici.write_text(json.dumps(veri, ensure_ascii=False, indent=1, sort_keys=True), encoding="utf-8")
+    os.replace(gecici, dosya)
+
+
+def bag(url, metin):
+    """Telegram için güvenli bağlantı."""
+    if not str(url).startswith(("http://", "https://")):
+        return escape(metin)
+    return f'<a href="{escape(url, quote=True)}">{escape(metin)}</a>'
 
 
 def tl(x):
@@ -69,19 +80,23 @@ def fiyat_coz(metin):
     return float(m.group(1).replace(".", "") + "." + m.group(2))
 
 
-def getir(url, deneme=3):
-    """Sayfayı getirir. Yönlendirme (sayfa bitti) ya da hata olursa None."""
+def getir(url, deneme=3, yonlendir=False):
+    """Sayfayı getirir. Sayfa yoksa (yonlendir=False iken yönlendirme = liste bitti) None.
+    3 denemede de alınamazsa RuntimeError."""
     for i in range(deneme):
+        bekle = 3 * (i + 1)
         try:
-            r = OTURUM.get(url, timeout=25, allow_redirects=False)
+            r = OTURUM.get(url, timeout=25, allow_redirects=yonlendir)
             if r.status_code == 200:
                 return BeautifulSoup(r.content, "html.parser")
-            if r.status_code in (301, 302, 404):
+            if r.status_code in (301, 302, 404, 410):
                 return None
             print(f"  uyarı: {url} -> {r.status_code}")
+            if r.status_code == 429:   # "çok hızlı geliyorsun": daha uzun bekle
+                bekle = 20 * (i + 1)
         except requests.RequestException as e:
             print(f"  uyarı: {url} -> {e}")
-        time.sleep(3 * (i + 1))
+        time.sleep(bekle)
     raise RuntimeError(f"Sayfa alınamadı: {url}")
 
 
@@ -137,7 +152,7 @@ def kategori_tara():
 
 def urun_detay(url):
     """Ürün sayfasındaki mağazaları (ucuzdan pahalıya) döndürür."""
-    soup = getir(url)
+    soup = getir(url, yonlendir=True)
     if soup is None:
         return []
     saticilar = []
@@ -159,7 +174,8 @@ def urun_detay(url):
         else:
             magaza = kutu.get_text(" ", strip=True) if kutu else "?"
         stok = li.select_one(".stock_v8")
-        stokta = stok is None or "stokta" in stok.get_text().lower()
+        st = stok.get_text(" ").lower() if stok else "stokta"
+        stokta = "stokta" in st and not re.search(r"yok|değil|tükendi", st)
         if f and stokta:
             saticilar.append((f, magaza))
     saticilar.sort()
@@ -222,7 +238,7 @@ def kasa_tara(gecmis, durum, bugun):
             except RuntimeError as e:
                 print("  kasa atlandı:", e)
                 continue
-            time.sleep(1.5)
+            time.sleep(2.5)
             if not saticilar:
                 continue
             fiyat, magaza = saticilar[0]
@@ -239,12 +255,10 @@ def kasa_tara(gecmis, durum, bugun):
             # kasada hatırlatma seyrek: sadece fiyat %2 daha düşerse ya da 7 gün geçerse
             if tur and bildirilsin_mi(pid, fiyat, durum, tekrar_saat=24 * 7):
                 print(f"KASA FIRSAT: {ad} {tl(fiyat)}")
-                telegram(mesaj_kasa(model, notu, ad, url, tur, ortanca, saticilar))
-                durum["bildirilen"][pid] = {"fiyat": fiyat, "zaman": simdi().isoformat()}
+                if telegram(mesaj_kasa(model, notu, ad, url, tur, ortanca, saticilar)):
+                    durum["bildirilen"][pid] = {"fiyat": fiyat, "zaman": simdi().isoformat()}
 
-            kayit = gecmis.setdefault(pid, {"f": {}})
-            kayit.update({"ad": ad, "model": model, "tur": "kasa", "url": url})
-            kayit["f"][bugun] = min(fiyat, kayit["f"].get(bugun, fiyat))
+            kaydet(gecmis, pid, bugun, fiyat, ad=ad, model=model, tur="kasa", url=url)
     print(f"Taranan kasa: {len(sonuc)}")
     return sonuc
 
@@ -261,7 +275,7 @@ def mesaj_kasa(model, notu, ad, url, tur, ortanca, saticilar):
         oran = (1 - saticilar[0][0] / ortanca) * 100
         satirlar.append(f"Son 30 gün ortanca fiyat: {tl(ortanca)} (şu an %{oran:.0f} "
                         f"{'düşük' if oran >= 0 else 'yüksek'})")
-    satirlar += ["", f"🔗 <a href=\"{url}\">Tüm mağazaları gör (Akakçe)</a>"]
+    satirlar += ["", "🔗 " + bag(url, "Tüm mağazaları gör (Akakçe)")]
     return "\n".join(satirlar)
 
 
@@ -289,12 +303,27 @@ def mesaj_firsat(u, tur, ortanca, saticilar):
                         f"{'düşük' if oran >= 0 else 'yüksek'})")
         if u["fiyat"] < ortanca * 0.6:
             satirlar.append("⚠️ Fiyat şüpheli derecede düşük. Satıcının puanına ve yorumlarına bak.")
-    satirlar += ["", f"🔗 <a href=\"{u['url']}\">Tüm mağazaları gör (Akakçe)</a>"]
+    satirlar += ["", "🔗 " + bag(u["url"], "Tüm mağazaları gör (Akakçe)")]
     return "\n".join(satirlar)
 
 
-def mesaj_ozet(urunler, gecmis, kasalar=()):
+def saglik_satiri(durum):
+    zamanlar = sorted(datetime.fromisoformat(t) for t in durum.get("taramalar", []))
+    if not zamanlar:
+        return None
+    noktalar = [simdi() - timedelta(hours=24)] + zamanlar
+    bosluk = max((b - a).total_seconds() / 60 for a, b in zip(noktalar, noktalar[1:]))
+    return f"Son 24 saatte {len(zamanlar)} tarama, en uzun ara {bosluk:.0f} dk"
+
+
+def mesaj_ozet(urunler, gecmis, kasalar=(), durum=None):
     satirlar = ["📊 <b>Günlük özet</b>", f"Takip edilen SSD: {len(urunler)} · kasa: {len(kasalar)}"]
+    if durum:
+        if saglik_satiri(durum):
+            satirlar.append("🩺 " + saglik_satiri(durum))
+        kalici = sorted(m for m, k in durum.get("magaza_engel", {}).items() if k["sayi"] >= ENGEL_SINIRI)
+        if kalici:
+            satirlar.append("🚫 Buluttan bakılamayan mağazalar: " + ", ".join(kalici))
     for tb in sorted(ayarlar.BUTCE):
         for siniflar, adet, baslik, butceler in (("AB", 4, "Sağlam (A/B)", ayarlar.BUTCE),
                                                   ("C", 2, "Ucuz (C)", ayarlar.BUTCE_C)):
@@ -305,7 +334,7 @@ def mesaj_ozet(urunler, gecmis, kasalar=()):
             satirlar += ["", f"<b>{tb} TB {baslik}</b>, bütçe {tl(butceler[tb])}:"]
             for u in liste[:adet]:
                 yer = f" ({escape(u['magaza'])})" if u.get("magaza") else ""
-                satirlar.append(f"• <a href=\"{u['url']}\">{escape(u['model'])}</a> [{u['sinif']}]{yer}: {tl(u['fiyat'])}")
+                satirlar.append(f"• {bag(u['url'], u['model'])} [{u['sinif']}]{yer}: {tl(u['fiyat'])}")
             if not liste:
                 satirlar.append("• (bulunamadı)")
     if kasalar:
@@ -315,7 +344,7 @@ def mesaj_ozet(urunler, gecmis, kasalar=()):
             if k["model"] not in enucuz or k["fiyat"] < enucuz[k["model"]]["fiyat"]:
                 enucuz[k["model"]] = k
         for k in sorted(enucuz.values(), key=lambda k: k["fiyat"]):
-            satirlar.append(f"• <a href=\"{k['url']}\">{escape(k['ad'])}</a>: {tl(k['fiyat'])}")
+            satirlar.append(f"• {bag(k['url'], k['ad'])}: {tl(k['fiyat'])}")
     return "\n".join(satirlar)
 
 
@@ -362,7 +391,7 @@ def mesaj_magaza(baslik, ad, bilgi, x, akakce_min, hedef_yazi, ortanca):
     if ortanca:
         o = (1 - x["fiyat"] / ortanca) * 100
         satirlar.append(f"Son 30 gün ortanca fiyat: {tl(ortanca)} (şu an %{o:.0f} {'düşük' if o >= 0 else 'yüksek'})")
-    satirlar += ["", f"🔗 <a href=\"{x['url']}\">Ürün sayfası ({escape(x['magaza'])})</a>",
+    satirlar += ["", "🔗 " + bag(x["url"], f"Ürün sayfası ({x['magaza']})"),
                  f"Mağaza sitedeki ad: {escape(x['ad'])}"]
     return "\n".join(satirlar)
 
@@ -373,17 +402,55 @@ def kaydet(gecmis, pid, bugun, fiyat, **bilgi):
     kayit["f"][bugun] = min(fiyat, kayit["f"].get(bugun, fiyat))
 
 
-def magaza_tara(urunler, kasalar, gecmis, durum, bugun):
+MAGAZA_OTURUM = None
+ENGEL_SINIRI = 3        # art arda bu kadar turda engellenen mağaza...
+ENGEL_ARA_DK = 60       # ...ancak saatte bir yeniden denenir
+
+
+def magaza_engel_kontrol(durum, engelli, denenen):
+    """Engel sayaçlarını günceller; bir mağaza ilk kez sürekli engellenirse günde bir uyarı yollar."""
+    kayit = durum.setdefault("magaza_engel", {})
+    for m in denenen:
+        k = kayit.setdefault(m, {"sayi": 0, "son": ""})
+        k["son"] = simdi().isoformat()
+        k["sayi"] = k["sayi"] + 1 if m in engelli else 0
+    kalici = sorted(m for m, k in kayit.items() if k["sayi"] >= ENGEL_SINIRI)
+    bugun = simdi().strftime("%Y-%m-%d")
+    if kalici and durum.get("magaza_uyari") != bugun:
+        if telegram("⚠️ Şu mağazalar bulut sunucusunu engelliyor, oralara bakamıyorum: "
+                    + ", ".join(kalici) + ".\nAkakçe taraması normal devam ediyor. Saatte bir yeniden deneyeceğim."):
+            durum["magaza_uyari"] = bugun
+
+
+def magaza_atlanacak(durum):
+    """Sürekli engelleyen ve son denemesinden beri 1 saat geçmemiş mağazalar."""
+    atla = set()
+    for m, k in durum.get("magaza_engel", {}).items():
+        if k["sayi"] >= ENGEL_SINIRI and k["son"]:
+            if simdi() - datetime.fromisoformat(k["son"]) < timedelta(minutes=ENGEL_ARA_DK):
+                atla.add(m)
+    return atla
+
+
+def magaza_tara(urunler, kasalar, gecmis, durum, bugun, kasa_da=True):
     """Sinerji, İtopya ve Vatan'daki listedeki SSD ve kasaları bulur, fırsat varsa bildirir."""
+    global MAGAZA_OTURUM
     import magazalar
+    if MAGAZA_OTURUM is None:
+        MAGAZA_OTURUM = magazalar.oturum_ac(OTURUM)
     ek_ssd, ek_kasa = [], []
+    atla = magaza_atlanacak(durum)
+    denenen = [m for m in magazalar.MAGAZALAR if m not in atla]
+    if atla:
+        print("  engelli olduğu için bu tur atlanan mağazalar:", ", ".join(sorted(atla)))
 
     # --- SSD ---
     akakce_ssd = {}
     for u in urunler.values():
         k = (u["model"], u["tb"])
         akakce_ssd[k] = min(u["fiyat"], akakce_ssd.get(k, u["fiyat"]))
-    for x in magazalar.tara(OTURUM, "ssd"):
+    liste, engelli = magazalar.tara(MAGAZA_OTURUM, "ssd", atla)
+    for x in liste:
         tb = kapasite_bul(x["ad"])
         m = model_bul(sade_ad(x["ad"])) if tb in ayarlar.BUTCE else None
         if not m:
@@ -402,9 +469,9 @@ def magaza_tara(urunler, kasalar, gecmis, durum, bugun):
                      + f"{m['hiz']:,} MB/s".replace(",", ".") + f" · {SINIF_ADI[m['sinif']]}"]
             if m["sinif"] == "C":
                 bilgi.append("ℹ️ Oyun deposu için iyi, ana disk (Windows) için önerilmez.")
-            telegram(mesaj_magaza(baslik, f"{m['model']} {tb} TB", bilgi, x, akakce_min,
-                                  f"Bütçen: {tl(b)}", ortanca))
-            durum["bildirilen"][pid] = {"fiyat": x["fiyat"], "zaman": simdi().isoformat()}
+            if telegram(mesaj_magaza(baslik, f"{m['model']} {tb} TB", bilgi, x, akakce_min,
+                                     f"Bütçen: {tl(b)}", ortanca)):
+                durum["bildirilen"][pid] = {"fiyat": x["fiyat"], "zaman": simdi().isoformat()}
         kaydet(gecmis, pid, bugun, x["fiyat"], ad=x["ad"], model=m["model"], tb=tb, url=x["url"],
                magaza=x["magaza"])
 
@@ -413,7 +480,9 @@ def magaza_tara(urunler, kasalar, gecmis, durum, bugun):
     akakce_kasa = {}
     for k in kasalar:
         akakce_kasa[k["model"]] = min(k["fiyat"], akakce_kasa.get(k["model"], k["fiyat"]))
-    for x in magazalar.tara(OTURUM, "kasa"):
+    liste, engelli2 = magazalar.tara(MAGAZA_OTURUM, "kasa", atla | engelli) if kasa_da else ([], set())
+    engelli |= engelli2
+    for x in liste:
         if re.search(r"\b\d{3,4}\s?W\b", x["ad"], re.IGNORECASE):   # güç kaynaklı paketleri atla
             continue
         model = next((md for md, desen in ayarlar.KASA_DESEN.items()
@@ -428,14 +497,16 @@ def magaza_tara(urunler, kasalar, gecmis, durum, bugun):
         if tur and bildirilsin_mi(pid, x["fiyat"], durum, tekrar_saat=24 * 7):
             print(f"MAĞAZA KASA FIRSAT: {x['magaza']} {x['ad']} {tl(x['fiyat'])}")
             baslik = "🎯 <b>KASA HEDEF FİYATTA</b>" if tur == "butce" else "📉 <b>KASADA GERÇEK İNDİRİM</b>"
-            telegram(mesaj_magaza(baslik, model, [f"ℹ️ {escape(notlar.get(model, ''))}"], x, akakce_min,
-                                  f"Hedef: {tl(ayarlar.KASA_HEDEF)} · Üst sınır: {tl(ayarlar.KASA_TAVAN)}",
-                                  ortanca))
-            durum["bildirilen"][pid] = {"fiyat": x["fiyat"], "zaman": simdi().isoformat()}
+            if telegram(mesaj_magaza(baslik, model, [f"ℹ️ {escape(notlar.get(model, ''))}"], x, akakce_min,
+                                     f"Hedef: {tl(ayarlar.KASA_HEDEF)} · Üst sınır: {tl(ayarlar.KASA_TAVAN)}",
+                                     ortanca)):
+                durum["bildirilen"][pid] = {"fiyat": x["fiyat"], "zaman": simdi().isoformat()}
         kaydet(gecmis, pid, bugun, x["fiyat"], ad=x["ad"], model=model, tur="kasa", url=x["url"],
                magaza=x["magaza"])
 
-    print(f"Mağazalarda listedeki SSD: {len(ek_ssd)}, kasa: {len(ek_kasa)}")
+    magaza_engel_kontrol(durum, engelli, denenen)
+    print(f"Mağazalarda listedeki SSD: {len(ek_ssd)}, kasa: {len(ek_kasa)}"
+          + (f" (engelleyen: {', '.join(sorted(engelli))})" if engelli else ""))
     return ek_ssd, ek_kasa
 
 
@@ -447,12 +518,19 @@ def telegram(metin):
     sohbet = os.environ.get("TELEGRAM_CHAT_ID") or yerel.get("TELEGRAM_CHAT_ID")
     if KURU or not token or not sohbet:
         print("----- (gönderilmedi, sadece ekrana) -----\n" + re.sub(r"<[^>]+>", "", metin) + "\n")
-        return
-    r = requests.post(f"https://api.telegram.org/bot{token}/sendMessage", timeout=20, data={
-        "chat_id": sohbet, "text": metin, "parse_mode": "HTML", "disable_web_page_preview": "true",
-    })
-    if not r.ok:
-        print("Telegram hatası:", r.status_code, r.text[:200])
+        return True
+    for deneme in range(2):
+        try:
+            r = requests.post(f"https://api.telegram.org/bot{token}/sendMessage", timeout=20, data={
+                "chat_id": sohbet, "text": metin, "parse_mode": "HTML", "disable_web_page_preview": "true",
+            })
+            if r.ok:
+                return True
+            print("Telegram hatası:", r.status_code, r.text[:200])
+        except requests.RequestException as e:
+            print("Telegram bağlantı hatası:", str(e).replace(token, "***"))
+        time.sleep(5)
+    return False
 
 
 # ---------- ana akış ----------
@@ -468,51 +546,75 @@ def main():
             raise RuntimeError("Akakçe sayfası boş geldi (site değişmiş ya da engellemiş olabilir).")
     except Exception as e:
         print("HATA:", e)
-        if durum.get("son_hata") != bugun:
-            telegram(f"⚠️ SSD botu bugün Akakçe'yi tarayamadı.\n{escape(str(e))[:300]}")
-            durum["son_hata"] = bugun
+        if durum.get("son_hata") != bugun and not KURU:
+            if telegram(f"⚠️ SSD botu bugün Akakçe'yi tarayamadı.\n{escape(str(e))[:300]}"):
+                durum["son_hata"] = bugun
             yaz(DURUM_DOSYA, durum)
         return False
 
     for pid, u in urunler.items():
         tur, ortanca = degerlendir(pid, u, gecmis)
         if tur and bildirilsin_mi(pid, u["fiyat"], durum):
-            saticilar = urun_detay(u["url"])
+            try:
+                saticilar = urun_detay(u["url"])
+            except RuntimeError as e:   # sayfa açılmadıysa liste fiyatıyla devam et
+                print("  ürün sayfası alınamadı:", e)
+                saticilar = None
             time.sleep(1.5)
-            if saticilar:
+            if saticilar == []:          # sayfa açıldı ama stokta satıcı yok
+                tur = None
+            elif saticilar:
                 u["fiyat"] = saticilar[0][0]   # güncel ve stokta olan en ucuz fiyat
                 tur, ortanca = degerlendir(pid, u, gecmis)
+                if tur and not bildirilsin_mi(pid, u["fiyat"], durum):
+                    tur = None
             if tur:
                 print(f"FIRSAT: {u['ad']} {tl(u['fiyat'])}")
-                telegram(mesaj_firsat(u, tur, ortanca, saticilar))
-                durum["bildirilen"][pid] = {"fiyat": u["fiyat"], "zaman": simdi().isoformat()}
+                if telegram(mesaj_firsat(u, tur, ortanca, saticilar or [])):
+                    durum["bildirilen"][pid] = {"fiyat": u["fiyat"], "zaman": simdi().isoformat()}
 
-        kayit = gecmis.setdefault(pid, {"f": {}})
-        kayit.update({"ad": u["ad"], "model": u["model"], "tb": u["tb"], "url": u["url"]})
-        kayit["f"][bugun] = min(u["fiyat"], kayit["f"].get(bugun, u["fiyat"]))
+        kaydet(gecmis, pid, bugun, u["fiyat"], ad=u["ad"], model=u["model"], tb=u["tb"], url=u["url"])
 
-    kasalar = kasa_tara(gecmis, durum, bugun) if getattr(ayarlar, "KASALAR", None) else []
+    # kasalar 15 dakikada bir (fiyatları dakikada tükenmez, Akakçe'yi de yormayalım)
+    kasa_zamani = ("--ozet" in sys.argv or not durum.get("son_kasa")
+                   or simdi() - datetime.fromisoformat(durum["son_kasa"]) >= timedelta(minutes=KASA_ARA_DK - 1))
+    if getattr(ayarlar, "KASALAR", None) and kasa_zamani:
+        kasalar = kasa_tara(gecmis, durum, bugun)
+        durum["son_kasa"] = simdi().isoformat()
+        durum["kasa_son_liste"] = kasalar
+    else:
+        kasalar = durum.get("kasa_son_liste", [])
 
     ozet_urunler = dict(urunler)
     if getattr(ayarlar, "MAGAZA_TARA", False):
         try:
-            ek_ssd, ek_kasa = magaza_tara(urunler, kasalar, gecmis, durum, bugun)
+            ek_ssd, ek_kasa = magaza_tara(urunler, kasalar, gecmis, durum, bugun, kasa_da=kasa_zamani)
             ozet_urunler.update({"m:" + u["url"]: u for u in ek_ssd})
             kasalar = kasalar + ek_kasa
         except Exception as e:   # mağaza sitesi bozulursa Akakçe taraması yine de kaydedilsin
             print("Mağaza taraması hatası:", e)
 
-    # 120 günden eski kayıtları sil
+    # 120 günden eski fiyatları, boş kalan ürünleri ve 30 günden eski bildirim kayıtlarını sil
     sinir = (simdi() - timedelta(days=120)).strftime("%Y-%m-%d")
-    for kayit in gecmis.values():
-        kayit["f"] = {k: v for k, v in kayit["f"].items() if k >= sinir}
+    for pid in list(gecmis):
+        gecmis[pid]["f"] = {k: v for k, v in gecmis[pid]["f"].items() if k >= sinir}
+        if not gecmis[pid]["f"]:
+            del gecmis[pid]
+    eski = simdi() - timedelta(days=30)
+    durum["bildirilen"] = {k: v for k, v in durum["bildirilen"].items()
+                           if datetime.fromisoformat(v["zaman"]) >= eski}
+
+    # bot sağlığı: son 24 saatteki taramalar
+    gun_once = simdi() - timedelta(hours=24)
+    durum["taramalar"] = [t for t in durum.get("taramalar", []) if datetime.fromisoformat(t) >= gun_once]
+    durum["taramalar"].append(simdi().isoformat())
 
     if "--ozet" in sys.argv or (simdi().hour >= ayarlar.GUNLUK_OZET_SAATI and durum.get("son_ozet") != bugun):
-        telegram(mesaj_ozet(ozet_urunler, gecmis, kasalar))
-        durum["son_ozet"] = bugun
+        if telegram(mesaj_ozet(ozet_urunler, gecmis, kasalar, durum)):
+            durum["son_ozet"] = bugun
 
-    yaz(GECMIS_DOSYA, gecmis)
-    if not KURU:   # deneme çalıştırması "bildirildi" sayılmasın
+    if not KURU:   # deneme çalıştırması kayıtları değiştirmesin
+        yaz(GECMIS_DOSYA, gecmis)
         yaz(DURUM_DOSYA, durum)
     return True
 

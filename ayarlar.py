@@ -53,7 +53,7 @@ MODELLER = [
     ("Patriot Viper VP4300",       r"^(?!.*Lite).*VP4300",         "A", 4, 7400),
     ("Kioxia Exceria PRO",         r"Exceria PRO(?! G2)",              "A", 4, 7300),
     ("Gigabyte Aorus Gen4 7000s",  r"Aorus.*7000",                     "A", 4, 7000),
-    ("TeamGroup Cardea A440 Pro",  r"A440",                            "A", 4, 7400),
+    ("TeamGroup Cardea A440 Pro",  r"^(?!.*Lite).*A440",               "A", 4, 7400),
     # --- Gen5, A sınıfı ---
     ("Samsung 9100 PRO",           r"Samsung 9100 PRO",                "A", 5, 14700),
     ("WD Black SN8100",            r"SN8100|Optimus GX Pro 8100",      "A", 5, 14900),
