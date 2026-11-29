@@ -32,37 +32,51 @@ B_SINIFI_DAHIL = True
 C_SINIFI_DAHIL = False   # 30.11.2026: QLC diskler uzun ömür önceliği nedeniyle çıkarıldı
 
 # Takip edilen modeller. Akakçe'deki resmi ürün adına göre eşleşir (büyük/küçük harf fark etmez).
-# 30.11.2026'da "SSD ve Kasa Listesi Denetimi" raporuna göre temizlendi: üretimi biten (Crucial),
-# arıza şikayetli (InnoGrit IG5236), ısınan 1. nesil Gen5 (Phison E26) ve stoksuz modeller çıkarıldı.
-# A = DRAM önbellekli, TLC, uzun ömürlü; en sağlam sınıf. (Gen5 olanlar yeni nesil, serin çalışan kontrolcüler.)
-# B = DRAM'siz ama kaliteli TLC; oyun ve günlük kullanım için çok iyi.
-# C sınıfı (QLC) çıkarıldı: öncelik yıllarca sorunsuz kullanım.
-# SanDisk Optimus = WD'nin 2026'daki yeni adı (aynı disk), ikisi birlikte aranır.
+# 30.11.2026: NewMaxx "SSD Comparison" tablosu (8 Ekim 2026) temel alındı. Sadece iyi olanlar seçildi:
+#   Flagship / Gen5 Flagship (DRAM'li) ve Mid-Grade / Gen5 Mid-Grade (DRAM'siz) içinden sadece TLC olanlar.
+#   Çıkarılanlar: QLC ve "TLC, QLC" karışık modeller, Entry-Level ve Trash, sorunlu InnoGrit IG5236
+#   kontrolcülüler, çok ısınan 1. nesil Gen5 (Phison E26), az bilinen markaların YMTC bellekli modelleri.
+#   Tabloda TLC yazan Kioxia Exceria G3 aslında QLC (Kioxia'nın kendi açıklaması), o da çıkarıldı.
+# A = DRAM önbellekli TLC, en sağlam sınıf. B = DRAM'siz ama kaliteli TLC.
+# "TR'de yok" yazanlar Akakçe'de şu an satılmıyor; gelirse bot yakalasın diye listede.
 MODELLER = [
-    # --- A sınıfı, Gen5 (verimli yeni nesil) ---
-    ("Kioxia Exceria PRO G2",       r"Exceria PRO G2",                          "A", 5, 14900),
-    ("Kingston Fury Renegade G5",   r"Renegade G5|Renegade(?=.*(Gen ?5|PCIe 5))", "A", 5, 14700),
+    # --- A sınıfı, Gen5 (Gen5 Flagship) ---
+    ("Kioxia Exceria PRO G2",       r"Exceria PRO G2",                          "A", 5, 14400),
+    ("Kingston Fury Renegade G5",   r"Renegade G5|Renegade(?=.*(Gen ?5|PCIe 5))", "A", 5, 14200),
     ("Samsung 9100 PRO",            r"Samsung 9100 PRO",                        "A", 5, 14700),
-    ("MSI Spatium M571 DLP",        r"Spatium M571",                            "A", 5, 14500),
     ("WD Black SN8100 / Optimus GX PRO 8100", r"SN8100|Optimus GX Pro 8100",    "A", 5, 14900),
     ("Lexar NM1090 PRO",            r"NM1090 ?PRO",                             "A", 5, 14000),
-    ("XPG Mars 980 Blade",          r"Mars 980 Blade",                          "A", 5, 14000),
-    # --- A sınıfı, Gen4 ---
+    ("Crucial T710",                r"Crucial T710",                            "A", 5, 14900),
+    ("Corsair MP700 PRO XT",        r"MP700 PRO XT",                            "A", 5, 14900),   # TR'de yok
+    ("PNY CS3250",                  r"CS3250",                                  "A", 5, 14900),   # TR'de yok
+    ("SK Hynix Platinum P51",       r"Platinum P51",                            "A", 5, 14700),   # TR'de yok
+    # --- A sınıfı, Gen4 (Flagship) ---
     ("Samsung 990 PRO",             r"Samsung 990 PRO",                         "A", 4, 7450),
-    ("MSI Spatium M480 Pro",        r"Spatium M480 Pro",                        "A", 4, 7400),
-    ("Kingston KC3000",             r"KC3000",                                  "A", 4, 7000),
-    ("Kingston Fury Renegade",      r"^(?!.*(G5|Gen ?5|PCIe 5)).*Kingston.*Renegade", "A", 4, 7300),
-    ("Corsair MP600 PRO NH",        r"MP600 PRO NH",                            "A", 4, 7000),
     ("WD Black SN850X / Optimus GX PRO 850X", r"SN850X|Optimus GX Pro 850X",    "A", 4, 7300),
-    # --- B sınıfı (DRAM'siz, kaliteli TLC) ---
-    ("Kioxia Exceria Plus G3",      r"Exceria Plus G3",                         "B", 4, 5000),
-    ("WD Blue SN5000",              r"SN5000\b",                                "B", 4, 5150),
+    ("Kingston Fury Renegade",      r"^(?!.*(G5|Gen ?5|PCIe 5)).*Kingston.*Renegade", "A", 4, 7300),
+    ("MSI Spatium M480 Pro",        r"Spatium M480 Pro",                        "A", 4, 7400),
+    ("Crucial T500",                r"Crucial T500",                            "A", 4, 7400),
+    ("Kioxia Exceria (E18, DRAM)",   r"^(?!.*\b(SATA|PRO|Plus|G\d|Basic)\b).*Kioxia.*Exceria", "A", 4, 6200),
+    ("ADATA Legend 960",            r"Legend 960",                              "A", 4, 7400),    # TR'de yok
+    ("Addlink A95",                 r"Addlink A95",                             "A", 4, 7400),    # TR'de yok
+    ("PNY XLR8 CS3140",             r"CS3140",                                  "A", 4, 7500),    # TR'de yok
+    ("Seagate Game Drive PS5",      r"Game Drive",                              "A", 4, 7300),    # TR'de yok
+    ("Silicon Power XS70",          r"Silicon Power.*XS70",                     "A", 4, 7300),    # TR'de yok
+    ("TeamGroup A440",              r"^(?!.*Lite).*A440",                       "A", 4, 7200),    # TR'de yok
+    # --- B sınıfı, Gen5 (Gen5 Mid-Grade, Phison E31T + TLC) ---
     ("Kioxia Exceria Plus G4",      r"Exceria Plus G4",                         "B", 5, 10000),
-    ("MSI Spatium M560",            r"Spatium M560",                            "B", 5, 10300),
+    ("Addlink G55",                 r"Addlink G55",                             "B", 5, 10300),
+    ("Crucial P510",                r"Crucial P510",                            "B", 5, 11000),
+    ("Corsair MP700 Elite",         r"MP700 Elite",                             "B", 5, 10000),   # TR'de yok
+    ("TeamGroup NV10000",           r"NV10000",                                 "B", 5, 10000),   # TR'de yok
+    # --- B sınıfı, Gen4 (Mid-Grade TLC) ---
     ("Lexar NM790",                 r"NM790",                                   "B", 4, 7400),
-    ("Samsung 990 EVO Plus",        r"990 Evo Plus",                            "B", 4, 7250),
-    ("Samsung 990",                 r"Samsung 990 (MZ-V9V|(?!PRO|EVO))",        "B", 4, 7250),
     ("WD Black SN7100 / Optimus GX 7100", r"SN7100|Optimus GX 7100",            "B", 4, 7250),
+    ("Lexar PLAY 2280",             r"Lexar Play 2280",                         "B", 4, 7400),
+    # Tabloda Entry-Level ama TLC (BiCS5), senin özellikle sorduğun disk; o yüzden kaldı.
+    ("Kioxia Exceria Plus G3",      r"Exceria Plus G3",                         "B", 4, 5000),
+    ("Corsair MP600 Elite",         r"MP600 Elite",                             "B", 4, 7000),    # TR'de yok
+    ("Klevv CRAS C925G",            r"C925G?\b",                                "B", 4, 7400),    # TR'de yok
 ]
 
 # ================= KASA TAKİBİ =================
