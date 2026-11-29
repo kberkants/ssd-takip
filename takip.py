@@ -236,6 +236,11 @@ def bildirilsin_mi(pid, fiyat, durum, tekrar_saat=None):
 
 # ---------- kasa ----------
 
+def kasa_sinir(model):
+    """(hedef, üst sınır): pahalı kasalar için ayarlar.KASA_SINIR, diğerleri için genel değerler."""
+    return ayarlar.KASA_SINIR.get(model, (ayarlar.KASA_HEDEF, ayarlar.KASA_TAVAN))
+
+
 def kasa_tara(gecmis, durum, bugun):
     """Listedeki kasaların ürün sayfalarına bakar, fırsat varsa bildirir. Özet için en ucuzları döndürür."""
     sonuc = []
@@ -256,9 +261,10 @@ def kasa_tara(gecmis, durum, bugun):
             eski = son_gunler(gecmis.get(pid, {}).get("f", {}), 30)
             ortanca = statistics.median(eski) if eski else None
             tur = None
-            if fiyat <= ayarlar.KASA_HEDEF:
+            hedef, ust = kasa_sinir(model)
+            if fiyat <= hedef:
                 tur = "hedef"
-            elif (len(eski) >= ayarlar.EN_AZ_GECMIS_GUN and fiyat <= ayarlar.KASA_TAVAN
+            elif (len(eski) >= ayarlar.EN_AZ_GECMIS_GUN and fiyat <= ust
                   and fiyat <= ortanca * (1 - ayarlar.KASA_INDIRIM_ORAN) and fiyat <= min(eski)):
                 tur = "dusus"
             # kasada hatırlatma seyrek: sadece fiyat %2 daha düşerse ya da 7 gün geçerse
@@ -279,7 +285,8 @@ def mesaj_kasa(model, notu, ad, url, tur, ortanca, saticilar):
     if len(saticilar) > 1:
         satirlar.append(f"Sonraki en ucuz: {tl(saticilar[1][0])} ({escape(saticilar[1][1])}), "
                         f"{tl(saticilar[1][0] - saticilar[0][0])} daha pahalı")
-    satirlar.append(f"Hedef: {tl(ayarlar.KASA_HEDEF)} · Üst sınır: {tl(ayarlar.KASA_TAVAN)}")
+    hedef, ust = kasa_sinir(model)
+    satirlar.append(f"Hedef: {tl(hedef)} · Üst sınır: {tl(ust)}")
     if ortanca:
         oran = (1 - saticilar[0][0] / ortanca) * 100
         satirlar.append(f"Son 30 gün ortanca fiyat: {tl(ortanca)} (şu an %{oran:.0f} "
@@ -516,13 +523,14 @@ def magaza_tara(urunler, kasalar, gecmis, durum, bugun, kasa_da=True):
         pid = "m:" + x["url"]
         ek_kasa.append({"model": model, "ad": f"{x['ad']} ({x['magaza']})", "fiyat": x["fiyat"], "url": x["url"]})
         akakce_min = akakce_kasa.get(model)
-        tur, ortanca = magaza_karar(pid, x["fiyat"], gecmis, ayarlar.KASA_HEDEF, ayarlar.KASA_TAVAN,
+        hedef, ust = kasa_sinir(model)
+        tur, ortanca = magaza_karar(pid, x["fiyat"], gecmis, hedef, ust,
                                     ayarlar.KASA_INDIRIM_ORAN, akakce_min)
         if tur and bildirilsin_mi(pid, x["fiyat"], durum, tekrar_saat=24 * 7):
             print(f"MAĞAZA KASA FIRSAT: {x['magaza']} {x['ad']} {tl(x['fiyat'])}")
             baslik = "🎯 <b>KASA HEDEF FİYATTA</b>" if tur == "butce" else "📉 <b>KASADA GERÇEK İNDİRİM</b>"
             if telegram(mesaj_magaza(baslik, model, [f"ℹ️ {escape(notlar.get(model, ''))}"], x, akakce_min,
-                                     f"Hedef: {tl(ayarlar.KASA_HEDEF)} · Üst sınır: {tl(ayarlar.KASA_TAVAN)}",
+                                     f"Hedef: {tl(hedef)} · Üst sınır: {tl(ust)}",
                                      ortanca)):
                 durum["bildirilen"][pid] = {"fiyat": x["fiyat"], "zaman": simdi().isoformat()}
         kaydet(gecmis, pid, bugun, x["fiyat"], ad=x["ad"], model=model, tur="kasa", url=x["url"],

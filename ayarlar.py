@@ -84,6 +84,16 @@ MODELLER = [
 # 150 mm güç kaynağı (MSI A850GS) ve RX 6750 XT sığmalı, ileride AM5'e uygun.
 KASA_HEDEF = 4_000    # fiyat bunun altına/eşitine inerse "HEDEF FİYAT" bildirimi
 KASA_TAVAN = 6_500     # "gerçek indirim" bildirimi en fazla bu fiyata kadar
+# Pahalı ama iyi kasalar için modele özel sınır: (hedef fiyat, gerçek indirim üst sınırı).
+# Listede olmayan model yukarıdaki genel KASA_HEDEF / KASA_TAVAN'ı kullanır.
+KASA_SINIR = {
+    "Lian Li Lancool 217":        (4_500, 7_000),
+    "Antec Flux":                 (5_000, 7_500),
+    "Antec Flux Pro":             (5_000, 8_000),
+    "Hyte X50":                   (4_500, 6_500),    # fansız: üstüne ~1.500-2.000 TL fan gerekir
+    "HAVN BF 360 Flow":           (7_000, 9_500),
+    "Cooler Master HAF II 500":   (7_000, 10_000),
+}
 KASA_INDIRIM_ORAN = 0.10   # son 30 gün ortancasından %10 düşük ve 30 günün en düşüğü
 
 # Akakçe'de olmayan mağazaları da doğrudan tara (Sinerji, İtopya, Vatan)
@@ -98,6 +108,10 @@ KASA_DESEN = {
     "Lian Li Lancool 216": r"Lancool 216",
     "Fractal Design Meshify 3": r"Meshify 3(?! *(XL|Compact))",
     "Antec Flux Pro": r"Flux Pro",
+    "Antec Flux": r"Antec Flux(?! *(Pro|Rear|M\b|SE))",
+    "Hyte X50": r"Hyte X50",
+    "HAVN BF 360 Flow": r"HAVN BF ?360 Flow",
+    "Cooler Master HAF II 500": r"HAF (II|2) 500",
     "Fractal Design North": r"Fractal.*\bNorth\b(?! *XL)",
     "Fractal Design Epoch": r"Fractal.*\bEpoch\b",
     "Phanteks XT Pro Ultra": r"XT Pro Ultra",
@@ -112,6 +126,8 @@ KASA_DESEN = {
 #   Tom's Hardware "Best PC Cases 2026" (21 Kasım 2026). Mini-ITX, fansız ve 10.000 TL üstü kasalar alınmadı
 #   (HAVN BF 360, HAF II 500, H9 Flow, Hyte X50, Cosmos Alpha). İki kaynakta da geçmeyen
 #   Antec FLUX Rear ve Asus TUF GT302 çıkarıldı.
+# Kural: sadece ölçümlü tam testten geçmiş kasalar (sadece "ilk bakış" yazısı olanlar, ör. Cosmos Alpha, alınmaz).
+# Pahalı ama iyi olanlar da listede; KASA_SINIR'daki kendi fiyat sınırlarıyla bildirilir.
 KASALAR = [
     ("Lian Li Lancool 207", "GN: 100$ altı en iyi kasa (2 yıl üst üste), ekran kartı soğutmasında zirvede; Tom's da öneriyor. 4 fan", [
         ("1016590311", "Lancool 207 ARGB (siyah)", "/bilgisayar-kasasi/en-ucuz-lian-li-lancool-207-argb-fanli-atx-oyuncu-kasasi-fiyati,1016590311.html"),
@@ -136,6 +152,24 @@ KASALAR = [
     ("Lian Li Lancool 216", "GN: kutudan çıktığı gibi işlemci soğutmasında hâlâ en iyilerle berabere; 3 fan. 6.000 TL altına inerse mantıklı", [
         ("1016607943", "Lancool 216 ARGB", "/bilgisayar-kasasi/en-ucuz-lian-li-lancool-216-argb-fanli-e-atx-oyuncu-kasasi-fiyati,1016607943.html"),
         ("327856014", "Lancool 216RW (beyaz)", "/bilgisayar-kasasi/en-ucuz-lian-li-lancool-216-3-fanli-beyaz-e-atx-oyuncu-kasasi-fiyati,327856014.html"),
+    ]),
+    # --- Pahalı ama iyi olanlar; KASA_SINIR'daki kendi sınırlarıyla bildirilir ---
+    ("Antec Flux", "GN testlerinde 207 ve Flux Pro'nun hemen arkasında; 5 fan (biri ekran kartının altında)", [
+        ("1453685878", "Antec FLUX (siyah)", "/bilgisayar-kasasi/en-ucuz-antec-flux-fanli-e-atx-oyuncu-kasasi-fiyati,1453685878.html"),
+        ("1453686002", "Antec FLUX (beyaz)", "/bilgisayar-kasasi/en-ucuz-antec-flux-beyaz-fanli-e-atx-oyuncu-kasasi-fiyati,1453686002.html"),
+    ]),
+    ("Hyte X50", "GN 'en yenilikçi kasa', Tom's 'en renkli kasa'; yapı kalitesi çok iyi. FANSIZ gelir, fan ayrıca alınmalı", [
+        ("1325923511", "Hyte X50", "/bilgisayar-kasasi/en-ucuz-hyte-x50-cs-hyte-x50g-fansiz-atx-oyuncu-kasasi-fiyati,1325923511.html"),
+        ("1326955229", "Hyte X50 (siyah)", "/bilgisayar-kasasi/en-ucuz-hyte-x50-cs-hyte-x50g-bb-fansiz-siyah-atx-oyuncu-kasasi-fiyati,1326955229.html"),
+        ("1326956365", "Hyte X50 (beyaz)", "/bilgisayar-kasasi/en-ucuz-hyte-x50-cs-hyte-x50g-ww-fansiz-beyaz-atx-oyuncu-kasasi-fiyati,1326956365.html"),
+    ]),
+    ("HAVN BF 360 Flow", "GN 'en iyi mekanik tasarım' + kutudan çıktığı gibi işlemci soğutmasında birinci; 2x180 mm + 1x120 mm fan", [
+        ("1334143160", "HAVN BF 360 Flow", "/bilgisayar-kasasi/en-ucuz-havn-bf-360-flow-fanli-e-atx-oyuncu-kasasi-fiyati,1334143160.html"),
+        ("1334143295", "HAVN BF 360 Flow (siyah)", "/bilgisayar-kasasi/en-ucuz-havn-bf-360-flow-fanli-siyah-e-atx-oyuncu-kasasi-fiyati,1334143295.html"),
+        ("1334143283", "HAVN BF 360 Flow (beyaz)", "/bilgisayar-kasasi/en-ucuz-havn-bf-360-flow-fanli-beyaz-e-atx-oyuncu-kasasi-fiyati,1334143283.html"),
+    ]),
+    ("Cooler Master HAF II 500", "Tom's 'hava akışı en iyi kasa': 2x220 mm + 1x180 mm fan, tam hızda bile sessiz; normalden geniş", [
+        ("1786410906", "HAF II 500", "/bilgisayar-kasasi/en-ucuz-cooler-master-haf-ii-500-h500g2-kgnn-s00-fanli-e-atx-oyuncu-kasasi-fiyati,1786410906.html"),
     ]),
     # Stok avcıları: Akakçe'de şu an sayfaları yok; sadece doğrudan mağaza taramasında aranır.
     ("Fractal Design Meshify 3", "stok avcısı: GN 2025 'en iyi kasa' + işlemci soğutması birincisi; 3x140 mm fan (RGB / Ambience Pro RGB)", []),
