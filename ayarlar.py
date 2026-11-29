@@ -92,60 +92,58 @@ MAGAZA_TARA = True
 # Mağaza sitelerinde kasa adını tanımak için desenler (büyük/küçük harf fark etmez)
 KASA_DESEN = {
     "Lian Li Lancool 207": r"^(?!.*Digital).*Lancool 207",
-    "Antec FLUX Rear": r"Flux Rear",
-    "Corsair Frame 4000D RS": r"^(?!.*LCD).*Frame 4000D RS",
-    "Lian Li Lancool 217": r"^(?!.*INF).*Lancool 217",
-    "Asus TUF Gaming GT302": r"GT302",
-    "Lian Li Lancool 216": r"Lancool 216",
-    "Phanteks XT Pro Ultra": r"XT Pro Ultra",
-    "Montech Air 903 Max": r"Air 903 Max",
     "Lian Li Lancool 207 Digital": r"Lancool 207 Digital",
-    "Fractal Design North": r"Fractal.*\bNorth\b",
+    "Lian Li Lancool 217": r"^(?!.*INF).*Lancool 217",
+    "Corsair Frame 4000D RS": r"^(?!.*LCD).*Frame 4000D RS",
+    "Lian Li Lancool 216": r"Lancool 216",
+    "Fractal Design Meshify 3": r"Meshify 3(?! *(XL|Compact))",
+    "Antec Flux Pro": r"Flux Pro",
+    "Fractal Design North": r"Fractal.*\bNorth\b(?! *XL)",
+    "Fractal Design Epoch": r"Fractal.*\bEpoch\b",
+    "Phanteks XT Pro Ultra": r"XT Pro Ultra",
     "Montech TG3": r"Montech.*\bTG3\b",
+    "Montech Air 903 Max": r"Air 903 Max",
     "Fractal Design Meshify 2": r"Meshify 2(?! *(Compact|XL|Lite))",
 }
 
 # (model, kısa not, [(akakçe no, ürün adı, akakçe yolu), ...])
-# 30.11.2026 denetimi: H7 Flow 2024 (sadece 3 ön fan), Montech HS01 Pro (önde fan yok) ve
-# Antec Flux (5 fan, 7.900 TL) çıkarıldı; Antec FLUX Rear eklendi.
+# 30.11.2026: Liste sadece gerçek test yapan iki kaynağa göre kuruldu:
+#   GamersNexus "Best PC Cases of 2025" (ses seviyesi sabitken ölçüm, 2026-06 güncel) ve
+#   Tom's Hardware "Best PC Cases 2026" (21 Kasım 2026). Mini-ITX, fansız ve 10.000 TL üstü kasalar alınmadı
+#   (HAVN BF 360, HAF II 500, H9 Flow, Hyte X50, Cosmos Alpha). İki kaynakta da geçmeyen
+#   Antec FLUX Rear ve Asus TUF GT302 çıkarıldı.
 KASALAR = [
-    ("Lian Li Lancool 207", "1. tercih: testlerde en serin/sessiz, 4 fan (2x140 + 2x120); arka fan ve ön toz filtresi yok", [
+    ("Lian Li Lancool 207", "GN: 100$ altı en iyi kasa (2 yıl üst üste), ekran kartı soğutmasında zirvede; Tom's da öneriyor. 4 fan", [
         ("1016590311", "Lancool 207 ARGB (siyah)", "/bilgisayar-kasasi/en-ucuz-lian-li-lancool-207-argb-fanli-atx-oyuncu-kasasi-fiyati,1016590311.html"),
         ("835130082", "Lancool 207RW ARGB (beyaz)", "/bilgisayar-kasasi/en-ucuz-lian-li-lancool-207-argb-4-fanli-beyaz-atx-oyuncu-kasasi-fiyati,835130082.html"),
         ("835130084", "Lancool 207RX ARGB (siyah)", "/bilgisayar-kasasi/en-ucuz-lian-li-lancool-207-argb-4-fanli-siyah-atx-oyuncu-kasasi-fiyati,835130084.html"),
     ]),
-    ("Lian Li Lancool 207 Digital", "Tom's Hardware 2026 'ekranlı en iyi kasa': 207'nin aynısı + önde 6 inç ekran; fanlarda RGB yok", [
+    ("Lian Li Lancool 207 Digital", "Tom's: ekranlı en iyi kasa; 207'nin aynısı + önde 6 inç ekran, fanlarda RGB yok", [
         ("1132863225", "Lancool 207 Digital", "/bilgisayar-kasasi/en-ucuz-lian-li-lancool-207-digital-fanli-atx-oyuncu-kasasi-fiyati,1132863225.html"),
     ]),
-    ("Antec FLUX Rear", "207'nin rakibi: 5 PWM fan (arka egzoz dahil), 170 mm PSU, 400 mm ekran kartı; bağımsız termal testi az", [
-        ("1671497192", "FLUX Rear ARGB", "/bilgisayar-kasasi/en-ucuz-antec-flux-rear-argb-fanli-atx-oyuncu-kasasi-fiyati,1671497192.html"),
+    ("Lian Li Lancool 217", "GN: VRM/RAM soğutma birincisi; Tom's: performans için en iyi ATX. 5 fan (2x170 mm), RGB yok", [
+        ("1133311101", "Lancool 217", "/bilgisayar-kasasi/en-ucuz-lian-li-lancool-217-fanli-e-atx-oyuncu-kasasi-fiyati,1133311101.html"),
+        ("1133311113", "Lancool 217 (siyah)", "/bilgisayar-kasasi/en-ucuz-lian-li-lancool-217-g99-lan217x-00-fanli-siyah-e-atx-oyuncu-kasasi-fiyati,1133311113.html"),
+        ("1133311112", "Lancool 217 (beyaz)", "/bilgisayar-kasasi/en-ucuz-lian-li-lancool-217-g99-lan217w-00-fanli-beyaz-e-atx-oyuncu-kasasi-fiyati,1133311112.html"),
     ]),
-    ("Corsair Frame 4000D RS", "GamersNexus 2025 orta seviye ödülü: 3 ön fan, testte 43/45 °C; güç kaynağı altta", [
+    ("Corsair Frame 4000D RS", "GN: orta seviyenin en iyisi; sağlam yapı, modüler. ARGB modeli 3 fanlı, işlemci soğutması üst çeyrekte", [
         ("1428324475", "Frame 4000D RS", "/bilgisayar-kasasi/en-ucuz-corsair-frame-4000d-rs-fanli-e-atx-oyuncu-kasasi-fiyati,1428324475.html"),
         ("1428331569", "Frame 4000D RS (beyaz)", "/bilgisayar-kasasi/en-ucuz-corsair-frame-4000d-rs-cc-9011313-ww-fanli-beyaz-e-atx-oyuncu-kasasi-fiyati,1428331569.html"),
         ("1071042083", "Frame 4000D RS ARGB", "/bilgisayar-kasasi/en-ucuz-corsair-frame-4000d-rs-argb-fanli-e-atx-oyuncu-kasasi-fiyati,1071042083.html"),
         ("1354106676", "Frame 4000D RS ARGB (siyah)", "/bilgisayar-kasasi/en-ucuz-corsair-frame-4000d-rs-cc-9011296-ww-argb-fanli-siyah-e-atx-oyuncu-kasasi-fiyati,1354106676.html"),
         ("1354106856", "Frame 4000D RS ARGB (beyaz)", "/bilgisayar-kasasi/en-ucuz-corsair-frame-4000d-rs-cc-9011297-ww-argb-fanli-beyaz-e-atx-oyuncu-kasasi-fiyati,1354106856.html"),
     ]),
-    ("Lian Li Lancool 217", "GamersNexus 2025 VRM/RAM soğutma lideri: 5 fan + fan çoklayıcı, toz filtreli; beyazı daha ucuz", [
-        ("1133311101", "Lancool 217", "/bilgisayar-kasasi/en-ucuz-lian-li-lancool-217-fanli-e-atx-oyuncu-kasasi-fiyati,1133311101.html"),
-        ("1133311113", "Lancool 217 (siyah)", "/bilgisayar-kasasi/en-ucuz-lian-li-lancool-217-g99-lan217x-00-fanli-siyah-e-atx-oyuncu-kasasi-fiyati,1133311113.html"),
-        ("1133311112", "Lancool 217 (beyaz)", "/bilgisayar-kasasi/en-ucuz-lian-li-lancool-217-g99-lan217w-00-fanli-beyaz-e-atx-oyuncu-kasasi-fiyati,1133311112.html"),
-    ]),
-    ("Asus TUF Gaming GT302", "4 adet 140 mm fan, hava akışı çok iyi, güç kaynağı altta; fan sesi BIOS'tan ayar ister", [
-        ("658996563", "TUF GT302 ARGB", "/bilgisayar-kasasi/en-ucuz-asus-tuf-gaming-gt302-argb-4-fanli-e-atx-oyuncu-kasasi-fiyati,658996563.html"),
-        ("1016724632", "TUF GT302 ARGB (siyah)", "/bilgisayar-kasasi/en-ucuz-asus-tuf-gaming-gt302-argb-fanli-siyah-e-atx-oyuncu-kasasi-fiyati,1016724632.html"),
-        ("699779820", "TUF GT302 ARGB (beyaz)", "/bilgisayar-kasasi/en-ucuz-asus-tuf-gaming-gt302-argb-4-fanli-beyaz-e-atx-oyuncu-kasasi-fiyati,699779820.html"),
-    ]),
-    ("Lian Li Lancool 216", "bonus: 3 fan, güç kaynağı altta; ancak 6.000 TL altına inerse 217'den mantıklı", [
+    ("Lian Li Lancool 216", "GN: kutudan çıktığı gibi işlemci soğutmasında hâlâ en iyilerle berabere; 3 fan. 6.000 TL altına inerse mantıklı", [
         ("1016607943", "Lancool 216 ARGB", "/bilgisayar-kasasi/en-ucuz-lian-li-lancool-216-argb-fanli-e-atx-oyuncu-kasasi-fiyati,1016607943.html"),
         ("327856014", "Lancool 216RW (beyaz)", "/bilgisayar-kasasi/en-ucuz-lian-li-lancool-216-3-fanli-beyaz-e-atx-oyuncu-kasasi-fiyati,327856014.html"),
     ]),
     # Stok avcıları: Akakçe'de şu an sayfaları yok; sadece doğrudan mağaza taramasında aranır.
-    ("Phanteks XT Pro Ultra", "stok avcısı: 4x140 mm PWM fan, mesh; 4.000-4.500 TL'ye gelirse kaçırma", []),
-    ("Montech Air 903 Max", "stok avcısı: 4x140 mm fan, USB-C, mesh; 4.000-4.800 TL'ye gelirse kaçırma", []),
-    # 30.11.2026, Tom's Hardware "Best PC Cases 2026" (21 Kasım) listesinden; Akakçe'de yoklar.
+    ("Fractal Design Meshify 3", "stok avcısı: GN 2025 'en iyi kasa' + işlemci soğutması birincisi; 3x140 mm fan (RGB / Ambience Pro RGB)", []),
+    ("Antec Flux Pro", "stok avcısı: GN ekran kartı soğutması birincisi (2 yıl üst üste), 6 fan", []),
     ("Fractal Design North", "stok avcısı: Tom's 'en güzel kasa', 2x140 mm PWM fan, çok iyi soğutma; tam hızda biraz sesli", []),
+    ("Fractal Design Epoch", "stok avcısı: GN'ye göre North'un ucuz hali, 207'ye ciddi rakip; RGB modeli 3 fanlı", []),
+    ("Phanteks XT Pro Ultra", "stok avcısı: Tom's 'en iyi ucuz kasa' adayı, 4x140 mm fan; GN 'idare eder' dedi. 4.000-4.500 TL'ye gelirse", []),
     ("Montech TG3", "stok avcısı: Tom's 'en iyi ucuz ATX', 4 ARGB fan, işlemci soğutması çok iyi", []),
+    ("Montech Air 903 Max", "stok avcısı: Tom's 'şikayet edecek pek bir şey yok', 4x140 mm fan; 4.000-4.800 TL'ye gelirse", []),
     ("Fractal Design Meshify 2", "stok avcısı: Tom's 5 yıldız, 3x140 mm fan, çok geniş ve serin", []),
 ]
