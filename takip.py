@@ -544,10 +544,14 @@ def magaza_tara(urunler, kasalar, gecmis, durum, bugun, kasa_da=True):
 
 # ---------- telegram ----------
 
-def telegram(metin):
+def tg_bilgi():
     yerel = oku(KOK / "gizli.json", {})   # bilgisayarda çalışırken kurulum.py'nin kaydettiği bilgiler
-    token = os.environ.get("TELEGRAM_TOKEN") or yerel.get("TELEGRAM_TOKEN")
-    sohbet = os.environ.get("TELEGRAM_CHAT_ID") or yerel.get("TELEGRAM_CHAT_ID")
+    return (os.environ.get("TELEGRAM_TOKEN") or yerel.get("TELEGRAM_TOKEN"),
+            os.environ.get("TELEGRAM_CHAT_ID") or yerel.get("TELEGRAM_CHAT_ID"))
+
+
+def telegram(metin):
+    token, sohbet = tg_bilgi()
     if KURU or not token or not sohbet:
         print("----- (gönderilmedi, sadece ekrana) -----\n" + re.sub(r"<[^>]+>", "", metin) + "\n")
         return True
@@ -563,6 +567,113 @@ def telegram(metin):
             print("Telegram bağlantı hatası:", str(e).replace(token, "***"))
         time.sleep(5)
     return False
+
+
+# ---------- Telegram'dan gelen komutlar (/firsat, /ozet) ----------
+
+SON = {}          # son taramanın sonuçları: komutlara cevap verirken kullanılır
+TG_OFFSET = None  # Telegram'da okunan son mesajın sırası
+KOMUT_ESKI_DK = 30   # bundan eski mesajlara cevap verme (bot kapalıyken yazılanlar)
+
+YARDIM = ("🤖 <b>Komutlar</b>\n"
+          "/firsat · şu anki fırsatlar: bütçe altındakiler ve son 30 güne göre en çok düşenler\n"
+          "/ozet · günlük özetin aynısı, hemen\n"
+          "Bot 5 dakikada bir tarar; cevap genelde birkaç saniyede, tarama sürerken 1-3 dakikada gelir.")
+
+
+def mesaj_firsatlar(urunler, gecmis, kasalar, zaman):
+    satirlar = [f"🔥 <b>Anlık fırsatlar</b> (son tarama {zaman:%H:%M})"]
+    alt = sorted((u for u in urunler.values() if u["sinif"] != "C" and u["fiyat"] <= butce(u)),
+                 key=lambda u: (u["sinif"], u["tb"], u["fiyat"]))
+    kasa_alt = {}
+    for k in kasalar:
+        if k["fiyat"] <= kasa_sinir(k["model"])[0] and (k["model"] not in kasa_alt
+                                                        or k["fiyat"] < kasa_alt[k["model"]]["fiyat"]):
+            kasa_alt[k["model"]] = k
+    satirlar += ["", "<b>✅ Bütçenin altında</b>"]
+    for u in alt:
+        yer = f" ({escape(u['magaza'])})" if u.get("magaza") else ""
+        satirlar.append(f"• {bag(u['url'], u['model'])} {u['tb']} TB [{u['sinif']}]{yer}: <b>{tl(u['fiyat'])}</b> "
+                        f"(bütçe {tl(butce(u))})")
+    for k in sorted(kasa_alt.values(), key=lambda k: k["fiyat"]):
+        satirlar.append(f"• Kasa: {bag(k['url'], k['ad'])}: <b>{tl(k['fiyat'])}</b> "
+                        f"(hedef {tl(kasa_sinir(k['model'])[0])})")
+    if not alt and not kasa_alt:
+        satirlar.append("• Şu an bütçenin altında ürün yok.")
+
+    # son 30 günün ortancasına göre en çok düşenler (en az 5 günlük kayıt)
+    dusen = []
+    for pid, u in urunler.items():
+        if u["sinif"] == "C" or pid.startswith("m:"):
+            continue
+        eski = son_gunler(gecmis.get(pid, {}).get("f", {}), 30)
+        if len(eski) >= ayarlar.EN_AZ_GECMIS_GUN:
+            ortanca = statistics.median(eski)
+            oran = 1 - u["fiyat"] / ortanca
+            if oran >= 0.05:
+                dusen.append((oran, u, ortanca))
+    satirlar += ["", "<b>📉 Son 30 güne göre en çok düşenler</b>"]
+    for oran, u, ortanca in sorted(dusen, key=lambda x: -x[0])[:6]:
+        satirlar.append(f"• {bag(u['url'], u['model'])} {u['tb']} TB [{u['sinif']}]: {tl(u['fiyat'])} "
+                        f"(normalde {tl(ortanca)}, %{oran * 100:.0f} düşük)")
+    if not dusen:
+        satirlar.append("• %5'ten fazla düşen yok (yeni eklenen modellerin 5 günlük kaydı birikmeli).")
+    satirlar += ["", "Tam liste: /ozet"]
+    return "\n".join(satirlar)
+
+
+def komutlari_dinle(bitis):
+    """bitis zamanına kadar Telegram'a gelen komutları bekler ve cevaplar (taramalar arasındaki boşlukta)."""
+    global TG_OFFSET
+    token, sohbet = tg_bilgi()
+    if KURU or not token or not sohbet:
+        time.sleep(max(0, bitis - time.time()))
+        return
+    api = f"https://api.telegram.org/bot{token}"
+    if TG_OFFSET is None:   # iş başında bir kez: komut menüsünü kur
+        try:
+            requests.post(f"{api}/setMyCommands", timeout=20, json={"commands": [
+                {"command": "firsat", "description": "Şu anki fırsatlar"},
+                {"command": "ozet", "description": "Özet, hemen"},
+                {"command": "yardim", "description": "Komutlar"}]})
+        except requests.RequestException:
+            pass
+    while True:
+        kalan = bitis - time.time()
+        bekle = int(min(25, kalan))
+        sor = time.time()
+        try:
+            r = requests.get(f"{api}/getUpdates", timeout=bekle + 15, params={
+                "timeout": max(0, bekle), "offset": TG_OFFSET, "allowed_updates": '["message"]'})
+            if not r.ok:
+                print("Telegram dinleme hatası:", r.status_code, r.text[:150])
+            guncel = r.json().get("result", []) if r.ok else []
+        except (requests.RequestException, ValueError) as e:
+            print("Telegram dinleme hatası:", str(e).replace(token, "***"))
+            guncel = []
+        # Telegram beklemeden boş döndüyse (hata vb.) onu sürekli sormamak için biraz dur
+        if not guncel and bekle > 0 and time.time() - sor < bekle - 2:
+            time.sleep(min(10, max(0, bitis - time.time())))
+        for g in guncel:
+            TG_OFFSET = g["update_id"] + 1
+            m = g.get("message") or {}
+            if str(m.get("chat", {}).get("id")) != str(sohbet):   # sadece senin sohbetin
+                continue
+            if time.time() - m.get("date", 0) > KOMUT_ESKI_DK * 60:
+                continue
+            metin = (m.get("text") or "").lower().split("@")[0].strip()
+            if not SON:
+                cevap = "⏳ İlk tarama daha bitmedi, 1-2 dakika sonra tekrar yaz."
+            elif metin.startswith("/firsat") or "fırsat" in metin or "firsat" in metin:
+                cevap = mesaj_firsatlar(SON["urunler"], SON["gecmis"], SON["kasalar"], SON["zaman"])
+            elif metin.startswith("/ozet") or "özet" in metin or "ozet" in metin:
+                cevap = mesaj_ozet(SON["urunler"], SON["gecmis"], SON["kasalar"], SON["durum"])
+            else:
+                cevap = YARDIM
+            print("Komut:", metin[:30])
+            telegram(cevap)
+        if bekle <= 0:
+            return
 
 
 # ---------- ana akış ----------
@@ -641,6 +752,8 @@ def main():
     durum["taramalar"] = [t for t in durum.get("taramalar", []) if datetime.fromisoformat(t) >= gun_once]
     durum["taramalar"].append(simdi().isoformat())
 
+    SON.update(urunler=ozet_urunler, gecmis=gecmis, kasalar=kasalar, durum=durum, zaman=simdi())
+
     if "--ozet" in sys.argv or (simdi().hour >= ayarlar.GUNLUK_OZET_SAATI and durum.get("son_ozet") != bugun):
         if telegram(mesaj_ozet(ozet_urunler, gecmis, kasalar, durum)):
             durum["son_ozet"] = bugun
@@ -664,8 +777,9 @@ def dongu(dakika_toplam, aralik_dk):
             print("Beklenmeyen hata:", e)
         sonraki = bas + aralik_dk * 60
         if sonraki >= bitis:
+            komutlari_dinle(time.time())   # okunan mesajları onayla, sonraki iş tekrar cevaplamasın
             return basarili
-        time.sleep(max(0, sonraki - time.time()))
+        komutlari_dinle(sonraki)
 
 
 if __name__ == "__main__":

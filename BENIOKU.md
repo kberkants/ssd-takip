@@ -20,6 +20,16 @@ Sadece `ayarlar.py`'deki sağlam SSD'lere (30.11.2026 denetim raporuyla temizlen
 - ⚠️ Bir mağaza bulut sunucusunu sürekli engellerse günde bir kez haber verir, o mağazayı saatte bir yeniden dener.
 - Aynı fırsat için ancak fiyat %2 daha düşerse ya da 48 saat geçerse tekrar mesaj gelir.
 
+## Telegram komutları
+
+Bota yazabilirsin (sadece senin sohbetine cevap verir):
+- **/firsat** (ya da içinde "fırsat" geçen herhangi bir mesaj): bütçenin altındaki SSD ve kasalar, son 30 güne göre en çok düşenler.
+- **/ozet**: günlük özetin aynısı, hemen.
+- Başka bir şey yazarsan komut listesini gönderir.
+
+Bot taramalar arasındaki boşlukta mesajları dinler. Cevap genelde birkaç saniyede gelir; tarama sürüyorsa ya da
+iş yeni başlıyorsa 1-3 dakika sürebilir. 30 dakikadan eski mesajlara cevap vermez.
+
 ## Dosyalar
 - `ayarlar.py`: bütçe, oranlar, model listesi.
 - `magazalar.py`: Sinerji, İtopya, Vatan tarayıcısı.
