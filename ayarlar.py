@@ -99,6 +99,10 @@ KASA_DESEN = {
     "Lian Li Lancool 216": r"Lancool 216",
     "Phanteks XT Pro Ultra": r"XT Pro Ultra",
     "Montech Air 903 Max": r"Air 903 Max",
+    "Lian Li Lancool 207 Digital": r"Lancool 207 Digital",
+    "Fractal Design North": r"Fractal.*\bNorth\b",
+    "Montech TG3": r"Montech.*\bTG3\b",
+    "Fractal Design Meshify 2": r"Meshify 2(?! *(Compact|XL|Lite))",
 }
 
 # (model, kısa not, [(akakçe no, ürün adı, akakçe yolu), ...])
@@ -108,6 +112,10 @@ KASALAR = [
     ("Lian Li Lancool 207", "1. tercih: testlerde en serin/sessiz, 4 fan (2x140 + 2x120); arka fan ve ön toz filtresi yok", [
         ("1016590311", "Lancool 207 ARGB (siyah)", "/bilgisayar-kasasi/en-ucuz-lian-li-lancool-207-argb-fanli-atx-oyuncu-kasasi-fiyati,1016590311.html"),
         ("835130082", "Lancool 207RW ARGB (beyaz)", "/bilgisayar-kasasi/en-ucuz-lian-li-lancool-207-argb-4-fanli-beyaz-atx-oyuncu-kasasi-fiyati,835130082.html"),
+        ("835130084", "Lancool 207RX ARGB (siyah)", "/bilgisayar-kasasi/en-ucuz-lian-li-lancool-207-argb-4-fanli-siyah-atx-oyuncu-kasasi-fiyati,835130084.html"),
+    ]),
+    ("Lian Li Lancool 207 Digital", "Tom's Hardware 2026 'ekranlı en iyi kasa': 207'nin aynısı + önde 6 inç ekran; fanlarda RGB yok", [
+        ("1132863225", "Lancool 207 Digital", "/bilgisayar-kasasi/en-ucuz-lian-li-lancool-207-digital-fanli-atx-oyuncu-kasasi-fiyati,1132863225.html"),
     ]),
     ("Antec FLUX Rear", "207'nin rakibi: 5 PWM fan (arka egzoz dahil), 170 mm PSU, 400 mm ekran kartı; bağımsız termal testi az", [
         ("1671497192", "FLUX Rear ARGB", "/bilgisayar-kasasi/en-ucuz-antec-flux-rear-argb-fanli-atx-oyuncu-kasasi-fiyati,1671497192.html"),
@@ -136,4 +144,8 @@ KASALAR = [
     # Stok avcıları: Akakçe'de şu an sayfaları yok; sadece doğrudan mağaza taramasında aranır.
     ("Phanteks XT Pro Ultra", "stok avcısı: 4x140 mm PWM fan, mesh; 4.000-4.500 TL'ye gelirse kaçırma", []),
     ("Montech Air 903 Max", "stok avcısı: 4x140 mm fan, USB-C, mesh; 4.000-4.800 TL'ye gelirse kaçırma", []),
+    # 30.11.2026, Tom's Hardware "Best PC Cases 2026" (21 Kasım) listesinden; Akakçe'de yoklar.
+    ("Fractal Design North", "stok avcısı: Tom's 'en güzel kasa', 2x140 mm PWM fan, çok iyi soğutma; tam hızda biraz sesli", []),
+    ("Montech TG3", "stok avcısı: Tom's 'en iyi ucuz ATX', 4 ARGB fan, işlemci soğutması çok iyi", []),
+    ("Fractal Design Meshify 2", "stok avcısı: Tom's 5 yıldız, 3x140 mm fan, çok geniş ve serin", []),
 ]
