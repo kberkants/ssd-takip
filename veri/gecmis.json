@@ -203,7 +203,7 @@
   "ad": "Western Digital Blue SN5100 WDS100T5B0E PCI-Express 4.0 1 TB M.2 SSD",
   "f": {
    "2026-11-28": 9583.31,
-   "2026-11-29": 9795.45
+   "2026-11-29": 8689.0
   },
   "model": "WD Blue SN5100",
   "tb": 1,
@@ -243,7 +243,7 @@
   "ad": "MSI Spatium M480 Pro PCI-Express 4.0 2 TB M.2 SSD",
   "f": {
    "2026-11-28": 19995.28,
-   "2026-11-29": 19995.28
+   "2026-11-29": 19994.0
   },
   "model": "MSI Spatium M480 / M480 Pro",
   "tb": 2,
