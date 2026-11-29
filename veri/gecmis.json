@@ -13,7 +13,8 @@
   "ad": "Kingston Renegade G5 SRNG2S/1T0 PCI-Express 5.0 1 TB M.2 SSD",
   "f": {
    "2026-11-28": 13399.15,
-   "2026-11-29": 13399.15
+   "2026-11-29": 13399.15,
+   "2026-11-30": 13399.15
   },
   "model": "Kingston Fury Renegade G5",
   "tb": 1,
@@ -23,7 +24,8 @@
   "ad": "Kingston Renegade G5 SRNG2S/2T0 PCI-Express 5.0 2 TB M.2 SSD",
   "f": {
    "2026-11-28": 25349.99,
-   "2026-11-29": 25349.99
+   "2026-11-29": 25349.99,
+   "2026-11-30": 25349.99
   },
   "model": "Kingston Fury Renegade G5",
   "tb": 2,
@@ -33,7 +35,8 @@
   "ad": "MSI Spatium M560 PCI-Express 5.0 1 TB M.2 SSD",
   "f": {
    "2026-11-28": 11529.0,
-   "2026-11-29": 11529.0
+   "2026-11-29": 11529.0,
+   "2026-11-30": 11559.0
   },
   "model": "MSI Spatium M560",
   "tb": 1,
@@ -43,7 +46,8 @@
   "ad": "Lancool 207 ARGB (siyah)",
   "f": {
    "2026-11-28": 4899.0,
-   "2026-11-29": 4899.0
+   "2026-11-29": 4899.0,
+   "2026-11-30": 4899.0
   },
   "model": "Lian Li Lancool 207",
   "tur": "kasa",
@@ -53,7 +57,8 @@
   "ad": "Lancool 216 ARGB",
   "f": {
    "2026-11-28": 7467.13,
-   "2026-11-29": 7467.13
+   "2026-11-29": 7467.13,
+   "2026-11-30": 7467.13
   },
   "model": "Lian Li Lancool 216",
   "tur": "kasa",
@@ -63,7 +68,8 @@
   "ad": "TUF GT302 ARGB (siyah)",
   "f": {
    "2026-11-28": 6459.05,
-   "2026-11-29": 6749.0
+   "2026-11-29": 6749.0,
+   "2026-11-30": 6749.0
   },
   "model": "Asus TUF Gaming GT302",
   "tur": "kasa",
@@ -83,7 +89,8 @@
   "ad": "XPG Mars 980 Blade SMAR-980B-2TCS PCI-Express 5.0 2 TB M.2 SSD",
   "f": {
    "2026-11-28": 29270.97,
-   "2026-11-29": 29270.97
+   "2026-11-29": 29270.97,
+   "2026-11-30": 29270.97
   },
   "model": "XPG Mars 980 Blade",
   "tb": 2,
@@ -93,9 +100,10 @@
   "ad": "Western Digital Black SN8100 WDS100T1X0M PCI-Express 5.0 1 TB M.2 SSD",
   "f": {
    "2026-11-28": 15892.52,
-   "2026-11-29": 15892.52
+   "2026-11-29": 15892.52,
+   "2026-11-30": 15892.52
   },
-  "model": "WD Black SN8100",
+  "model": "WD Black SN8100 / Optimus GX PRO 8100",
   "tb": 1,
   "url": "https://www.akakce.com/ssd/en-ucuz-western-digital-black-sn8100-wds100t1x0m-pci-express-5-0-1-tb-m-2-fiyati,1046761282.html"
  },
@@ -113,7 +121,8 @@
   "ad": "Frame 4000D RS ARGB",
   "f": {
    "2026-11-28": 5999.0,
-   "2026-11-29": 5999.0
+   "2026-11-29": 5999.0,
+   "2026-11-30": 5999.0
   },
   "model": "Corsair Frame 4000D RS",
   "tur": "kasa",
@@ -123,7 +132,8 @@
   "ad": "MSI Spatium M560 PCI-Express 5.0 2 TB M.2 SSD",
   "f": {
    "2026-11-28": 18499.0,
-   "2026-11-29": 18499.0
+   "2026-11-29": 18499.0,
+   "2026-11-30": 18499.0
   },
   "model": "MSI Spatium M560",
   "tb": 2,
@@ -143,7 +153,8 @@
   "ad": "Lancool 217",
   "f": {
    "2026-11-28": 6499.0,
-   "2026-11-29": 6499.0
+   "2026-11-29": 6499.0,
+   "2026-11-30": 7306.0
   },
   "model": "Lian Li Lancool 217",
   "tur": "kasa",
@@ -153,7 +164,8 @@
   "ad": "Lancool 217 (beyaz)",
   "f": {
    "2026-11-28": 6499.0,
-   "2026-11-29": 6499.0
+   "2026-11-29": 6499.0,
+   "2026-11-30": 7306.0
   },
   "model": "Lian Li Lancool 217",
   "tur": "kasa",
@@ -163,7 +175,8 @@
   "ad": "Lancool 217 (siyah)",
   "f": {
    "2026-11-28": 8699.0,
-   "2026-11-29": 8699.0
+   "2026-11-29": 8699.0,
+   "2026-11-30": 10101.86
   },
   "model": "Lian Li Lancool 217",
   "tur": "kasa",
@@ -173,9 +186,10 @@
   "ad": "Lexar NM1090 PRO LNM109P001T-RNNNG PCI-Express 5.0 1 TB M.2 SSD",
   "f": {
    "2026-11-28": 31070.0,
-   "2026-11-29": 31070.0
+   "2026-11-29": 31070.0,
+   "2026-11-30": 31070.0
   },
-  "model": "Lexar NM1090",
+  "model": "Lexar NM1090 PRO",
   "tb": 1,
   "url": "https://www.akakce.com/ssd/en-ucuz-lexar-nm1090-lnm109p001t-rnnng-pci-express-5-0-1-tb-m-2-fiyati,1148701701.html"
  },
@@ -183,9 +197,10 @@
   "ad": "Lexar NM1090 PRO LNM109P002T-RNNNG PCI-Express 5.0 2 TB M.2 SSD",
   "f": {
    "2026-11-28": 33839.91,
-   "2026-11-29": 33839.91
+   "2026-11-29": 33839.91,
+   "2026-11-30": 33839.91
   },
-  "model": "Lexar NM1090",
+  "model": "Lexar NM1090 PRO",
   "tb": 2,
   "url": "https://www.akakce.com/ssd/en-ucuz-lexar-nm1090pro-lnm109p002t-rnnng-pci-express-5-0-2-tb-m-2-fiyati,1148701730.html"
  },
@@ -223,7 +238,8 @@
   "ad": "Samsung 990 PRO MZ-V9P1T0CW Soğutuculu PCI-Express 4.0 1 TB M.2 SSD",
   "f": {
    "2026-11-28": 18258.0,
-   "2026-11-29": 21267.41
+   "2026-11-29": 21267.41,
+   "2026-11-30": 21629.04
   },
   "model": "Samsung 990 PRO",
   "tb": 1,
@@ -233,7 +249,8 @@
   "ad": "Samsung 990 PRO MZ-V9P2T0CW Soğutuculu PCI-Express 4.0 2 TB M.2 SSD",
   "f": {
    "2026-11-28": 27599.0,
-   "2026-11-29": 27599.0
+   "2026-11-29": 27599.0,
+   "2026-11-30": 27599.0
   },
   "model": "Samsung 990 PRO",
   "tb": 2,
@@ -243,9 +260,10 @@
   "ad": "MSI Spatium M480 Pro PCI-Express 4.0 2 TB M.2 SSD",
   "f": {
    "2026-11-28": 19995.28,
-   "2026-11-29": 19989.76
+   "2026-11-29": 19989.76,
+   "2026-11-30": 19989.76
   },
-  "model": "MSI Spatium M480 / M480 Pro",
+  "model": "MSI Spatium M480 Pro",
   "tb": 2,
   "url": "https://www.akakce.com/ssd/en-ucuz-msi-spatium-m480-pro-pci-express-4-0-2-tb-m-2-fiyati,119985984.html"
  },
@@ -253,7 +271,8 @@
   "ad": "Samsung 990 PRO MZ-V9P2T0BW PCI-Express 4.0 2 TB M.2 SSD",
   "f": {
    "2026-11-28": 25312.67,
-   "2026-11-29": 25312.67
+   "2026-11-29": 25312.67,
+   "2026-11-30": 25312.67
   },
   "model": "Samsung 990 PRO",
   "tb": 2,
@@ -263,7 +282,8 @@
   "ad": "Samsung 990 PRO MZ-V9P1T0BW PCI-Express 4.0 1 TB M.2 SSD",
   "f": {
    "2026-11-28": 13299.0,
-   "2026-11-29": 13299.0
+   "2026-11-29": 13299.0,
+   "2026-11-30": 13299.0
   },
   "model": "Samsung 990 PRO",
   "tb": 1,
@@ -283,9 +303,10 @@
   "ad": "MSI Spatium M480 Pro PCI-Express 4.0 1 TB M.2 SSD",
   "f": {
    "2026-11-28": 21727.03,
-   "2026-11-29": 21727.03
+   "2026-11-29": 21727.03,
+   "2026-11-30": 21727.03
   },
-  "model": "MSI Spatium M480 / M480 Pro",
+  "model": "MSI Spatium M480 Pro",
   "tb": 1,
   "url": "https://www.akakce.com/ssd/en-ucuz-msi-spatium-m480-pro-pci-express-4-0-1-tb-m-2-fiyati,120893494.html"
  },
@@ -383,7 +404,8 @@
   "ad": "Frame 4000D RS ARGB (siyah)",
   "f": {
    "2026-11-28": 5999.0,
-   "2026-11-29": 5999.0
+   "2026-11-29": 5999.0,
+   "2026-11-30": 5999.0
   },
   "model": "Corsair Frame 4000D RS",
   "tur": "kasa",
@@ -393,7 +415,8 @@
   "ad": "Frame 4000D RS ARGB (beyaz)",
   "f": {
    "2026-11-28": 5999.0,
-   "2026-11-29": 5999.0
+   "2026-11-29": 5999.0,
+   "2026-11-30": 5999.0
   },
   "model": "Corsair Frame 4000D RS",
   "tur": "kasa",
@@ -422,18 +445,22 @@
  "1380697836": {
   "ad": "Kioxia Exceria Pro G2 LVE10Z2T04G8 PCI-Express 5.0 2 TB M.2 SSD",
   "f": {
-   "2026-11-28": 23954.04
+   "2026-11-28": 23954.04,
+   "2026-11-29": 23994.04,
+   "2026-11-30": 23994.04
   },
-  "model": "Kioxia Exceria PRO",
+  "model": "Kioxia Exceria PRO G2",
   "tb": 2,
   "url": "https://www.akakce.com/ssd/en-ucuz-kioxia-exceria-pro-g2-lve10z2t04g8-pci-express-5-0-2-tb-m-2-fiyati,1380697836.html"
  },
  "1380701230": {
   "ad": "Kioxia Exceria Pro G2 LVE10Z1T02G8 PCI-Express 5.0 1 TB M.2 SSD",
   "f": {
-   "2026-11-28": 13199.0
+   "2026-11-28": 13199.0,
+   "2026-11-29": 13199.0,
+   "2026-11-30": 13199.0
   },
-  "model": "Kioxia Exceria PRO",
+  "model": "Kioxia Exceria PRO G2",
   "tb": 1,
   "url": "https://www.akakce.com/ssd/en-ucuz-kioxia-exceria-pro-g2-lve10z1t02g8-pci-express-5-0-1-tb-m-2-fiyati,1380701230.html"
  },
@@ -441,7 +468,8 @@
   "ad": "Frame 4000D RS",
   "f": {
    "2026-11-28": 4990.75,
-   "2026-11-29": 4990.75
+   "2026-11-29": 4990.75,
+   "2026-11-30": 4990.75
   },
   "model": "Corsair Frame 4000D RS",
   "tur": "kasa",
@@ -451,7 +479,8 @@
   "ad": "Frame 4000D RS (beyaz)",
   "f": {
    "2026-11-28": 4990.75,
-   "2026-11-29": 4990.75
+   "2026-11-29": 4990.75,
+   "2026-11-30": 4990.75
   },
   "model": "Corsair Frame 4000D RS",
   "tur": "kasa",
@@ -486,6 +515,16 @@
   "model": "MSI Spatium M480 / M480 Pro",
   "tb": 2,
   "url": "https://www.akakce.com/ssd/en-ucuz-msi-2-tb-spatium-m480-m-2-pci-express-4-0-fiyati,1460403156.html"
+ },
+ "1461179535": {
+  "ad": "MSI Spatium M571 DLP PCI-Express 5.0 2 TB M.2 SSD",
+  "f": {
+   "2026-11-29": 24599.0,
+   "2026-11-30": 24599.0
+  },
+  "model": "MSI Spatium M571 DLP",
+  "tb": 2,
+  "url": "https://www.akakce.com/ssd/en-ucuz-msi-spatium-m571-dlp-pci-express-5-0-2-tb-m-2-fiyati,1461179535.html"
  },
  "1523545302": {
   "ad": "Samsung 980 PRO MZ-V8P2T0CW PCI-Express 4.0 2 TB M.2 SSD",
@@ -541,7 +580,8 @@
   "ad": "Kingston KC3000 SKC3000D/2048G PCI-Express 4.0 2 TB M.2 SSD",
   "f": {
    "2026-11-28": 21410.68,
-   "2026-11-29": 21410.68
+   "2026-11-29": 21410.68,
+   "2026-11-30": 21410.68
   },
   "model": "Kingston KC3000",
   "tb": 2,
@@ -551,7 +591,8 @@
   "ad": "Kingston KC3000 SKC3000S/1024G PCI-Express 4.0 1 TB M.2 SSD",
   "f": {
    "2026-11-28": 13991.96,
-   "2026-11-29": 13991.96
+   "2026-11-29": 13991.96,
+   "2026-11-30": 13991.96
   },
   "model": "Kingston KC3000",
   "tb": 1,
@@ -561,7 +602,8 @@
   "ad": "Samsung 990 MZ-V9V1T0BW PCI-Express 4.0 1 TB M.2 SSD",
   "f": {
    "2026-11-28": 10358.4,
-   "2026-11-29": 10358.4
+   "2026-11-29": 10358.4,
+   "2026-11-30": 10466.3
   },
   "model": "Samsung 990",
   "tb": 1,
@@ -571,17 +613,29 @@
   "ad": "Samsung 990 MZ-V9V2T0BW PCI-Express 4.0 2 TB M.2 SSD",
   "f": {
    "2026-11-28": 26700.0,
-   "2026-11-29": 26723.5
+   "2026-11-29": 26723.5,
+   "2026-11-30": 26723.5
   },
   "model": "Samsung 990",
   "tb": 2,
   "url": "https://www.akakce.com/ssd/en-ucuz-samsung-990-mz-v9v2t0bw-pci-express-4-0-2-tb-m-2-fiyati,1646957952.html"
  },
+ "1671497192": {
+  "ad": "FLUX Rear ARGB",
+  "f": {
+   "2026-11-29": 4399.0,
+   "2026-11-30": 4399.0
+  },
+  "model": "Antec FLUX Rear",
+  "tur": "kasa",
+  "url": "https://www.akakce.com/bilgisayar-kasasi/en-ucuz-antec-flux-rear-argb-fanli-atx-oyuncu-kasasi-fiyati,1671497192.html"
+ },
  "1681062821": {
   "ad": "Kingston KC3000 SKC3000S/2048G PCI-Express 4.0 2 TB M.2 SSD",
   "f": {
    "2026-11-28": 24845.17,
-   "2026-11-29": 24845.17
+   "2026-11-29": 24845.17,
+   "2026-11-30": 24845.17
   },
   "model": "Kingston KC3000",
   "tb": 2,
@@ -591,9 +645,10 @@
   "ad": "SanDisk Optimus GX Pro 8100 SDSP82200TAN-000E0 PCI-Express 5.0 2 TB M.2 SSD",
   "f": {
    "2026-11-28": 42952.12,
-   "2026-11-29": 42952.12
+   "2026-11-29": 42952.12,
+   "2026-11-30": 42952.12
   },
-  "model": "WD Black SN8100",
+  "model": "WD Black SN8100 / Optimus GX PRO 8100",
   "tb": 2,
   "url": "https://www.akakce.com/ssd/en-ucuz-sandisk-optimus-gx-pro-8100-sdsp82200tan-000e0-pci-express-5-0-2-tb-m-2-fiyati,1862041601.html"
  },
@@ -601,9 +656,10 @@
   "ad": "Western Digital Black SN850X WDS100T2XHE PCI-Express 4.0 1 TB M.2 SSD",
   "f": {
    "2026-11-28": 24899.0,
-   "2026-11-29": 24899.0
+   "2026-11-29": 24899.0,
+   "2026-11-30": 24899.0
   },
-  "model": "WD Black SN850X",
+  "model": "WD Black SN850X / Optimus GX PRO 850X",
   "tb": 1,
   "url": "https://www.akakce.com/ssd/en-ucuz-western-digital-black-1-tb-wds100t2xhe-m-2-pci-express-4-0-fiyati,187657552.html"
  },
@@ -642,7 +698,7 @@
   "f": {
    "2026-11-29": 28950.0
   },
-  "model": "WD Black SN850X",
+  "model": "WD Black SN850X / Optimus GX PRO 850X",
   "tb": 2,
   "url": "https://www.akakce.com/ssd/en-ucuz-western-digital-black-sn850x-wds200t2x0e-pci-express-4-0-2-tb-m-2-fiyati,244558854.html"
  },
@@ -650,7 +706,8 @@
   "ad": "Lexar NM790 LNM790X002T-RNNNG PCI-Express 4.0 2 TB M.2 SSD",
   "f": {
    "2026-11-28": 18904.05,
-   "2026-11-29": 19955.0
+   "2026-11-29": 19955.0,
+   "2026-11-30": 19955.0
   },
   "model": "Lexar NM790",
   "tb": 2,
@@ -660,7 +717,8 @@
   "ad": "Lexar NM790 LNM790X001T-RNNNG PCI-Express 4.0 1 TB M.2 SSD",
   "f": {
    "2026-11-28": 10299.0,
-   "2026-11-29": 10299.0
+   "2026-11-29": 10299.0,
+   "2026-11-30": 10299.0
   },
   "model": "Lexar NM790",
   "tb": 1,
@@ -680,9 +738,10 @@
   "ad": "Corsair MP600 PRO NH CSSD-F1000GBMP600PNH PCI-Express 4.0 1 TB M.2 SSD",
   "f": {
    "2026-11-28": 12877.0,
-   "2026-11-29": 12877.0
+   "2026-11-29": 12877.0,
+   "2026-11-30": 12877.2
   },
-  "model": "Corsair MP600 PRO",
+  "model": "Corsair MP600 PRO NH",
   "tb": 1,
   "url": "https://www.akakce.com/ssd/en-ucuz-corsair-1-tb-mp600-pro-m-2-c-f1000gbmp600pnh-pci-express-3-0-fiyati,306297014.html"
  },
@@ -690,9 +749,10 @@
   "ad": "Corsair MP600 PRO NH CSSD-F2000GBMP600PNH PCI-Express 4.0 2 TB M.2 SSD",
   "f": {
    "2026-11-28": 42658.97,
-   "2026-11-29": 42658.97
+   "2026-11-29": 42658.97,
+   "2026-11-30": 42658.97
   },
-  "model": "Corsair MP600 PRO",
+  "model": "Corsair MP600 PRO NH",
   "tb": 2,
   "url": "https://www.akakce.com/ssd/en-ucuz-corsair-2-tb-mp600-pro-m-2-c-f2000gbmp600pnh-pci-express-3-0-fiyati,306297028.html"
  },
@@ -700,7 +760,8 @@
   "ad": "Lancool 216RW (beyaz)",
   "f": {
    "2026-11-28": 7491.0,
-   "2026-11-29": 7491.0
+   "2026-11-29": 7491.0,
+   "2026-11-30": 7491.0
   },
   "model": "Lian Li Lancool 216",
   "tur": "kasa",
@@ -715,6 +776,26 @@
   "model": "Crucial T500",
   "tb": 2,
   "url": "https://www.akakce.com/ssd/en-ucuz-crucial-t500-ct2000t5005-pci-express-4-0-2-tb-m-2-fiyati,373397367.html"
+ },
+ "384023060": {
+  "ad": "Kioxia Exceria Plus G3 LSD10Z001TG8 PCI-Express 4.0 1 TB M.2 SSD",
+  "f": {
+   "2026-11-29": 11039.08,
+   "2026-11-30": 11039.08
+  },
+  "model": "Kioxia Exceria Plus G3",
+  "tb": 1,
+  "url": "https://www.akakce.com/ssd/en-ucuz-kioxia-exceria-plus-g3-lsd10z001tg8-pci-express-4-0-1-tb-m-2-fiyati,384023060.html"
+ },
+ "384057719": {
+  "ad": "Kioxia Exceria Plus G3 LSD10Z002TG8 PCI-Express 4.0 2 TB M.2 SSD",
+  "f": {
+   "2026-11-29": 13499.0,
+   "2026-11-30": 13499.0
+  },
+  "model": "Kioxia Exceria Plus G3",
+  "tb": 2,
+  "url": "https://www.akakce.com/ssd/en-ucuz-kioxia-exceria-plus-g3-lsd10z002tg8-pci-express-4-0-2-tb-m-2-fiyati,384057719.html"
  },
  "395408883": {
   "ad": "Crucial T500 CT1000T500SSD8 PCI-Express 4.0 1 TB M.2 SSD",
@@ -780,7 +861,8 @@
   "ad": "TUF GT302 ARGB",
   "f": {
    "2026-11-28": 6459.05,
-   "2026-11-29": 6669.0
+   "2026-11-29": 6669.0,
+   "2026-11-30": 6669.0
   },
   "model": "Asus TUF Gaming GT302",
   "tur": "kasa",
@@ -790,7 +872,8 @@
   "ad": "TUF GT302 ARGB (beyaz)",
   "f": {
    "2026-11-28": 6669.0,
-   "2026-11-29": 6669.0
+   "2026-11-29": 6669.0,
+   "2026-11-30": 6669.0
   },
   "model": "Asus TUF Gaming GT302",
   "tur": "kasa",
@@ -800,7 +883,8 @@
   "ad": "Kingston Renegade SRNGD/2000G PCI-Express 4.0 2 TB M.2 SSD",
   "f": {
    "2026-11-28": 39750.0,
-   "2026-11-29": 39750.0
+   "2026-11-29": 39750.0,
+   "2026-11-30": 39750.0
   },
   "model": "Kingston Fury Renegade",
   "tb": 2,
@@ -810,7 +894,8 @@
   "ad": "Kingston Renegade SRNGS/1000G PCI-Express 4.0 1 TB M.2 SSD",
   "f": {
    "2026-11-28": 13286.0,
-   "2026-11-29": 13286.0
+   "2026-11-29": 13286.0,
+   "2026-11-30": 13286.0
   },
   "model": "Kingston Fury Renegade",
   "tb": 1,
@@ -920,7 +1005,8 @@
   "ad": "Lancool 207RW ARGB (beyaz)",
   "f": {
    "2026-11-28": 4899.0,
-   "2026-11-29": 4899.0
+   "2026-11-29": 4899.0,
+   "2026-11-30": 4899.0
   },
   "model": "Lian Li Lancool 207",
   "tur": "kasa",
@@ -930,7 +1016,8 @@
   "ad": "Samsung 990 Evo Plus MZ-V9S2T0BW PCI-Express 5.0 2 TB M.2 SSD",
   "f": {
    "2026-11-28": 21988.0,
-   "2026-11-29": 21988.0
+   "2026-11-29": 21988.0,
+   "2026-11-30": 21988.0
   },
   "model": "Samsung 990 EVO Plus",
   "tb": 2,
@@ -940,7 +1027,8 @@
   "ad": "Samsung 990 Evo Plus MZ-V9S1T0BW PCI-Express 5.0 1 TB M.2 SSD",
   "f": {
    "2026-11-28": 13239.0,
-   "2026-11-29": 13239.0
+   "2026-11-29": 13239.0,
+   "2026-11-30": 13239.0
   },
   "model": "Samsung 990 EVO Plus",
   "tb": 1,
@@ -950,9 +1038,10 @@
   "ad": "Western Digital BLACK SN850X WDS200T2XHE PCI-Express 4.0 2 TB M.2 SSD",
   "f": {
    "2026-11-28": 30789.22,
-   "2026-11-29": 30789.22
+   "2026-11-29": 30789.22,
+   "2026-11-30": 30789.22
   },
-  "model": "WD Black SN850X",
+  "model": "WD Black SN850X / Optimus GX PRO 850X",
   "tb": 2,
   "url": "https://www.akakce.com/ssd/en-ucuz-western-digital-black-sn850x-wds200t2xhe-pci-express-4-0-2-tb-m-2-fiyati,840066670.html"
  },
@@ -980,9 +1069,10 @@
   "ad": "Western Digital Black SN850X WDBB9H0010BNC PCI-Express 4.0 1 TB M.2 SSD",
   "f": {
    "2026-11-28": 24999.0,
-   "2026-11-29": 24999.0
+   "2026-11-29": 24999.0,
+   "2026-11-30": 24999.0
   },
-  "model": "WD Black SN850X",
+  "model": "WD Black SN850X / Optimus GX PRO 850X",
   "tb": 1,
   "url": "https://www.akakce.com/ssd/en-ucuz-western-digital-black-sn850x-wdbb9h0010bnc-pci-express-4-0-1-tb-m-2-fiyati,861958501.html"
  },
@@ -990,9 +1080,10 @@
   "ad": "Western Digital Black SN850X WDBB9H0020BNC PCI-Express 4.0 2 TB M.2 SSD",
   "f": {
    "2026-11-28": 39750.0,
-   "2026-11-29": 39750.0
+   "2026-11-29": 39750.0,
+   "2026-11-30": 39750.0
   },
-  "model": "WD Black SN850X",
+  "model": "WD Black SN850X / Optimus GX PRO 850X",
   "tb": 2,
   "url": "https://www.akakce.com/ssd/en-ucuz-western-digital-black-sn850x-wdbb9h0020bnc-pci-express-4-0-2-tb-m-2-fiyati,861996486.html"
  },
@@ -1006,11 +1097,32 @@
   "tb": 2,
   "url": "https://www.akakce.com/ssd/en-ucuz-crucial-p310-ct2000p3108-pci-express-4-0-2-tb-m-2-fiyati,915535128.html"
  },
+ "925868252": {
+  "ad": "Western Digital Blue SN5000 WDS200T4B0E PCI-Express 4.0 2 TB M.2 SSD",
+  "f": {
+   "2026-11-29": 14766.5,
+   "2026-11-30": 14766.5
+  },
+  "model": "WD Blue SN5000",
+  "tb": 2,
+  "url": "https://www.akakce.com/ssd/en-ucuz-western-digital-blue-sn5000-wds200t4b0e-pci-express-4-0-2-tb-m-2-fiyati,925868252.html"
+ },
+ "929789678": {
+  "ad": "Western Digital Blue SN5000 WDS100T4B0E PCI-Express 4.0 1 TB M.2 SSD",
+  "f": {
+   "2026-11-29": 8740.0,
+   "2026-11-30": 8740.0
+  },
+  "model": "WD Blue SN5000",
+  "tb": 1,
+  "url": "https://www.akakce.com/ssd/en-ucuz-western-digital-blue-sn5000-wds100t4b0e-pci-express-4-0-1-tb-m-2-fiyati,929789678.html"
+ },
  "949280105": {
   "ad": "Kioxia Exceria Plus G4 LVD10Z002TG8 PCI-Express 5.0 2 TB M.2 SSD",
   "f": {
    "2026-11-28": 18360.03,
-   "2026-11-29": 18360.03
+   "2026-11-29": 18360.03,
+   "2026-11-30": 18895.77
   },
   "model": "Kioxia Exceria Plus G4",
   "tb": 2,
@@ -1020,7 +1132,8 @@
   "ad": "Kioxia Exceria Plus G4 LVD10Z001TG8 PCI-Express 5.0 1 TB M.2 SSD",
   "f": {
    "2026-11-28": 10395.08,
-   "2026-11-29": 11299.0
+   "2026-11-29": 11299.0,
+   "2026-11-30": 11299.0
   },
   "model": "Kioxia Exceria Plus G4",
   "tb": 1,
@@ -1030,9 +1143,10 @@
   "ad": "Western Digital Black SN7100 WDS100T4X0E PCI-Express 4.0 1 TB M.2 SSD",
   "f": {
    "2026-11-28": 12772.01,
-   "2026-11-29": 12772.01
+   "2026-11-29": 12772.01,
+   "2026-11-30": 12772.01
   },
-  "model": "WD Black SN7100",
+  "model": "WD Black SN7100 / Optimus GX 7100",
   "tb": 1,
   "url": "https://www.akakce.com/ssd/en-ucuz-western-digital-black-sn7100-wds100t4x0e-pci-express-4-0-1-tb-m-2-fiyati,965938215.html"
  },
@@ -1040,9 +1154,10 @@
   "ad": "Western Digital Black SN7100 WDS200T4X0E PCI-Express 4.0 2 TB M.2 SSD",
   "f": {
    "2026-11-28": 22999.0,
-   "2026-11-29": 22999.0
+   "2026-11-29": 22999.0,
+   "2026-11-30": 22999.0
   },
-  "model": "WD Black SN7100",
+  "model": "WD Black SN7100 / Optimus GX 7100",
   "tb": 2,
   "url": "https://www.akakce.com/ssd/en-ucuz-western-digital-black-sn7100-wds200t4x0e-pci-express-4-0-2-tb-m-2-fiyati,965938379.html"
  },
@@ -1060,7 +1175,8 @@
   "ad": "Samsung 9100 PRO MZ-VAP1T0BW PCI-Express 5.0 1 TB M.2 SSD",
   "f": {
    "2026-11-28": 13677.71,
-   "2026-11-29": 13999.0
+   "2026-11-29": 13999.0,
+   "2026-11-30": 13999.0
   },
   "model": "Samsung 9100 PRO",
   "tb": 1,
@@ -1070,7 +1186,8 @@
   "ad": "Samsung 9100 PRO MZ-VAP2T0BW PCI-Express 5.0 2 TB M.2 SSD",
   "f": {
    "2026-11-28": 26171.55,
-   "2026-11-29": 26780.57
+   "2026-11-29": 26780.57,
+   "2026-11-30": 26780.57
   },
   "model": "Samsung 9100 PRO",
   "tb": 2,
@@ -1080,7 +1197,8 @@
   "ad": "Samsung 9100 PRO MZ-VAP1T0CW Soğutuculu PCI-Express 5.0 1 TB M.2 SSD",
   "f": {
    "2026-11-28": 15999.0,
-   "2026-11-29": 15999.0
+   "2026-11-29": 15999.0,
+   "2026-11-30": 15999.0
   },
   "model": "Samsung 9100 PRO",
   "tb": 1,
@@ -1090,7 +1208,8 @@
   "ad": "Samsung 9100 PRO MZ-VAP2T0CW Soğutuculu PCI-Express 5.0 2 TB M.2 SSD",
   "f": {
    "2026-11-28": 27399.0,
-   "2026-11-29": 27399.0
+   "2026-11-29": 27399.0,
+   "2026-11-30": 27399.0
   },
   "model": "Samsung 9100 PRO",
   "tb": 2,
@@ -1099,7 +1218,8 @@
  "m:https://www.itopya.com/asus-tuf-gaming-gt302-argb-tempered-glass-beyaz-usb-32-atx-mid-tower-kasa_u25907": {
   "ad": "ASUS TUF GAMING GT302 ARGB Tempered Glass Beyaz USB 3.2 ATX Mid Tower Kasa",
   "f": {
-   "2026-11-29": 11431.8
+   "2026-11-29": 11431.8,
+   "2026-11-30": 11431.8
   },
   "magaza": "İtopya",
   "model": "Asus TUF Gaming GT302",
@@ -1109,7 +1229,8 @@
  "m:https://www.itopya.com/asus-tuf-gaming-gt302-argb-tempered-glass-siyah-usb-32-atx-mid-tower-kasa_u25906": {
   "ad": "ASUS TUF GAMING GT302 ARGB Tempered Glass Siyah USB 3.2 ATX Mid Tower Kasa",
   "f": {
-   "2026-11-29": 11055.96
+   "2026-11-29": 11055.96,
+   "2026-11-30": 11055.96
   },
   "magaza": "İtopya",
   "model": "Asus TUF Gaming GT302",
@@ -1149,7 +1270,8 @@
  "m:https://www.itopya.com/kingston-renegade-1tb-gen5-nvme-m2-ssd-14200mb-okuma-11000mb-yazma_u28874": {
   "ad": "Kingston RENEGADE 1TB Gen5 NVMe M.2 SSD 14200MB Okuma / 11000MB Yazma",
   "f": {
-   "2026-11-29": 20878.84
+   "2026-11-29": 20878.84,
+   "2026-11-30": 20878.84
   },
   "magaza": "İtopya",
   "model": "Kingston Fury Renegade G5",
@@ -1159,7 +1281,8 @@
  "m:https://www.itopya.com/kingston-renegade-2tb-gen5-nvme-m2-ssd-14700mb-okuma-14000mb-yazma_u28873": {
   "ad": "Kingston RENEGADE 2TB Gen5 NVMe M.2 SSD 14700MB Okuma / 14000MB Yazma",
   "f": {
-   "2026-11-29": 29324.67
+   "2026-11-29": 29324.67,
+   "2026-11-30": 29324.67
   },
   "magaza": "İtopya",
   "model": "Kingston Fury Renegade G5",
@@ -1189,7 +1312,8 @@
  "m:https://www.itopya.com/msi-1tb-spatium-m560-gen5-m2-2280-ssd-10200mb-okuma-8400mb-yazma_u29897": {
   "ad": "MSI 1TB SPATIUM M560 Gen5 M.2 2280 SSD 10200MB Okuma / 8400MB Yazma",
   "f": {
-   "2026-11-29": 20921.76
+   "2026-11-29": 20921.76,
+   "2026-11-30": 20921.76
   },
   "magaza": "İtopya",
   "model": "MSI Spatium M560",
@@ -1199,27 +1323,40 @@
  "m:https://www.itopya.com/msi-2tb-spatium-m480-pro-nvme-gen4-m2-2280-ssd-7400mb-okuma-7000mb-yazma_u25274": {
   "ad": "MSI 2TB SPATIUM M480 PRO NVMe Gen4 M.2 2280 SSD (7400MB Okuma /7000MB Yazma)",
   "f": {
-   "2026-11-29": 27311.04
+   "2026-11-29": 27311.04,
+   "2026-11-30": 27311.04
   },
   "magaza": "İtopya",
-  "model": "MSI Spatium M480 / M480 Pro",
+  "model": "MSI Spatium M480 Pro",
   "tb": 2,
   "url": "https://www.itopya.com/msi-2tb-spatium-m480-pro-nvme-gen4-m2-2280-ssd-7400mb-okuma-7000mb-yazma_u25274"
  },
  "m:https://www.itopya.com/msi-2tb-spatium-m560-gen5-m2-2280-ssd-10300mb-okuma-8700mb-yazma_u29898": {
   "ad": "MSI 2TB SPATIUM M560 Gen5 M.2 2280 SSD 10300MB Okuma / 8700MB Yazma",
   "f": {
-   "2026-11-29": 32698.08
+   "2026-11-29": 32698.08,
+   "2026-11-30": 32698.08
   },
   "magaza": "İtopya",
   "model": "MSI Spatium M560",
   "tb": 2,
   "url": "https://www.itopya.com/msi-2tb-spatium-m560-gen5-m2-2280-ssd-10300mb-okuma-8700mb-yazma_u29898"
  },
+ "m:https://www.itopya.com/msi-spatium-m571-dlp-2tb-gen5-m2-2280-ssd-14500mb-okuma-11000mb-yazma_u35636": {
+  "ad": "MSI SPATIUM M571 DLP 2TB Gen5 M.2 2280 SSD 14500MB Okuma / 11000MB Yazma",
+  "f": {
+   "2026-11-30": 32760.72
+  },
+  "magaza": "İtopya",
+  "model": "MSI Spatium M571 DLP",
+  "tb": 2,
+  "url": "https://www.itopya.com/msi-spatium-m571-dlp-2tb-gen5-m2-2280-ssd-14500mb-okuma-11000mb-yazma_u35636"
+ },
  "m:https://www.itopya.com/samsung-1tb-9100-pro-gen5-nvme-m2-ssd-14700mb-okuma-13300mb-yazma_u28776": {
   "ad": "SAMSUNG 1TB 9100 PRO Gen5 NVMe M.2 SSD 14.700MB Okuma / 13.300MB Yazma",
   "f": {
-   "2026-11-29": 18155.44
+   "2026-11-29": 18155.44,
+   "2026-11-30": 18155.44
   },
   "magaza": "İtopya",
   "model": "Samsung 9100 PRO",
@@ -1229,7 +1366,8 @@
  "m:https://www.itopya.com/samsung-1tb-990-gen4-nvme-m2-ssd-7150mb-okuma-6450mb-yazma_u33937": {
   "ad": "SAMSUNG 1TB 990 Gen4 NVMe M.2 SSD 7150MB Okuma / 6450MB Yazma",
   "f": {
-   "2026-11-29": 17290.84
+   "2026-11-29": 17290.84,
+   "2026-11-30": 17290.84
   },
   "magaza": "İtopya",
   "model": "Samsung 990",
@@ -1239,7 +1377,8 @@
  "m:https://www.itopya.com/samsung-2tb-9100-pro-gen5-heatsink-nvme-m2-ssd-14700mb-okuma-13400mb-yazma_u29235": {
   "ad": "SAMSUNG 2TB 9100 PRO Gen5 Heatsink NVMe M.2 SSD 14.700MB Okuma / 13.400MB Yazma",
   "f": {
-   "2026-11-29": 39057.88
+   "2026-11-29": 39057.88,
+   "2026-11-30": 39057.88
   },
   "magaza": "İtopya",
   "model": "Samsung 9100 PRO",
@@ -1249,7 +1388,8 @@
  "m:https://www.itopya.com/samsung-2tb-9100-pro-gen5-nvme-m2-ssd-14700mb-okuma-13400mb-yazma_u28777": {
   "ad": "SAMSUNG 2TB 9100 PRO Gen5 NVMe M.2 SSD 14.700MB Okuma / 13.400MB Yazma",
   "f": {
-   "2026-11-29": 42219.36
+   "2026-11-29": 42219.36,
+   "2026-11-30": 42219.36
   },
   "magaza": "İtopya",
   "model": "Samsung 9100 PRO",
@@ -1259,7 +1399,8 @@
  "m:https://www.itopya.com/samsung-2tb-990-gen4-nvme-m2-ssd-7250mb-okuma-6450mb-yazma_u33938": {
   "ad": "SAMSUNG 2TB 990 Gen4 NVMe M.2 SSD 7250MB Okuma / 6450MB Yazma",
   "f": {
-   "2026-11-29": 34204.5
+   "2026-11-29": 34204.5,
+   "2026-11-30": 34204.5
   },
   "magaza": "İtopya",
   "model": "Samsung 990",
@@ -1269,7 +1410,8 @@
  "m:https://www.itopya.com/samsung-2tb-990-pro-nvme-20-gen4-heatsink-m2-2280-ssd-7540mb-okuma-6900mb-yazma_u22805": {
   "ad": "SAMSUNG 2TB 990 PRO NVMe 2.0 Gen4 HeatSink M.2 2280 SSD ( 7540MB Okuma / 6900MB Yazma)",
   "f": {
-   "2026-11-29": 30877.84
+   "2026-11-29": 30877.84,
+   "2026-11-30": 30877.84
   },
   "magaza": "İtopya",
   "model": "Samsung 990 PRO",
@@ -1279,7 +1421,8 @@
  "m:https://www.itopya.com/samsung-2tb-990-pro-nvme-20-gen4-m2-2280-ssd-7450mb-okuma-6900mb-yazma_u20616": {
   "ad": "SAMSUNG 2TB 990 Pro NVMe 2.0 Gen4 M.2 2280 SSD (7450MB Okuma / 6900MB Yazma)",
   "f": {
-   "2026-11-29": 34233.39
+   "2026-11-29": 34233.39,
+   "2026-11-30": 34233.39
   },
   "magaza": "İtopya",
   "model": "Samsung 990 PRO",
