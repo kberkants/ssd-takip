@@ -4,11 +4,14 @@ Akakçe'deki bütün mağaza fiyatlarına 5 dakikada bir bakar. Bunlar arasında
 Akakçe'de olmayan **Sinerji, İtopya ve Vatan**'ı da kendi sitelerinden tarar. Oradaki fiyat ancak Akakçe'deki en ucuzdan
 da ucuzsa fırsat sayılır. (incehesap, Tebilon, Gaming.gen.tr zaten Akakçe'de var.)
 
-Sadece `ayarlar.py`'deki sağlam SSD'lere (Gen4/Gen5, 6600+ MB/s) ve 1 TB ile 2 TB boyutlarına bakar. Gerçek bir indirim olunca Telegram'a yazar.
+Sadece `ayarlar.py`'deki sağlam SSD'lere (30.11.2026 denetim raporuyla temizlenmiş liste) ve 1 TB ile 2 TB boyutlarına bakar. Gerçek bir indirim olunca Telegram'a yazar.
 
 ## Ne zaman mesaj gelir
-- 🎯 **Bütçene uygun:** en ucuz mağaza fiyatı bütçenin altına inerse (1 TB: 10.000 TL, 2 TB: 18.000 TL).
-- C sınıfı (ucuz, oyun deposu için; ör. Kioxia Exceria G3, Kingston NV3) ayrı bütçeyle: 1 TB 6.500 TL, 2 TB 12.000 TL.
+- 🎯 **Bütçene uygun:** en ucuz mağaza fiyatı sınıfın bütçesinin altına inerse:
+  - A sınıfı Gen5: 1 TB 12.000 TL, 2 TB 18.000 TL · A sınıfı Gen4: 1 TB 11.500 TL, 2 TB 18.000 TL
+  - B sınıfı (DRAM'siz kaliteli TLC): 1 TB 9.500 TL, 2 TB 16.000 TL
+  - C sınıfı (QLC oyun deposu): 1 TB 7.500 TL, 2 TB 12.500 TL
+  - 2 TB'da hiçbir bildirim 18.000 TL'yi geçmez.
 - 🖥️ **Kasalar** (`ayarlar.py` içindeki KASALAR listesi, 28.11.2026 kasa raporunun kriterleri): 15 dakikada bir bakılır. Fiyat 4.000 TL'ye inerse,
   ya da 6.500 TL altındaki bir kasa 30 günlük ortancadan %10 düşerse mesaj gelir. Aynı kasa için en fazla haftada bir hatırlatır.
 - 📉 **Gerçek indirim:** fiyat son 30 günün ortanca fiyatından en az %12 düşük ve 30 günün en düşüğü olursa.

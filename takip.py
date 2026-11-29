@@ -117,7 +117,7 @@ def kategori_tara():
     """1 TB ve 2 TB SSD listelerini sayfa sayfa gezer, listedeki modelleri döndürür."""
     bulunan = {}
     toplam = 0
-    for tb in sorted(ayarlar.BUTCE):
+    for tb in ayarlar.KAPASITELER:
         for sayfa in range(1, 40):
             url = f"{SITE}/ssd/{tb}-tb.html" if sayfa == 1 else f"{SITE}/ssd/{tb}-tb,{sayfa}.html"
             soup = getir(url)
@@ -190,8 +190,17 @@ def son_gunler(fiyatlar, gun):
     return [v for k, v in fiyatlar.items() if sinir <= k < bugun]
 
 
+def sinif_anahtari(u):
+    return f"A{u['gen']}" if u["sinif"] == "A" else u["sinif"]
+
+
 def butce(u):
-    return (ayarlar.BUTCE_C if u["sinif"] == "C" else ayarlar.BUTCE)[u["tb"]]
+    return ayarlar.BUTCELER[sinif_anahtari(u)][u["tb"]]
+
+
+def tavan(u):
+    """Gerçek indirim bildiriminin üst sınırı: bütçenin %25 üstü, ama EN_FAZLA'yı geçmez."""
+    return min(butce(u) * ayarlar.BUYUK_INDIRIM_TAVAN, ayarlar.EN_FAZLA.get(u["tb"], float("inf")))
 
 
 SINIF_ADI = {
@@ -211,7 +220,7 @@ def degerlendir(pid, u, gecmis):
     if (len(eski) >= ayarlar.EN_AZ_GECMIS_GUN
             and u["fiyat"] <= ortanca * (1 - ayarlar.BUYUK_INDIRIM_ORAN)
             and u["fiyat"] <= min(eski)
-            and u["fiyat"] <= butce_ * ayarlar.BUYUK_INDIRIM_TAVAN):
+            and u["fiyat"] <= tavan(u)):
         return "dusus", ortanca
     return None, ortanca
 
@@ -324,14 +333,17 @@ def mesaj_ozet(urunler, gecmis, kasalar=(), durum=None):
         kalici = sorted(m for m, k in durum.get("magaza_engel", {}).items() if k["sayi"] >= ENGEL_SINIRI)
         if kalici:
             satirlar.append("🚫 Buluttan bakılamayan mağazalar: " + ", ".join(kalici))
-    for tb in sorted(ayarlar.BUTCE):
-        for siniflar, adet, baslik, butceler in (("AB", 4, "Sağlam (A/B)", ayarlar.BUTCE),
-                                                  ("C", 2, "Ucuz (C)", ayarlar.BUTCE_C)):
+    B = ayarlar.BUTCELER
+    for tb in ayarlar.KAPASITELER:
+        for siniflar, adet, baslik, butce_yazi in (
+                ("A", 3, "En sağlam (A)", f"Gen5 {tl(B['A5'][tb])}, Gen4 {tl(B['A4'][tb])}"),
+                ("B", 3, "Kaliteli (B)", tl(B["B"][tb])),
+                ("C", 2, "Ucuz (C)", tl(B["C"][tb]))):
             liste = sorted((u for u in urunler.values() if u["tb"] == tb and u["sinif"] in siniflar),
                            key=lambda u: u["fiyat"])
             if siniflar == "C" and not ayarlar.C_SINIFI_DAHIL:
                 continue
-            satirlar += ["", f"<b>{tb} TB {baslik}</b>, bütçe {tl(butceler[tb])}:"]
+            satirlar += ["", f"<b>{tb} TB {baslik}</b>, bütçe {butce_yazi}:"]
             for u in liste[:adet]:
                 yer = f" ({escape(u['magaza'])})" if u.get("magaza") else ""
                 satirlar.append(f"• {bag(u['url'], u['model'])} [{u['sinif']}]{yer}: {tl(u['fiyat'])}")
@@ -464,7 +476,7 @@ def magaza_tara(urunler, kasalar, gecmis, durum, bugun, kasa_da=True):
     liste, engelli = magazalar.tara(MAGAZA_OTURUM, "ssd", atla)
     for x in liste:
         tb = kapasite_bul(x["ad"])
-        m = model_bul(sade_ad(x["ad"])) if tb in ayarlar.BUTCE else None
+        m = model_bul(sade_ad(x["ad"])) if tb in ayarlar.KAPASITELER else None
         if not m:
             continue
         u = {"ad": x["ad"], "tb": tb, "fiyat": x["fiyat"], "url": x["url"], **m}
@@ -472,7 +484,7 @@ def magaza_tara(urunler, kasalar, gecmis, durum, bugun, kasa_da=True):
         ek_ssd.append({**u, "magaza": x["magaza"]})
         akakce_min = akakce_ssd.get((m["model"], tb))
         b = butce(u)
-        tur, ortanca = magaza_karar(pid, x["fiyat"], gecmis, b, b * ayarlar.BUYUK_INDIRIM_TAVAN,
+        tur, ortanca = magaza_karar(pid, x["fiyat"], gecmis, b, tavan(u),
                                     ayarlar.BUYUK_INDIRIM_ORAN, akakce_min)
         if tur and bildirilsin_mi(pid, x["fiyat"], durum):
             print(f"MAĞAZA FIRSAT: {x['magaza']} {x['ad']} {tl(x['fiyat'])}")

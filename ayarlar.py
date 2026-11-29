@@ -1,19 +1,20 @@
 # SSD takip ayarları. Değiştirmek istediğin her şey burada.
 
-# Kapasiteye göre bütçe (TL). Fiyat bunun altına inerse "BÜTÇENE UYGUN" bildirimi gelir.
-BUTCE = {
-    1: 10_000,   # 1 TB
-    2: 18_000,   # 2 TB
+# Sınıfa göre bütçe (TL). Fiyat bunun altına inerse "BÜTÇENE UYGUN" bildirimi gelir.
+# 30.11.2026 denetim raporundaki sınıf bütçeleri; senin isteğinle 2 TB'da hiçbiri 18.000 TL'yi geçmez.
+BUTCELER = {
+    "A5": {1: 12_000, 2: 18_000},   # A sınıfı Gen5 (yeni nesil, serin)
+    "A4": {1: 11_500, 2: 18_000},   # A sınıfı Gen4
+    "B":  {1: 9_500,  2: 16_000},   # DRAM'siz kaliteli TLC
+    "C":  {1: 7_500,  2: 12_500},   # QLC oyun deposu
 }
+KAPASITELER = (1, 2)   # TB
 
-# C sınıfı (ucuz, oyun deposu için) modellerin ayrı bütçesi.
-BUTCE_C = {
-    1: 6_500,    # 1 TB
-    2: 12_000,   # 2 TB
-}
+# Hiçbir bildirim bu fiyatı aşmaz ("gerçek indirim" dahil). 2 TB için 18.000 TL.
+EN_FAZLA = {2: 18_000}
 
 # "Büyük indirim" bildirimi: fiyat son 30 günün ortanca fiyatından en az bu oranda düşükse
-# ve son 30 günün en düşüğüyse. Bütçeyi biraz aşsa bile haber verir (BUTCE x BUYUK_INDIRIM_TAVAN).
+# ve son 30 günün en düşüğüyse. Bütçeyi biraz aşsa bile haber verir (bütçe x BUYUK_INDIRIM_TAVAN, en fazla EN_FAZLA).
 BUYUK_INDIRIM_ORAN = 0.12        # %12
 BUYUK_INDIRIM_TAVAN = 1.25       # bütçenin en fazla %25 üstü
 EN_AZ_GECMIS_GUN = 5             # büyük indirim kararı için en az kaç günlük kayıt gerekir
@@ -31,54 +32,46 @@ B_SINIFI_DAHIL = True
 C_SINIFI_DAHIL = True
 
 # Takip edilen modeller. Akakçe'deki resmi ürün adına göre eşleşir (büyük/küçük harf fark etmez).
-# A = DRAM önbellekli, TLC, uzun ömürlü; en sağlam sınıf.
-# B = DRAM'siz ama kaliteli TLC, 7000+ MB/s; oyun ve günlük kullanım için çok iyi.
+# 30.11.2026'da "SSD ve Kasa Listesi Denetimi" raporuna göre temizlendi: üretimi biten (Crucial),
+# arıza şikayetli (InnoGrit IG5236), ısınan 1. nesil Gen5 (Phison E26) ve stoksuz modeller çıkarıldı.
+# A = DRAM önbellekli, TLC, uzun ömürlü; en sağlam sınıf. (Gen5 olanlar yeni nesil, serin çalışan kontrolcüler.)
+# B = DRAM'siz ama kaliteli TLC; oyun ve günlük kullanım için çok iyi.
+# C = QLC, ucuz oyun deposu; ana disk için önerilmez.
+# SanDisk Optimus = WD'nin 2026'daki yeni adı (aynı disk), ikisi birlikte aranır.
 MODELLER = [
-    # --- Gen4, A sınıfı ---
-    ("Samsung 990 PRO",            r"Samsung 990 PRO",                 "A", 4, 7450),
-    ("Samsung 980 PRO",            r"Samsung 980 PRO",                 "A", 4, 7000),
-    ("WD Black SN850X",            r"SN850X",                          "A", 4, 7300),
-    ("WD Black SN850P",            r"SN850P|Optimus GX Pro 850",       "A", 4, 7300),
-    ("Kingston KC3000",            r"KC3000",                          "A", 4, 7000),
-    ("Kingston Fury Renegade",     r"^(?!.*(G5|Gen ?5|PCIe 5)).*Kingston.*Renegade", "A", 4, 7300),
-    ("Crucial T500",               r"Crucial T500",                    "A", 4, 7300),
-    ("Crucial P5 Plus",            r"Crucial P5 Plus",                 "A", 4, 6600),
-    ("XPG Gammix S70 Blade",       r"S70 Blade",                       "A", 4, 7400),
-    ("MSI Spatium M480 / M480 Pro",r"Spatium M480",                    "A", 4, 7000),
-    ("Corsair MP600 PRO",          r"MP600 PRO",                       "A", 4, 7000),
-    ("Lexar NM800 Pro",            r"NM800 ?PRO",                      "A", 4, 7450),
-    ("Seagate FireCuda 530",       r"Firecuda 530",                    "A", 4, 7300),
-    ("SK Hynix Platinum P41",      r"Platinum P41",                    "A", 4, 7000),
-    ("Solidigm P44 Pro",           r"P44 Pro",                         "A", 4, 7000),
-    ("Patriot Viper VP4300",       r"^(?!.*Lite).*VP4300",         "A", 4, 7400),
-    ("Kioxia Exceria PRO",         r"Exceria PRO(?! G2)",              "A", 4, 7300),
-    ("Gigabyte Aorus Gen4 7000s",  r"Aorus.*7000",                     "A", 4, 7000),
-    ("TeamGroup Cardea A440 Pro",  r"^(?!.*Lite).*A440",               "A", 4, 7400),
-    # --- Gen5, A sınıfı ---
-    ("Samsung 9100 PRO",           r"Samsung 9100 PRO",                "A", 5, 14700),
-    ("WD Black SN8100",            r"SN8100|Optimus GX Pro 8100",      "A", 5, 14900),
-    ("Crucial T700 / T705 / T710", r"Crucial T7(00|05|10)\b",          "A", 5, 12400),
-    ("Kingston Fury Renegade G5",  r"Renegade G5|Renegade(?=.*(Gen ?5|PCIe 5))", "A", 5, 14700),
-    ("Corsair MP700 PRO",          r"MP700 PRO",                       "A", 5, 12400),
-    ("Seagate FireCuda 540",       r"Firecuda 540",                    "A", 5, 10000),
-    ("MSI Spatium M570 Pro",       r"Spatium M570",                    "A", 5, 14100),
-    ("Lexar NM1090",               r"NM1090",                          "A", 5, 14000),
-    ("XPG Mars 980 Blade",         r"Mars 980 Blade",                  "A", 5, 14000),
-    ("Gigabyte Aorus Gen5",        r"Aorus.*(10000|12000|14000)",      "A", 5, 12000),
-    # --- B sınıfı (önbelleksiz, kaliteli) ---
-    ("Lexar NM790",                r"NM790",                           "B", 4, 7400),
-    ("WD Black SN7100",            r"SN7100",                          "B", 4, 7250),
-    ("Samsung 990 EVO Plus",       r"990 Evo Plus",                    "B", 4, 7250),
-    ("Samsung 990",                r"Samsung 990 (MZ-V9V|(?!PRO|EVO))", "B", 4, 7250),
-    # --- C sınıfı (ucuz, oyun deposu için; ana disk için önerilmez) ---
-    ("Kioxia Exceria G3",          r"Exceria G3\b",                    "C", 5, 10000),
-    ("Kioxia Exceria Plus G4",     r"Exceria Plus G4",                 "C", 5, 10000),
-    ("MSI Spatium M560",           r"Spatium M560",                    "C", 5, 10000),
-    ("Crucial P510",               r"Crucial P510",                    "C", 5, 11000),
-    ("Crucial P310",               r"Crucial P310",                    "C", 4, 7100),
-    ("Lexar NQ790",                r"NQ790",                           "C", 4, 7000),
-    ("WD Blue SN5100",             r"SN5100",                          "C", 4, 7100),
-    ("Kingston NV3",               r"Kingston NV3",                    "C", 4, 6000),
+    # --- A sınıfı, Gen5 (verimli yeni nesil) ---
+    ("Kioxia Exceria PRO G2",       r"Exceria PRO G2",                          "A", 5, 14900),
+    ("Kingston Fury Renegade G5",   r"Renegade G5|Renegade(?=.*(Gen ?5|PCIe 5))", "A", 5, 14700),
+    ("Samsung 9100 PRO",            r"Samsung 9100 PRO",                        "A", 5, 14700),
+    ("MSI Spatium M571 DLP",        r"Spatium M571",                            "A", 5, 14500),
+    ("WD Black SN8100 / Optimus GX PRO 8100", r"SN8100|Optimus GX Pro 8100",    "A", 5, 14900),
+    ("Lexar NM1090 PRO",            r"NM1090 ?PRO",                             "A", 5, 14000),
+    ("XPG Mars 980 Blade",          r"Mars 980 Blade",                          "A", 5, 14000),
+    # --- A sınıfı, Gen4 ---
+    ("Samsung 990 PRO",             r"Samsung 990 PRO",                         "A", 4, 7450),
+    ("MSI Spatium M480 Pro",        r"Spatium M480 Pro",                        "A", 4, 7400),
+    ("Kingston KC3000",             r"KC3000",                                  "A", 4, 7000),
+    ("Kingston Fury Renegade",      r"^(?!.*(G5|Gen ?5|PCIe 5)).*Kingston.*Renegade", "A", 4, 7300),
+    ("Corsair MP600 PRO NH",        r"MP600 PRO NH",                            "A", 4, 7000),
+    ("Kioxia Exceria PRO",          r"Exceria PRO(?! G2)",                      "A", 4, 7300),
+    ("WD Black SN850X / Optimus GX PRO 850X", r"SN850X|Optimus GX Pro 850X",    "A", 4, 7300),
+    # --- B sınıfı (DRAM'siz, kaliteli TLC) ---
+    ("Kioxia Exceria Plus G3",      r"Exceria Plus G3",                         "B", 4, 5000),
+    ("WD Blue SN5000",              r"SN5000\b",                                "B", 4, 5150),
+    ("Kioxia Exceria Plus G4",      r"Exceria Plus G4",                         "B", 5, 10000),
+    ("MSI Spatium M560",            r"Spatium M560",                            "B", 5, 10300),
+    ("Lexar NM790",                 r"NM790",                                   "B", 4, 7400),
+    ("Lexar NM990",                 r"NM990",                                   "B", 5, 14000),
+    ("Patriot Viper VP4300 Lite",   r"VP4300 ?Lite|VP4300L",                    "B", 4, 7400),
+    ("Samsung 990 EVO Plus",        r"990 Evo Plus",                            "B", 4, 7250),
+    ("Samsung 990",                 r"Samsung 990 (MZ-V9V|(?!PRO|EVO))",        "B", 4, 7250),
+    ("WD Black SN7100 / Optimus GX 7100", r"SN7100|Optimus GX 7100",            "B", 4, 7250),
+    # --- C sınıfı (QLC, ucuz oyun deposu; ana disk için önerilmez) ---
+    ("Kioxia Exceria Basic",        r"Exceria Basic",                           "C", 4, 7300),
+    ("WD Blue SN5100 / Optimus 5100", r"SN5100|Optimus 5100",                   "C", 4, 7100),
+    ("Kioxia Exceria G3",           r"Exceria G3\b",                            "C", 5, 10000),
+    ("Lexar NQ790",                 r"NQ790",                                   "C", 4, 7000),
+    ("Kingston NV3",                r"Kingston NV3",                            "C", 4, 6000),
 ]
 
 # ================= KASA TAKİBİ =================
@@ -93,56 +86,49 @@ MAGAZA_TARA = True
 
 # Mağaza sitelerinde kasa adını tanımak için desenler (büyük/küçük harf fark etmez)
 KASA_DESEN = {
-    "Lian Li Lancool 207": r"Lancool 207",
-    "NZXT H7 Flow 2024": r"^(?!.*(2022|RGB)).*H7 Flow",
+    "Lian Li Lancool 207": r"^(?!.*Digital).*Lancool 207",
+    "Antec FLUX Rear": r"Flux Rear",
     "Corsair Frame 4000D RS": r"^(?!.*LCD).*Frame 4000D RS",
-    "Montech HS01 Pro": r"HS01 Pro",
-    "Lian Li Lancool 216": r"Lancool 216",
-    "Asus TUF Gaming GT302": r"GT302",
     "Lian Li Lancool 217": r"^(?!.*INF).*Lancool 217",
-    "Antec Flux": r"^(?!.*(Flux Pro|Flux M\b|Flux SE)).*Antec Flux",
+    "Asus TUF Gaming GT302": r"GT302",
+    "Lian Li Lancool 216": r"Lancool 216",
+    "Phanteks XT Pro Ultra": r"XT Pro Ultra",
+    "Montech Air 903 Max": r"Air 903 Max",
 }
 
 # (model, kısa not, [(akakçe no, ürün adı, akakçe yolu), ...])
+# 30.11.2026 denetimi: H7 Flow 2024 (sadece 3 ön fan), Montech HS01 Pro (önde fan yok) ve
+# Antec Flux (5 fan, 7.900 TL) çıkarıldı; Antec FLUX Rear eklendi.
 KASALAR = [
-    ("Lian Li Lancool 207", "1. tercih: testlerde en serin/sessiz, 4 iyi fan", [
+    ("Lian Li Lancool 207", "1. tercih: testlerde en serin/sessiz, 4 fan (2x140 + 2x120); arka fan ve ön toz filtresi yok", [
         ("1016590311", "Lancool 207 ARGB (siyah)", "/bilgisayar-kasasi/en-ucuz-lian-li-lancool-207-argb-fanli-atx-oyuncu-kasasi-fiyati,1016590311.html"),
         ("835130082", "Lancool 207RW ARGB (beyaz)", "/bilgisayar-kasasi/en-ucuz-lian-li-lancool-207-argb-4-fanli-beyaz-atx-oyuncu-kasasi-fiyati,835130082.html"),
-        ("1132863225", "Lancool 207 Digital (ekranlı)", "/bilgisayar-kasasi/en-ucuz-lian-li-lancool-207-digital-fanli-atx-oyuncu-kasasi-fiyati,1132863225.html"),
     ]),
-    ("NZXT H7 Flow 2024", "2. tercih: güç kaynağı altta, kurulumu rahat; fanlar zayıf", [
-        ("1020545874", "H7 Flow 2024", "/bilgisayar-kasasi/en-ucuz-nzxt-h7-flow-2024-fanli-e-atx-oyuncu-kasasi-fiyati,1020545874.html"),
-        ("734060959", "H7 Flow 2024 (beyaz)", "/bilgisayar-kasasi/en-ucuz-nzxt-h7-flow-2024-cm-h72fw-01-beyaz-atx-oyuncu-kasasi-fiyati,734060959.html"),
-        ("734057791", "H7 Flow 2024 (siyah)", "/bilgisayar-kasasi/en-ucuz-nzxt-h7-flow-2024-cm-h72fb-01-siyah-atx-oyuncu-kasasi-fiyati,734057791.html"),
+    ("Antec FLUX Rear", "207'nin rakibi: 5 PWM fan (arka egzoz dahil), 170 mm PSU, 400 mm ekran kartı; bağımsız termal testi az", [
+        ("1671497192", "FLUX Rear ARGB", "/bilgisayar-kasasi/en-ucuz-antec-flux-rear-argb-fanli-atx-oyuncu-kasasi-fiyati,1671497192.html"),
     ]),
-    ("Corsair Frame 4000D RS", "GamersNexus orta seviye ödülü; fan değeri bilinmiyor", [
+    ("Corsair Frame 4000D RS", "GamersNexus 2025 orta seviye ödülü: 3 ön fan, testte 43/45 °C; güç kaynağı altta", [
         ("1428324475", "Frame 4000D RS", "/bilgisayar-kasasi/en-ucuz-corsair-frame-4000d-rs-fanli-e-atx-oyuncu-kasasi-fiyati,1428324475.html"),
         ("1428331569", "Frame 4000D RS (beyaz)", "/bilgisayar-kasasi/en-ucuz-corsair-frame-4000d-rs-cc-9011313-ww-fanli-beyaz-e-atx-oyuncu-kasasi-fiyati,1428331569.html"),
         ("1071042083", "Frame 4000D RS ARGB", "/bilgisayar-kasasi/en-ucuz-corsair-frame-4000d-rs-argb-fanli-e-atx-oyuncu-kasasi-fiyati,1071042083.html"),
         ("1354106676", "Frame 4000D RS ARGB (siyah)", "/bilgisayar-kasasi/en-ucuz-corsair-frame-4000d-rs-cc-9011296-ww-argb-fanli-siyah-e-atx-oyuncu-kasasi-fiyati,1354106676.html"),
         ("1354106856", "Frame 4000D RS ARGB (beyaz)", "/bilgisayar-kasasi/en-ucuz-corsair-frame-4000d-rs-cc-9011297-ww-argb-fanli-beyaz-e-atx-oyuncu-kasasi-fiyati,1354106856.html"),
     ]),
-    ("Montech HS01 Pro", "5 fan + fan çoklayıcı; ekran kartı soğutması çok iyi", [
-        ("1281873651", "HS01 Pro", "/bilgisayar-kasasi/en-ucuz-montech-hs01-pro-argb-fanli-atx-oyuncu-kasasi-fiyati,1281873651.html"),
-        ("1306753543", "HS01 Pro (siyah)", "/bilgisayar-kasasi/en-ucuz-montech-hs01-pro-argb-fanli-siyah-atx-oyuncu-kasasi-fiyati,1306753543.html"),
-        ("1306753536", "HS01 Pro (beyaz)", "/bilgisayar-kasasi/en-ucuz-montech-hs01-pro-argb-fanli-beyaz-atx-oyuncu-kasasi-fiyati,1306753536.html"),
-    ]),
-    ("Lian Li Lancool 216", "bonus: 207'nin büyük kardeşi, güç kaynağı altta; normalde ~7.500", [
-        ("1016607943", "Lancool 216 ARGB", "/bilgisayar-kasasi/en-ucuz-lian-li-lancool-216-argb-fanli-e-atx-oyuncu-kasasi-fiyati,1016607943.html"),
-        ("327856014", "Lancool 216RW (beyaz)", "/bilgisayar-kasasi/en-ucuz-lian-li-lancool-216-3-fanli-beyaz-e-atx-oyuncu-kasasi-fiyati,327856014.html"),
-    ]),
-    ("Asus TUF Gaming GT302", "4 adet 140 mm fan, testlerde hava akışı çok iyi; güç kaynağı altta", [
-        ("658996563", "TUF GT302 ARGB", "/bilgisayar-kasasi/en-ucuz-asus-tuf-gaming-gt302-argb-4-fanli-e-atx-oyuncu-kasasi-fiyati,658996563.html"),
-        ("1016724632", "TUF GT302 ARGB (siyah)", "/bilgisayar-kasasi/en-ucuz-asus-tuf-gaming-gt302-argb-fanli-siyah-e-atx-oyuncu-kasasi-fiyati,1016724632.html"),
-        ("699779820", "TUF GT302 ARGB (beyaz)", "/bilgisayar-kasasi/en-ucuz-asus-tuf-gaming-gt302-argb-4-fanli-beyaz-e-atx-oyuncu-kasasi-fiyati,699779820.html"),
-    ]),
-    ("Lian Li Lancool 217", "önde 2 dev 170 mm fan, çok sessiz ve serin; normalde ~7.300", [
+    ("Lian Li Lancool 217", "GamersNexus 2025 VRM/RAM soğutma lideri: 5 fan + fan çoklayıcı, toz filtreli; beyazı daha ucuz", [
         ("1133311101", "Lancool 217", "/bilgisayar-kasasi/en-ucuz-lian-li-lancool-217-fanli-e-atx-oyuncu-kasasi-fiyati,1133311101.html"),
         ("1133311113", "Lancool 217 (siyah)", "/bilgisayar-kasasi/en-ucuz-lian-li-lancool-217-g99-lan217x-00-fanli-siyah-e-atx-oyuncu-kasasi-fiyati,1133311113.html"),
         ("1133311112", "Lancool 217 (beyaz)", "/bilgisayar-kasasi/en-ucuz-lian-li-lancool-217-g99-lan217w-00-fanli-beyaz-e-atx-oyuncu-kasasi-fiyati,1133311112.html"),
     ]),
-    ("Antec Flux", "6 fan (ekran kartına alttan üfleyen dahil), testlerde serin; normalde ~7.900", [
-        ("1453685878", "Antec Flux", "/bilgisayar-kasasi/en-ucuz-antec-flux-fanli-e-atx-oyuncu-kasasi-fiyati,1453685878.html"),
-        ("1453686002", "Antec Flux (beyaz)", "/bilgisayar-kasasi/en-ucuz-antec-flux-beyaz-fanli-e-atx-oyuncu-kasasi-fiyati,1453686002.html"),
+    ("Asus TUF Gaming GT302", "4 adet 140 mm fan, hava akışı çok iyi, güç kaynağı altta; fan sesi BIOS'tan ayar ister", [
+        ("658996563", "TUF GT302 ARGB", "/bilgisayar-kasasi/en-ucuz-asus-tuf-gaming-gt302-argb-4-fanli-e-atx-oyuncu-kasasi-fiyati,658996563.html"),
+        ("1016724632", "TUF GT302 ARGB (siyah)", "/bilgisayar-kasasi/en-ucuz-asus-tuf-gaming-gt302-argb-fanli-siyah-e-atx-oyuncu-kasasi-fiyati,1016724632.html"),
+        ("699779820", "TUF GT302 ARGB (beyaz)", "/bilgisayar-kasasi/en-ucuz-asus-tuf-gaming-gt302-argb-4-fanli-beyaz-e-atx-oyuncu-kasasi-fiyati,699779820.html"),
     ]),
+    ("Lian Li Lancool 216", "bonus: 3 fan, güç kaynağı altta; ancak 6.000 TL altına inerse 217'den mantıklı", [
+        ("1016607943", "Lancool 216 ARGB", "/bilgisayar-kasasi/en-ucuz-lian-li-lancool-216-argb-fanli-e-atx-oyuncu-kasasi-fiyati,1016607943.html"),
+        ("327856014", "Lancool 216RW (beyaz)", "/bilgisayar-kasasi/en-ucuz-lian-li-lancool-216-3-fanli-beyaz-e-atx-oyuncu-kasasi-fiyati,327856014.html"),
+    ]),
+    # Stok avcıları: Akakçe'de şu an sayfaları yok; sadece doğrudan mağaza taramasında aranır.
+    ("Phanteks XT Pro Ultra", "stok avcısı: 4x140 mm PWM fan, mesh; 4.000-4.500 TL'ye gelirse kaçırma", []),
+    ("Montech Air 903 Max", "stok avcısı: 4x140 mm fan, USB-C, mesh; 4.000-4.800 TL'ye gelirse kaçırma", []),
 ]
