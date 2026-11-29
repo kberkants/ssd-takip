@@ -208,7 +208,8 @@
   "ad": "Crucial P510 CT2000P510SSD8 PCI-Express 5.0 2 TB M.2 SSD",
   "f": {
    "2026-11-28": 51026.32,
-   "2026-11-29": 51026.32
+   "2026-11-29": 51026.32,
+   "2026-11-30": 51026.32
   },
   "model": "Crucial P510",
   "tb": 2,
@@ -293,9 +294,10 @@
   "ad": "Crucial T710 CT1000T710SSD8 PCI-Express 5.0 1 TB M.2 SSD",
   "f": {
    "2026-11-28": 36947.0,
-   "2026-11-29": 36947.0
+   "2026-11-29": 36947.0,
+   "2026-11-30": 36947.0
   },
-  "model": "Crucial T700 / T705 / T710",
+  "model": "Crucial T710",
   "tb": 1,
   "url": "https://www.akakce.com/ssd/en-ucuz-crucial-t710-ct1000t7108-pci-express-5-0-1-tb-m-2-fiyati,1206881764.html"
  },
@@ -526,6 +528,24 @@
   "tb": 2,
   "url": "https://www.akakce.com/ssd/en-ucuz-msi-spatium-m571-dlp-pci-express-5-0-2-tb-m-2-fiyati,1461179535.html"
  },
+ "1465676053": {
+  "ad": "Addlink G55 AD1TBG55M2P PCI-Express 5.0 1 TB M.2 SSD",
+  "f": {
+   "2026-11-30": 12359.0
+  },
+  "model": "Addlink G55",
+  "tb": 1,
+  "url": "https://www.akakce.com/ssd/en-ucuz-addlink-g55-ad1tbg55m2p-pci-express-5-0-1-tb-m-2-fiyati,1465676053.html"
+ },
+ "1465676056": {
+  "ad": "Addlink G55 AD2TBG55M2P PCI-Express 5.0 2 TB M.2 SSD",
+  "f": {
+   "2026-11-30": 24999.0
+  },
+  "model": "Addlink G55",
+  "tb": 2,
+  "url": "https://www.akakce.com/ssd/en-ucuz-addlink-g55-ad2tbg55m2p-pci-express-5-0-2-tb-m-2-fiyati,1465676056.html"
+ },
  "1523545302": {
   "ad": "Samsung 980 PRO MZ-V8P2T0CW PCI-Express 4.0 2 TB M.2 SSD",
   "f": {
@@ -640,6 +660,15 @@
   "model": "Kingston KC3000",
   "tb": 2,
   "url": "https://www.akakce.com/ssd/en-ucuz-kingston-2-tb-kc3000-skc3000s-2048g-m-2-pci-express-4-0-fiyati,1681062821.html"
+ },
+ "1781796779": {
+  "ad": "Lexar Play 2280 LNMPLY8001T-RNNNG PCI-Express 4.0 1 TB M.2 SSD",
+  "f": {
+   "2026-11-30": 10999.0
+  },
+  "model": "Lexar PLAY 2280",
+  "tb": 1,
+  "url": "https://www.akakce.com/ssd/en-ucuz-lexar-play-2280-lnmply8001t-rnnng-pci-express-4-0-1-tb-m-2-fiyati,1781796779.html"
  },
  "1862041601": {
   "ad": "SanDisk Optimus GX Pro 8100 SDSP82200TAN-000E0 PCI-Express 5.0 2 TB M.2 SSD",
@@ -771,7 +800,8 @@
   "ad": "Crucial T500 CT2000T500SSD5 PCI-Express 4.0 2 TB M.2 SSD",
   "f": {
    "2026-11-28": 28999.0,
-   "2026-11-29": 28999.0
+   "2026-11-29": 28999.0,
+   "2026-11-30": 28999.0
   },
   "model": "Crucial T500",
   "tb": 2,
@@ -801,7 +831,8 @@
   "ad": "Crucial T500 CT1000T500SSD8 PCI-Express 4.0 1 TB M.2 SSD",
   "f": {
    "2026-11-28": 17643.3,
-   "2026-11-29": 17652.32
+   "2026-11-29": 17652.32,
+   "2026-11-30": 17652.32
   },
   "model": "Crucial T500",
   "tb": 1,
@@ -1096,6 +1127,15 @@
   "model": "Crucial P310",
   "tb": 2,
   "url": "https://www.akakce.com/ssd/en-ucuz-crucial-p310-ct2000p3108-pci-express-4-0-2-tb-m-2-fiyati,915535128.html"
+ },
+ "919354758": {
+  "ad": "Kioxia Exceria LSC11K1T02G8 PCI-Express 4.0 1 TB M.2 SSD",
+  "f": {
+   "2026-11-30": 13799.08
+  },
+  "model": "Kioxia Exceria (E18, DRAM)",
+  "tb": 1,
+  "url": "https://www.akakce.com/ssd/en-ucuz-kioxia-exceria-lsc11k1t02g8-pci-express-4-0-2-tb-m-2-fiyati,919354758.html"
  },
  "925868252": {
   "ad": "Western Digital Blue SN5000 WDS200T4B0E PCI-Express 4.0 2 TB M.2 SSD",
