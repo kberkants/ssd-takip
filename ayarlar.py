@@ -6,7 +6,7 @@ BUTCELER = {
     "A5": {1: 12_000, 2: 18_000},   # A sınıfı Gen5 (yeni nesil, serin)
     "A4": {1: 11_500, 2: 18_000},   # A sınıfı Gen4
     "B":  {1: 9_500,  2: 16_000},   # DRAM'siz kaliteli TLC
-    "C":  {1: 7_500,  2: 12_500},   # QLC oyun deposu
+    "C":  {1: 7_500,  2: 12_500},   # QLC (şu an takip edilmiyor)
 }
 KAPASITELER = (1, 2)   # TB
 
@@ -29,14 +29,14 @@ GUNLUK_OZET_SAATI = 10
 # B sınıfı (önbelleksiz ama üst seviye) modeller de takip edilsin mi?
 B_SINIFI_DAHIL = True
 # C sınıfı (DRAM'siz, çoğu QLC; ucuz ve hızlı ama büyük kopyalamada yavaşlar, ömrü daha kısa) takip edilsin mi?
-C_SINIFI_DAHIL = True
+C_SINIFI_DAHIL = False   # 30.11.2026: QLC diskler uzun ömür önceliği nedeniyle çıkarıldı
 
 # Takip edilen modeller. Akakçe'deki resmi ürün adına göre eşleşir (büyük/küçük harf fark etmez).
 # 30.11.2026'da "SSD ve Kasa Listesi Denetimi" raporuna göre temizlendi: üretimi biten (Crucial),
 # arıza şikayetli (InnoGrit IG5236), ısınan 1. nesil Gen5 (Phison E26) ve stoksuz modeller çıkarıldı.
 # A = DRAM önbellekli, TLC, uzun ömürlü; en sağlam sınıf. (Gen5 olanlar yeni nesil, serin çalışan kontrolcüler.)
 # B = DRAM'siz ama kaliteli TLC; oyun ve günlük kullanım için çok iyi.
-# C = QLC, ucuz oyun deposu; ana disk için önerilmez.
+# C sınıfı (QLC) çıkarıldı: öncelik yıllarca sorunsuz kullanım.
 # SanDisk Optimus = WD'nin 2026'daki yeni adı (aynı disk), ikisi birlikte aranır.
 MODELLER = [
     # --- A sınıfı, Gen5 (verimli yeni nesil) ---
@@ -53,7 +53,6 @@ MODELLER = [
     ("Kingston KC3000",             r"KC3000",                                  "A", 4, 7000),
     ("Kingston Fury Renegade",      r"^(?!.*(G5|Gen ?5|PCIe 5)).*Kingston.*Renegade", "A", 4, 7300),
     ("Corsair MP600 PRO NH",        r"MP600 PRO NH",                            "A", 4, 7000),
-    ("Kioxia Exceria PRO",          r"Exceria PRO(?! G2)",                      "A", 4, 7300),
     ("WD Black SN850X / Optimus GX PRO 850X", r"SN850X|Optimus GX Pro 850X",    "A", 4, 7300),
     # --- B sınıfı (DRAM'siz, kaliteli TLC) ---
     ("Kioxia Exceria Plus G3",      r"Exceria Plus G3",                         "B", 4, 5000),
@@ -61,17 +60,9 @@ MODELLER = [
     ("Kioxia Exceria Plus G4",      r"Exceria Plus G4",                         "B", 5, 10000),
     ("MSI Spatium M560",            r"Spatium M560",                            "B", 5, 10300),
     ("Lexar NM790",                 r"NM790",                                   "B", 4, 7400),
-    ("Lexar NM990",                 r"NM990",                                   "B", 5, 14000),
-    ("Patriot Viper VP4300 Lite",   r"VP4300 ?Lite|VP4300L",                    "B", 4, 7400),
     ("Samsung 990 EVO Plus",        r"990 Evo Plus",                            "B", 4, 7250),
     ("Samsung 990",                 r"Samsung 990 (MZ-V9V|(?!PRO|EVO))",        "B", 4, 7250),
     ("WD Black SN7100 / Optimus GX 7100", r"SN7100|Optimus GX 7100",            "B", 4, 7250),
-    # --- C sınıfı (QLC, ucuz oyun deposu; ana disk için önerilmez) ---
-    ("Kioxia Exceria Basic",        r"Exceria Basic",                           "C", 4, 7300),
-    ("WD Blue SN5100 / Optimus 5100", r"SN5100|Optimus 5100",                   "C", 4, 7100),
-    ("Kioxia Exceria G3",           r"Exceria G3\b",                            "C", 5, 10000),
-    ("Lexar NQ790",                 r"NQ790",                                   "C", 4, 7000),
-    ("Kingston NV3",                r"Kingston NV3",                            "C", 4, 6000),
 ]
 
 # ================= KASA TAKİBİ =================
