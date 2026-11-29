@@ -140,12 +140,13 @@
   "url": "https://www.akakce.com/ssd/en-ucuz-msi-spatium-m560-pci-express-5-0-2-tb-m-2-fiyati,1079157870.html"
  },
  "1132863225": {
-  "ad": "Lancool 207 Digital (ekranlı)",
+  "ad": "Lancool 207 Digital",
   "f": {
    "2026-11-28": 5699.0,
-   "2026-11-29": 5699.0
+   "2026-11-29": 5699.0,
+   "2026-11-30": 6399.0
   },
-  "model": "Lian Li Lancool 207",
+  "model": "Lian Li Lancool 207 Digital",
   "tur": "kasa",
   "url": "https://www.akakce.com/bilgisayar-kasasi/en-ucuz-lian-li-lancool-207-digital-fanli-atx-oyuncu-kasasi-fiyati,1132863225.html"
  },
@@ -372,6 +373,60 @@
   "tur": "kasa",
   "url": "https://www.akakce.com/bilgisayar-kasasi/en-ucuz-montech-hs01-pro-argb-fanli-siyah-atx-oyuncu-kasasi-fiyati,1306753543.html"
  },
+ "1325923511": {
+  "ad": "Hyte X50",
+  "f": {
+   "2026-11-30": 7069.0
+  },
+  "model": "Hyte X50",
+  "tur": "kasa",
+  "url": "https://www.akakce.com/bilgisayar-kasasi/en-ucuz-hyte-x50-cs-hyte-x50g-fansiz-atx-oyuncu-kasasi-fiyati,1325923511.html"
+ },
+ "1326955229": {
+  "ad": "Hyte X50 (siyah)",
+  "f": {
+   "2026-11-30": 8059.0
+  },
+  "model": "Hyte X50",
+  "tur": "kasa",
+  "url": "https://www.akakce.com/bilgisayar-kasasi/en-ucuz-hyte-x50-cs-hyte-x50g-bb-fansiz-siyah-atx-oyuncu-kasasi-fiyati,1326955229.html"
+ },
+ "1326956365": {
+  "ad": "Hyte X50 (beyaz)",
+  "f": {
+   "2026-11-30": 7529.0
+  },
+  "model": "Hyte X50",
+  "tur": "kasa",
+  "url": "https://www.akakce.com/bilgisayar-kasasi/en-ucuz-hyte-x50-cs-hyte-x50g-ww-fansiz-beyaz-atx-oyuncu-kasasi-fiyati,1326956365.html"
+ },
+ "1334143160": {
+  "ad": "HAVN BF 360 Flow",
+  "f": {
+   "2026-11-30": 9999.0
+  },
+  "model": "HAVN BF 360 Flow",
+  "tur": "kasa",
+  "url": "https://www.akakce.com/bilgisayar-kasasi/en-ucuz-havn-bf-360-flow-fanli-e-atx-oyuncu-kasasi-fiyati,1334143160.html"
+ },
+ "1334143283": {
+  "ad": "HAVN BF 360 Flow (beyaz)",
+  "f": {
+   "2026-11-30": 9999.0
+  },
+  "model": "HAVN BF 360 Flow",
+  "tur": "kasa",
+  "url": "https://www.akakce.com/bilgisayar-kasasi/en-ucuz-havn-bf-360-flow-fanli-beyaz-e-atx-oyuncu-kasasi-fiyati,1334143283.html"
+ },
+ "1334143295": {
+  "ad": "HAVN BF 360 Flow (siyah)",
+  "f": {
+   "2026-11-30": 11299.0
+  },
+  "model": "HAVN BF 360 Flow",
+  "tur": "kasa",
+  "url": "https://www.akakce.com/bilgisayar-kasasi/en-ucuz-havn-bf-360-flow-fanli-siyah-e-atx-oyuncu-kasasi-fiyati,1334143295.html"
+ },
  "1346437416": {
   "ad": "Crucial P5 Plus CT1000P5PSSD8 PCI-Express 4.0 1 TB M.2 SSD",
   "f": {
@@ -489,20 +544,22 @@
   "url": "https://www.akakce.com/bilgisayar-kasasi/en-ucuz-corsair-frame-4000d-rs-cc-9011313-ww-fanli-beyaz-e-atx-oyuncu-kasasi-fiyati,1428331569.html"
  },
  "1453685878": {
-  "ad": "Antec Flux",
+  "ad": "Antec FLUX (siyah)",
   "f": {
    "2026-11-28": 7938.81,
-   "2026-11-29": 7938.81
+   "2026-11-29": 7938.81,
+   "2026-11-30": 7938.81
   },
   "model": "Antec Flux",
   "tur": "kasa",
   "url": "https://www.akakce.com/bilgisayar-kasasi/en-ucuz-antec-flux-fanli-e-atx-oyuncu-kasasi-fiyati,1453685878.html"
  },
  "1453686002": {
-  "ad": "Antec Flux (beyaz)",
+  "ad": "Antec FLUX (beyaz)",
   "f": {
    "2026-11-28": 7938.81,
-   "2026-11-29": 7938.81
+   "2026-11-29": 7938.81,
+   "2026-11-30": 7938.81
   },
   "model": "Antec Flux",
   "tur": "kasa",
@@ -670,6 +727,15 @@
   "tb": 1,
   "url": "https://www.akakce.com/ssd/en-ucuz-lexar-play-2280-lnmply8001t-rnnng-pci-express-4-0-1-tb-m-2-fiyati,1781796779.html"
  },
+ "1786410906": {
+  "ad": "HAF II 500",
+  "f": {
+   "2026-11-30": 12104.35
+  },
+  "model": "Cooler Master HAF II 500",
+  "tur": "kasa",
+  "url": "https://www.akakce.com/bilgisayar-kasasi/en-ucuz-cooler-master-haf-ii-500-h500g2-kgnn-s00-fanli-e-atx-oyuncu-kasasi-fiyati,1786410906.html"
+ },
  "1862041601": {
   "ad": "SanDisk Optimus GX Pro 8100 SDSP82200TAN-000E0 PCI-Express 5.0 2 TB M.2 SSD",
   "f": {
@@ -725,7 +791,8 @@
  "244558854": {
   "ad": "Western Digital Black SN850X WDS200T2X0E PCI-Express 4.0 2 TB M.2 SSD",
   "f": {
-   "2026-11-29": 28950.0
+   "2026-11-29": 28950.0,
+   "2026-11-30": 28950.0
   },
   "model": "WD Black SN850X / Optimus GX PRO 850X",
   "tb": 2,
@@ -1042,6 +1109,15 @@
   "model": "Lian Li Lancool 207",
   "tur": "kasa",
   "url": "https://www.akakce.com/bilgisayar-kasasi/en-ucuz-lian-li-lancool-207-argb-4-fanli-beyaz-atx-oyuncu-kasasi-fiyati,835130082.html"
+ },
+ "835130084": {
+  "ad": "Lancool 207RX ARGB (siyah)",
+  "f": {
+   "2026-11-30": 5699.0
+  },
+  "model": "Lian Li Lancool 207",
+  "tur": "kasa",
+  "url": "https://www.akakce.com/bilgisayar-kasasi/en-ucuz-lian-li-lancool-207-argb-4-fanli-siyah-atx-oyuncu-kasasi-fiyati,835130084.html"
  },
  "836325138": {
   "ad": "Samsung 990 Evo Plus MZ-V9S2T0BW PCI-Express 5.0 2 TB M.2 SSD",
