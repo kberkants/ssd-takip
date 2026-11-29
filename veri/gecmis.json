@@ -243,7 +243,7 @@
   "ad": "MSI Spatium M480 Pro PCI-Express 4.0 2 TB M.2 SSD",
   "f": {
    "2026-11-28": 19995.28,
-   "2026-11-29": 19991.0
+   "2026-11-29": 19989.76
   },
   "model": "MSI Spatium M480 / M480 Pro",
   "tb": 2,
@@ -750,7 +750,7 @@
   "ad": "Lexar NQ790 LNQ790X001T-RNNNG PCI-Express 4.0 1 TB M.2 SSD",
   "f": {
    "2026-11-28": 9089.0,
-   "2026-11-29": 9089.0
+   "2026-11-29": 8826.28
   },
   "model": "Lexar NQ790",
   "tb": 1,
