@@ -279,7 +279,7 @@
    "2026-11-28": 19995.28,
    "2026-11-29": 19989.76,
    "2026-11-30": 19965.0,
-   "2026-12-01": 19966.0
+   "2026-12-01": 19960.0
   },
   "model": "MSI Spatium M480 Pro",
   "tb": 2,
@@ -832,7 +832,8 @@
   "ad": "Western Digital Black SN850X WDS200T2X0E PCI-Express 4.0 2 TB M.2 SSD",
   "f": {
    "2026-11-29": 28950.0,
-   "2026-11-30": 28950.0
+   "2026-11-30": 28950.0,
+   "2026-12-01": 28950.0
   },
   "model": "WD Black SN850X / Optimus GX PRO 850X",
   "tb": 2,
@@ -1450,7 +1451,8 @@
   "ad": "Kingston RENEGADE 1TB Gen5 NVMe M.2 SSD 14200MB Okuma / 11000MB Yazma",
   "f": {
    "2026-11-29": 20878.84,
-   "2026-11-30": 20878.84
+   "2026-11-30": 20878.84,
+   "2026-12-01": 20878.84
   },
   "magaza": "İtopya",
   "model": "Kingston Fury Renegade G5",
@@ -1461,7 +1463,8 @@
   "ad": "Kingston RENEGADE 2TB Gen5 NVMe M.2 SSD 14700MB Okuma / 14000MB Yazma",
   "f": {
    "2026-11-29": 29324.67,
-   "2026-11-30": 29324.67
+   "2026-11-30": 29324.67,
+   "2026-12-01": 29324.67
   },
   "magaza": "İtopya",
   "model": "Kingston Fury Renegade G5",
@@ -1481,7 +1484,8 @@
  "m:https://www.itopya.com/lexar-1tb-play-2280-gen4-m2-ps5-uyumlu-sogutuculu-ssd-7400mb-okuma-6500mb-yazma_u35938": {
   "ad": "Lexar 1TB Play 2280 Gen4 M.2 PS5 Uyumlu Soğutuculu SSD 7400MB Okuma / 6500MB Yazma",
   "f": {
-   "2026-11-30": 12528.0
+   "2026-11-30": 12528.0,
+   "2026-12-01": 12528.0
   },
   "magaza": "İtopya",
   "model": "Lexar PLAY 2280",
@@ -1523,7 +1527,8 @@
   "ad": "MSI 2TB SPATIUM M480 PRO NVMe Gen4 M.2 2280 SSD (7400MB Okuma /7000MB Yazma)",
   "f": {
    "2026-11-29": 27311.04,
-   "2026-11-30": 27311.04
+   "2026-11-30": 27311.04,
+   "2026-12-01": 27311.04
   },
   "magaza": "İtopya",
   "model": "MSI Spatium M480 Pro",
@@ -1555,7 +1560,8 @@
   "ad": "SAMSUNG 1TB 9100 PRO Gen5 NVMe M.2 SSD 14.700MB Okuma / 13.300MB Yazma",
   "f": {
    "2026-11-29": 18155.44,
-   "2026-11-30": 18155.44
+   "2026-11-30": 18155.44,
+   "2026-12-01": 18155.44
   },
   "magaza": "İtopya",
   "model": "Samsung 9100 PRO",
@@ -1577,7 +1583,8 @@
   "ad": "SAMSUNG 2TB 9100 PRO Gen5 Heatsink NVMe M.2 SSD 14.700MB Okuma / 13.400MB Yazma",
   "f": {
    "2026-11-29": 39057.88,
-   "2026-11-30": 39057.88
+   "2026-11-30": 39057.88,
+   "2026-12-01": 39057.88
   },
   "magaza": "İtopya",
   "model": "Samsung 9100 PRO",
@@ -1588,7 +1595,8 @@
   "ad": "SAMSUNG 2TB 9100 PRO Gen5 NVMe M.2 SSD 14.700MB Okuma / 13.400MB Yazma",
   "f": {
    "2026-11-29": 42219.36,
-   "2026-11-30": 42219.36
+   "2026-11-30": 42219.36,
+   "2026-12-01": 42219.36
   },
   "magaza": "İtopya",
   "model": "Samsung 9100 PRO",
@@ -1621,7 +1629,8 @@
   "ad": "SAMSUNG 2TB 990 Pro NVMe 2.0 Gen4 M.2 2280 SSD (7450MB Okuma / 6900MB Yazma)",
   "f": {
    "2026-11-29": 34233.39,
-   "2026-11-30": 34233.39
+   "2026-11-30": 34233.39,
+   "2026-12-01": 34233.39
   },
   "magaza": "İtopya",
   "model": "Samsung 990 PRO",
