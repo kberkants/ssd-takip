@@ -16,13 +16,13 @@
  "kasa_son_liste": [
   {
    "ad": "Lancool 207 ARGB (siyah)",
-   "fiyat": 5499.0,
+   "fiyat": 5669.0,
    "model": "Lian Li Lancool 207",
    "url": "https://www.akakce.com/bilgisayar-kasasi/en-ucuz-lian-li-lancool-207-argb-fanli-atx-oyuncu-kasasi-fiyati,1016590311.html"
   },
   {
    "ad": "Lancool 207RW ARGB (beyaz)",
-   "fiyat": 5499.0,
+   "fiyat": 5669.0,
    "model": "Lian Li Lancool 207",
    "url": "https://www.akakce.com/bilgisayar-kasasi/en-ucuz-lian-li-lancool-207-argb-4-fanli-beyaz-atx-oyuncu-kasasi-fiyati,835130082.html"
   },
@@ -34,7 +34,7 @@
   },
   {
    "ad": "Lancool 207 Digital",
-   "fiyat": 6799.0,
+   "fiyat": 6899.0,
    "model": "Lian Li Lancool 207 Digital",
    "url": "https://www.akakce.com/bilgisayar-kasasi/en-ucuz-lian-li-lancool-207-digital-fanli-atx-oyuncu-kasasi-fiyati,1132863225.html"
   },
@@ -58,13 +58,13 @@
   },
   {
    "ad": "Frame 4000D RS",
-   "fiyat": 4990.75,
+   "fiyat": 5038.74,
    "model": "Corsair Frame 4000D RS",
    "url": "https://www.akakce.com/bilgisayar-kasasi/en-ucuz-corsair-frame-4000d-rs-fanli-e-atx-oyuncu-kasasi-fiyati,1428324475.html"
   },
   {
    "ad": "Frame 4000D RS (beyaz)",
-   "fiyat": 4990.75,
+   "fiyat": 5038.74,
    "model": "Corsair Frame 4000D RS",
    "url": "https://www.akakce.com/bilgisayar-kasasi/en-ucuz-corsair-frame-4000d-rs-cc-9011313-ww-fanli-beyaz-e-atx-oyuncu-kasasi-fiyati,1428331569.html"
   },
@@ -148,23 +148,23 @@
   },
   {
    "ad": "HAF II 500",
-   "fiyat": 13499.61,
+   "fiyat": 13629.42,
    "model": "Cooler Master HAF II 500",
    "url": "https://www.akakce.com/bilgisayar-kasasi/en-ucuz-cooler-master-haf-ii-500-h500g2-kgnn-s00-fanli-e-atx-oyuncu-kasasi-fiyati,1786410906.html"
   }
  ],
  "magaza_engel": {
   "Sinerji": {
-   "sayi": 68,
-   "son": "2026-12-01T10:35:33.562823+03:00"
+   "sayi": 69,
+   "son": "2026-12-01T11:37:51.290737+03:00"
   },
   "Vatan": {
-   "sayi": 68,
-   "son": "2026-12-01T10:35:33.562841+03:00"
+   "sayi": 69,
+   "son": "2026-12-01T11:37:51.290764+03:00"
   },
   "İtopya": {
-   "sayi": 11,
-   "son": "2026-12-01T10:26:00.042462+03:00"
+   "sayi": 12,
+   "son": "2026-12-01T11:26:30.958679+03:00"
   }
  },
  "magaza_uyari_liste": [
@@ -173,21 +173,9 @@
   "İtopya"
  ],
  "son_hata": "",
- "son_kasa": "2026-12-01T11:21:43.282775+03:00",
+ "son_kasa": "2026-12-01T12:17:37.010266+03:00",
  "son_ozet": "2026-12-01",
  "taramalar": [
-  "2026-11-30T11:26:44.999376+03:00",
-  "2026-11-30T11:32:52.381599+03:00",
-  "2026-11-30T11:36:48.679599+03:00",
-  "2026-11-30T11:41:44.825479+03:00",
-  "2026-11-30T11:46:47.162609+03:00",
-  "2026-11-30T11:52:52.483225+03:00",
-  "2026-11-30T11:53:43.661428+03:00",
-  "2026-11-30T11:58:44.513329+03:00",
-  "2026-11-30T12:03:44.594223+03:00",
-  "2026-11-30T12:09:51.018086+03:00",
-  "2026-11-30T12:13:47.092146+03:00",
-  "2026-11-30T12:18:46.878001+03:00",
   "2026-11-30T12:23:46.796790+03:00",
   "2026-11-30T12:29:57.027508+03:00",
   "2026-11-30T12:33:44.610712+03:00",
@@ -481,6 +469,18 @@
   "2026-12-01T11:10:40.401235+03:00",
   "2026-12-01T11:15:43.594232+03:00",
   "2026-12-01T11:21:43.283490+03:00",
-  "2026-12-01T11:25:39.352797+03:00"
+  "2026-12-01T11:25:39.352797+03:00",
+  "2026-12-01T11:26:30.959064+03:00",
+  "2026-12-01T11:31:32.569724+03:00",
+  "2026-12-01T11:37:51.291071+03:00",
+  "2026-12-01T11:41:31.954558+03:00",
+  "2026-12-01T11:46:32.401595+03:00",
+  "2026-12-01T11:51:28.925795+03:00",
+  "2026-12-01T11:57:37.027567+03:00",
+  "2026-12-01T12:01:32.761990+03:00",
+  "2026-12-01T12:06:29.610947+03:00",
+  "2026-12-01T12:11:32.726842+03:00",
+  "2026-12-01T12:17:37.010739+03:00",
+  "2026-12-01T12:21:29.056847+03:00"
  ]
 }
