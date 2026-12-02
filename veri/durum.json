@@ -15,10 +15,28 @@
  },
  "kasa_son_liste": [
   {
+   "ad": "Lancool 207 ARGB (siyah)",
+   "fiyat": 5669.0,
+   "model": "Lian Li Lancool 207",
+   "url": "https://www.akakce.com/bilgisayar-kasasi/en-ucuz-lian-li-lancool-207-argb-fanli-atx-oyuncu-kasasi-fiyati,1016590311.html"
+  },
+  {
+   "ad": "Lancool 207RW ARGB (beyaz)",
+   "fiyat": 5669.0,
+   "model": "Lian Li Lancool 207",
+   "url": "https://www.akakce.com/bilgisayar-kasasi/en-ucuz-lian-li-lancool-207-argb-4-fanli-beyaz-atx-oyuncu-kasasi-fiyati,835130082.html"
+  },
+  {
    "ad": "Lancool 207RX ARGB (siyah)",
    "fiyat": 5699.0,
    "model": "Lian Li Lancool 207",
    "url": "https://www.akakce.com/bilgisayar-kasasi/en-ucuz-lian-li-lancool-207-argb-4-fanli-siyah-atx-oyuncu-kasasi-fiyati,835130084.html"
+  },
+  {
+   "ad": "Lancool 207 Digital",
+   "fiyat": 6799.0,
+   "model": "Lian Li Lancool 207 Digital",
+   "url": "https://www.akakce.com/bilgisayar-kasasi/en-ucuz-lian-li-lancool-207-digital-fanli-atx-oyuncu-kasasi-fiyati,1132863225.html"
   },
   {
    "ad": "Lancool 217",
@@ -33,6 +51,12 @@
    "url": "https://www.akakce.com/bilgisayar-kasasi/en-ucuz-lian-li-lancool-217-g99-lan217x-00-fanli-siyah-e-atx-oyuncu-kasasi-fiyati,1133311113.html"
   },
   {
+   "ad": "Lancool 217 (beyaz)",
+   "fiyat": 7899.0,
+   "model": "Lian Li Lancool 217",
+   "url": "https://www.akakce.com/bilgisayar-kasasi/en-ucuz-lian-li-lancool-217-g99-lan217w-00-fanli-beyaz-e-atx-oyuncu-kasasi-fiyati,1133311112.html"
+  },
+  {
    "ad": "Frame 4000D RS",
    "fiyat": 5038.74,
    "model": "Corsair Frame 4000D RS",
@@ -45,6 +69,24 @@
    "url": "https://www.akakce.com/bilgisayar-kasasi/en-ucuz-corsair-frame-4000d-rs-cc-9011313-ww-fanli-beyaz-e-atx-oyuncu-kasasi-fiyati,1428331569.html"
   },
   {
+   "ad": "Frame 4000D RS ARGB",
+   "fiyat": 6089.0,
+   "model": "Corsair Frame 4000D RS",
+   "url": "https://www.akakce.com/bilgisayar-kasasi/en-ucuz-corsair-frame-4000d-rs-argb-fanli-e-atx-oyuncu-kasasi-fiyati,1071042083.html"
+  },
+  {
+   "ad": "Frame 4000D RS ARGB (siyah)",
+   "fiyat": 6089.0,
+   "model": "Corsair Frame 4000D RS",
+   "url": "https://www.akakce.com/bilgisayar-kasasi/en-ucuz-corsair-frame-4000d-rs-cc-9011296-ww-argb-fanli-siyah-e-atx-oyuncu-kasasi-fiyati,1354106676.html"
+  },
+  {
+   "ad": "Frame 4000D RS ARGB (beyaz)",
+   "fiyat": 7379.0,
+   "model": "Corsair Frame 4000D RS",
+   "url": "https://www.akakce.com/bilgisayar-kasasi/en-ucuz-corsair-frame-4000d-rs-cc-9011297-ww-argb-fanli-beyaz-e-atx-oyuncu-kasasi-fiyati,1354106856.html"
+  },
+  {
    "ad": "Lancool 216 ARGB",
    "fiyat": 7881.97,
    "model": "Lian Li Lancool 216",
@@ -55,6 +97,18 @@
    "fiyat": 7999.0,
    "model": "Lian Li Lancool 216",
    "url": "https://www.akakce.com/bilgisayar-kasasi/en-ucuz-lian-li-lancool-216-3-fanli-beyaz-e-atx-oyuncu-kasasi-fiyati,327856014.html"
+  },
+  {
+   "ad": "Antec FLUX (siyah)",
+   "fiyat": 9299.0,
+   "model": "Antec Flux",
+   "url": "https://www.akakce.com/bilgisayar-kasasi/en-ucuz-antec-flux-fanli-e-atx-oyuncu-kasasi-fiyati,1453685878.html"
+  },
+  {
+   "ad": "Antec FLUX (beyaz)",
+   "fiyat": 9299.0,
+   "model": "Antec Flux",
+   "url": "https://www.akakce.com/bilgisayar-kasasi/en-ucuz-antec-flux-beyaz-fanli-e-atx-oyuncu-kasasi-fiyati,1453686002.html"
   },
   {
    "ad": "Hyte X50",
@@ -101,39 +155,26 @@
  ],
  "magaza_engel": {
   "Sinerji": {
-   "sayi": 90,
-   "son": "2026-12-02T09:26:09.761647+03:00"
+   "sayi": 91,
+   "son": "2026-12-02T10:27:21.639025+03:00"
   },
   "Vatan": {
-   "sayi": 90,
-   "son": "2026-12-02T09:26:09.761670+03:00"
+   "sayi": 91,
+   "son": "2026-12-02T10:27:21.639037+03:00"
   },
   "İtopya": {
-   "sayi": 33,
-   "son": "2026-12-02T09:05:56.175241+03:00"
+   "sayi": 0,
+   "son": "2026-12-02T10:53:34.670637+03:00"
   }
  },
  "magaza_uyari_liste": [
   "Sinerji",
-  "Vatan",
-  "İtopya"
+  "Vatan"
  ],
  "son_hata": "",
- "son_kasa": "2026-12-02T09:55:52.812335+03:00",
- "son_ozet": "2026-12-01",
+ "son_kasa": "2026-12-02T10:53:32.018157+03:00",
+ "son_ozet": "2026-12-02",
  "taramalar": [
-  "2026-12-01T09:59:46.217843+03:00",
-  "2026-12-01T10:04:50.324382+03:00",
-  "2026-12-01T10:10:55.622706+03:00",
-  "2026-12-01T10:14:53.757699+03:00",
-  "2026-12-01T10:19:49.649826+03:00",
-  "2026-12-01T10:26:00.042847+03:00",
-  "2026-12-01T10:29:52.951051+03:00",
-  "2026-12-01T10:30:35.652646+03:00",
-  "2026-12-01T10:35:33.563260+03:00",
-  "2026-12-01T10:41:42.375508+03:00",
-  "2026-12-01T10:45:40.545893+03:00",
-  "2026-12-01T10:50:36.224623+03:00",
   "2026-12-01T10:55:39.543953+03:00",
   "2026-12-01T11:01:44.712481+03:00",
   "2026-12-01T11:05:41.600818+03:00",
@@ -425,6 +466,18 @@
   "2026-12-02T09:26:09.762216+03:00",
   "2026-12-02T09:30:57.131162+03:00",
   "2026-12-02T09:55:52.813039+03:00",
-  "2026-12-02T09:56:25.052595+03:00"
+  "2026-12-02T09:56:25.052595+03:00",
+  "2026-12-02T09:57:20.379346+03:00",
+  "2026-12-02T10:02:24.219756+03:00",
+  "2026-12-02T10:07:27.631249+03:00",
+  "2026-12-02T10:15:15.295249+03:00",
+  "2026-12-02T10:17:28.853185+03:00",
+  "2026-12-02T10:22:28.137374+03:00",
+  "2026-12-02T10:27:21.639292+03:00",
+  "2026-12-02T10:33:38.456509+03:00",
+  "2026-12-02T10:37:28.984802+03:00",
+  "2026-12-02T10:42:30.679148+03:00",
+  "2026-12-02T10:47:30.391123+03:00",
+  "2026-12-02T10:53:34.670966+03:00"
  ]
 }

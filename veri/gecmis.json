@@ -134,7 +134,7 @@
    "2026-11-29": 5999.0,
    "2026-11-30": 5999.0,
    "2026-12-01": 5999.0,
-   "2026-12-02": 6099.0
+   "2026-12-02": 6089.0
   },
   "model": "Corsair Frame 4000D RS",
   "tur": "kasa",
@@ -516,7 +516,7 @@
    "2026-11-29": 5999.0,
    "2026-11-30": 5999.0,
    "2026-12-01": 5999.0,
-   "2026-12-02": 6099.0
+   "2026-12-02": 6089.0
   },
   "model": "Corsair Frame 4000D RS",
   "tur": "kasa",
@@ -1480,6 +1480,16 @@
   "tur": "kasa",
   "url": "https://www.itopya.com/asus-tuf-gaming-gt302-argb-tempered-glass-siyah-usb-32-atx-mid-tower-kasa_u25906"
  },
+ "m:https://www.itopya.com/cooler-master-haf-ii-500-argb-type-c-tempered-glass-e-atx-siyah-kasa_u35727": {
+  "ad": "Cooler Master HAF II 500 ARGB Type-C Tempered Glass E-ATX Siyah Kasa",
+  "f": {
+   "2026-12-02": 13120.62
+  },
+  "magaza": "İtopya",
+  "model": "Cooler Master HAF II 500",
+  "tur": "kasa",
+  "url": "https://www.itopya.com/cooler-master-haf-ii-500-argb-type-c-tempered-glass-e-atx-siyah-kasa_u35727"
+ },
  "m:https://www.itopya.com/corsair-mp700-pro-hydro-x-2tb-gen5-nvme-m2-sogutuculu-ssd-12400mb-okuma-11800mb-yazma_u34164": {
   "ad": "CORSAIR MP700 PRO Hydro X 2TB Gen5 NVMe M.2 Soğutuculu SSD 12400MB Okuma / 11800MB Yazma",
   "f": {
@@ -1515,7 +1525,8 @@
   "f": {
    "2026-11-29": 20878.84,
    "2026-11-30": 20878.84,
-   "2026-12-01": 20878.84
+   "2026-12-01": 20878.84,
+   "2026-12-02": 20878.84
   },
   "magaza": "İtopya",
   "model": "Kingston Fury Renegade G5",
@@ -1527,7 +1538,8 @@
   "f": {
    "2026-11-29": 29324.67,
    "2026-11-30": 29324.67,
-   "2026-12-01": 29324.67
+   "2026-12-01": 29324.67,
+   "2026-12-02": 29324.67
   },
   "magaza": "İtopya",
   "model": "Kingston Fury Renegade G5",
@@ -1548,7 +1560,8 @@
   "ad": "Lexar 1TB Play 2280 Gen4 M.2 PS5 Uyumlu Soğutuculu SSD 7400MB Okuma / 6500MB Yazma",
   "f": {
    "2026-11-30": 12528.0,
-   "2026-12-01": 12528.0
+   "2026-12-01": 12528.0,
+   "2026-12-02": 12528.0
   },
   "magaza": "İtopya",
   "model": "Lexar PLAY 2280",
@@ -1591,7 +1604,8 @@
   "f": {
    "2026-11-29": 27311.04,
    "2026-11-30": 27311.04,
-   "2026-12-01": 27311.04
+   "2026-12-01": 27311.04,
+   "2026-12-02": 27311.04
   },
   "magaza": "İtopya",
   "model": "MSI Spatium M480 Pro",
@@ -1624,7 +1638,8 @@
   "f": {
    "2026-11-29": 18155.44,
    "2026-11-30": 18155.44,
-   "2026-12-01": 18155.44
+   "2026-12-01": 18155.44,
+   "2026-12-02": 18155.44
   },
   "magaza": "İtopya",
   "model": "Samsung 9100 PRO",
@@ -1647,7 +1662,8 @@
   "f": {
    "2026-11-29": 39057.88,
    "2026-11-30": 39057.88,
-   "2026-12-01": 39057.88
+   "2026-12-01": 39057.88,
+   "2026-12-02": 39057.88
   },
   "magaza": "İtopya",
   "model": "Samsung 9100 PRO",
@@ -1659,7 +1675,8 @@
   "f": {
    "2026-11-29": 42219.36,
    "2026-11-30": 42219.36,
-   "2026-12-01": 42219.36
+   "2026-12-01": 42219.36,
+   "2026-12-02": 42219.36
   },
   "magaza": "İtopya",
   "model": "Samsung 9100 PRO",
@@ -1693,7 +1710,8 @@
   "f": {
    "2026-11-29": 34233.39,
    "2026-11-30": 34233.39,
-   "2026-12-01": 34233.39
+   "2026-12-01": 34233.39,
+   "2026-12-02": 34233.39
   },
   "magaza": "İtopya",
   "model": "Samsung 990 PRO",
